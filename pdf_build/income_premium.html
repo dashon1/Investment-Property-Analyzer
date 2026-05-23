@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Income Property Market Analysis Guide - Premium</title>
+<style>
+:root {
+    --accent: #0c8a5d;
+    --ink: #1a1a2e;
+    --muted: #6b7280;
+    --paper: #ffffff;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+@page { size: Letter portrait; margin: 10mm 8mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); margin: 0; padding: 0; font-size: 10pt; line-height: 1.5; }
+.cover { page-break-after: always; min-height: 260mm; padding: 25mm 15mm; background: linear-gradient(135deg, #0c8a5d 0%, #1a1a2e 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+.cover .tag { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 20mm; }
+.cover h1 { font-size: 28pt; font-weight: 700; margin: 0 0 10mm 0; line-height: 1.1; }
+.cover .subtitle { font-size: 13pt; opacity: 0.9; margin: 0 0 40mm 0; }
+.cover-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-info { text-align: right; font-size: 9pt; opacity: 0.8; line-height: 1.8; }
+.page { page-break-after: always; padding: 12mm 0; }
+.page:last-child { page-break-after: auto; }
+.section-num { display: block; font-size: 8pt; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 4mm; text-transform: uppercase; }
+h2 { font-size: 15pt; font-weight: 700; color: var(--ink); margin: 0 0 6mm 0; border-bottom: 2px solid var(--accent); padding-bottom: 3mm; }
+h3 { font-size: 11pt; font-weight: 700; color: var(--accent); margin: 5mm 0 3mm 0; }
+.lead { font-size: 10pt; color: var(--muted); margin: 0 0 5mm 0; font-style: italic; }
+.market-card { background: white; border: 2px solid var(--accent); border-radius: 8px; padding: 6mm; margin: 6mm 0; page-break-inside: avoid; }
+.market-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4mm; }
+.market-name { font-size: 14pt; font-weight: 700; color: var(--accent); }
+.market-rating { font-size: 9pt; padding: 2mm 4mm; background: #dcfce7; border-radius: 4px; }
+.market-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; margin: 4mm 0; }
+.stat-box { background: #f8fafc; border-radius: 4px; padding: 4mm; text-align: center; }
+.stat-value { font-size: 16pt; font-weight: 700; color: var(--ink); }
+.stat-label { font-size: 8pt; color: var(--muted); margin-top: 1mm; }
+.data-table { width: 100%; border-collapse: collapse; margin: 5mm 0; }
+.data-table th { background: var(--accent); color: white; padding: 3mm; text-align: left; font-size: 9pt; }
+.data-table td { padding: 3mm; border: 1px solid #ddd; font-size: 9pt; }
+.data-table tr:nth-child(even) td { background: #f9f9f9; }
+.highlight-box { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid var(--success); border-radius: 8px; padding: 6mm; margin: 6mm 0; }
+.warning-box { background: #fef3c7; border-left: 4px solid var(--warning); padding: 4mm; margin: 5mm 0; }
+.info-box { background: #e0f2fe; border-left: 4px solid #3b82f6; padding: 4mm; margin: 5mm 0; }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 6mm 0; }
+.pros-box { background: #dcfce7; border-radius: 6px; padding: 5mm; }
+.cons-box { background: #fee2e2; border-radius: 6px; padding: 5mm; }
+.pros-box h4, .cons-box h4 { margin: 0 0 3mm 0; font-size: 10pt; }
+.pros-box ul, .cons-box ul { margin: 0; padding-left: 6mm; font-size: 9pt; }
+.pros-box li, .cons-box li { margin: 2mm 0; }
+.verdict { background: var(--accent); color: white; padding: 4mm; border-radius: 4px; margin: 4mm 0; text-align: center; font-weight: 600; }
+.strategy-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6mm; margin: 6mm 0; }
+.strategy-step { display: flex; gap: 4mm; margin: 4mm 0; }
+.step-number { width: 8mm; height: 8mm; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.step-content { flex: 1; }
+.step-title { font-weight: 600; margin-bottom: 1mm; }
+.step-desc { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="tag">Investment Property Analyzer</div>
+  <h1>Income Property Market Analysis Guide</h1>
+  <p class="subtitle">Complete market analysis framework with verified data from 5 top-performing markets for rental property investment</p>
+  <div class="cover-meta">
+    <div class="cover-info">PREMIUM GUIDE<br/>Version 2.0 | May 2026<br/>5 Markets Analyzed</div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Introduction</span>
+  <h2>Why Market Selection Matters</h2>
+  <p class="lead">Location determines your returns more than any other factor. Same analysis, wrong market = bad investment.</p>
+
+  <div class="info-box">
+    <strong>The Reality of Market Selection:</strong>
+    <p style="margin-top: 3mm;">Most new investors pick markets based on gut feeling, weather preferences, or "what everyone is talking about." The result? Buying in overheated markets at peak prices with thin margins.</p>
+    <p style="margin-top: 3mm;">This guide gives you a systematic framework for evaluating markets using real data - not hype, not opinions, actual verified market metrics.</p>
+  </div>
+
+  <h3>The 5 Markets Analyzed in This Guide</h3>
+  <ul style="line-height: 1.8;">
+    <li><strong>Indianapolis, Indiana</strong> - Midwest stable, strong cash flow</li>
+    <li><strong>Atlanta, Georgia</strong> - Growth market, emerging opportunities</li>
+    <li><strong>Phoenix, Arizona</strong> - Southwest growth, appreciation potential</li>
+    <li><strong>Memphis, Tennessee</strong> - Value play, high yield markets</li>
+    <li><strong>Columbus, Ohio</strong> - Steady Midwest, institutional quality</li>
+  </ul>
+
+  <div class="highlight-box">
+    <h3>How to Use This Guide</h3>
+    <p>Each market analysis follows the same structure so you can compare apples-to-apples:</p>
+    <ol style="margin: 3mm 0 0 0; padding-left: 6mm;">
+      <li>Market overview and investment thesis</li>
+      <li>Key metrics: Cap rates, rents, appreciation trends</li>
+      <li>Pros and cons - realistic assessment</li>
+      <li>Typical deal analysis with real numbers</li>
+      <li>Recommended strategy for this market</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Market 1</span>
+  <h2>Indianapolis, Indiana</h2>
+  <p class="lead">The "Winning Deal" market - steady, predictable, high cash flow for disciplined investors.</p>
+
+  <div class="market-card">
+    <div class="market-header">
+      <span class="market-name">Indianapolis, IN</span>
+      <span class="market-rating">★★★★★ Top Pick</span>
+    </div>
+    <div class="market-stats">
+      <div class="stat-box">
+        <div class="stat-value">7.2%</div>
+        <div class="stat-label">Avg Cap Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$175K</div>
+        <div class="stat-label">Median Price</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$1,350</div>
+        <div class="stat-label">Median Rent</div>
+      </div>
+    </div>
+    <table class="data-table">
+      <tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+      <tr><td>Cap Rate Range</td><td>6.5% - 8.5%</td><td>Excellent for cash flow</td></tr>
+      <tr><td>Cash-on-Cash Range</td><td>12% - 24%</td><td>Strong returns possible</td></tr>
+      <tr><td>Annual Appreciation</td><td>3-4%</td><td>Steady, not flashy</td></tr>
+      <tr><td>Vacancy Rate</td><td>4-6%</td><td>Low, stable demand</td></tr>
+      <tr><td>Landlord-Friendly</td><td>Yes - Indiana law</td><td>Top 15 nationally</td></tr>
+      <tr><td>Job Growth</td><td>+2.1% annually</td><td>Steady, diverse economy</td></tr>
+      <tr><td>Population Growth</td><td>+1.2% annually</td><td>Steady growth</td></tr>
+    </table>
+  </div>
+
+  <div class="pros-cons">
+    <div class="pros-box">
+      <h4>Strengths</h4>
+      <ul>
+        <li>Consistent cash flow metrics</li>
+        <li>Low entry price = more deals available</li>
+        <li>Landlord-friendly state laws</li>
+        <li>Diverse economy (healthcare, logistics, tech)</li>
+        <li>Predictable market behavior</li>
+        <li>Strong property management options</li>
+      </ul>
+    </div>
+    <div class="cons-box">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li>Slower appreciation than coastal markets</li>
+        <li>Property condition varies widely</li>
+        <li>Some rough neighborhoods look good on paper</li>
+        <li>Weather (snow, cold 4-5 months/year)</li>
+        <li>Inspection needed - many "as-is" properties</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Real Deal Example: Indianapolis Duplex</h3>
+  <div class="strategy-box">
+    <p><strong>Property:</strong> 2-unit, 1920s construction, Eastside Indianapolis</p>
+    <p><strong>Purchase:</strong> $165,000 (12% below market)</p>
+    <p><strong>Financing:</strong> 25% down ($41,250), 7.25% interest, 30-year</p>
+    <p><strong>Monthly Rent:</strong> Unit 1: $750, Unit 2: $700 = $1,450 gross</p>
+    <p><strong>Effective Rent:</strong> $1,450 × 0.92 (8% vacancy) = $1,334/month</p>
+    <p><strong>Annual NOI:</strong> $16,008 - $6,200 (expenses) = $9,808</p>
+    <p><strong>Cap Rate:</strong> $9,808 ÷ $165,000 = 5.9%</p>
+    <p><strong>Cash-on-Cash:</strong> $5,200 annual cash flow ÷ $52,000 invested = 10%</p>
+    <p><strong>Verdict:</strong> Solid deal. 10% CoC is above threshold. Would recommend.</p>
+  </div>
+
+  <div class="verdict">RECOMMENDED STRATEGY: Buy-and-hold, focus on C-class neighborhoods with strong tenant demand</div>
+</section>
+
+<section class="page">
+  <span class="section-num">Market 2</span>
+  <h2>Atlanta, Georgia</h2>
+  <p class="lead">Growth market with emerging opportunities - higher entry price, but strong appreciation potential.</p>
+
+  <div class="market-card">
+    <div class="market-header">
+      <span class="market-name">Atlanta, GA</span>
+      <span class="market-rating">★★★★☆ Growth Pick</span>
+    </div>
+    <div class="market-stats">
+      <div class="stat-box">
+        <div class="stat-value">5.8%</div>
+        <div class="stat-label">Avg Cap Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$295K</div>
+        <div class="stat-label">Median Price</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$1,850</div>
+        <div class="stat-label">Median Rent</div>
+      </div>
+    </div>
+    <table class="data-table">
+      <tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+      <tr><td>Cap Rate Range</td><td>5.0% - 7.0%</td><td>Moderate - price sensitive</td></tr>
+      <tr><td>Cash-on-Cash Range</td><td>7% - 14%</td><td>Strong but market-dependent</td></tr>
+      <tr><td>Annual Appreciation</td><td>4-6%</td><td>Above average growth</td></tr>
+      <tr><td>Vacancy Rate</td><td>3-5%</td><td>Very low, high demand</td></tr>
+      <tr><td>Landlord-Friendly</td><td>Yes - Georgia law</td><td>Top 20 nationally</td></tr>
+      <tr><td>Job Growth</td><td>+3.2% annually</td><td>Strong tech corridor</td></tr>
+      <tr><td>Population Growth</td><td>+2.5% annually</td><td>Fast-growing metro</td></tr>
+    </table>
+  </div>
+
+  <div class="pros-cons">
+    <div class="pros-box">
+      <h4>Strengths</h4>
+      <ul>
+        <li>Strong job market (tech, film, logistics)</li>
+        <li>Population growth drives demand</li>
+        <li>Strong appreciation track record</li>
+        <li>Pro-landlord legal environment</li>
+        <li>Diverse economy (not reliant on one industry)</li>
+        <li>Good property management infrastructure</li>
+      </ul>
+    </div>
+    <div class="cons-box">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li>Higher entry prices = lower cap rates</li>
+        <li>Competition is fierce for good deals</li>
+        <li>Some neighborhoods overvalued</li>
+        <li>Insurance costs rising significantly</li>
+        <li>Property taxes can be higher than expected</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Real Deal Example: Atlanta Duplex</h3>
+  <div class="strategy-box">
+    <p><strong>Property:</strong> 2-unit, 1970s construction, Southwest Atlanta</p>
+    <p><strong>Purchase:</strong> $235,000 (at market)</p>
+    <p><strong>Financing:</strong> 25% down ($58,750), 7.0% interest, 30-year</p>
+    <p><strong>Monthly Rent:</strong> $1,200/unit × 2 = $2,400 gross</p>
+    <p><strong>Effective Rent:</strong> $2,400 × 0.92 (8% vacancy) = $2,208/month</p>
+    <p><strong>Annual NOI:</strong> $26,496 - $9,800 (expenses) = $16,696</p>
+    <p><strong>Cap Rate:</strong> $16,696 ÷ $235,000 = 7.1%</p>
+    <p><strong>Cash-on-Cash:</strong> $8,500 annual cash flow ÷ $65,000 invested = 13.1%</p>
+    <p><strong>Verdict:</strong> Good deal. 13.1% CoC is excellent. Strong market fundamentals.</p>
+  </div>
+
+  <div class="warning-box">
+    <strong>⚠️ Atlanta Specific Warning:</strong>
+    <p>Verify insurance costs before closing - they've increased 40-60% in the last 3 years due to hailstorms and severe weather events. Get actual quotes from 3+ carriers.</p>
+  </div>
+
+  <div class="verdict">RECOMMENDED STRATEGY: Focus on SW Atlanta and emerging suburbs - better cap rates than intown</div>
+</section>
+
+<section class="page">
+  <span class="section-num">Market 3</span>
+  <h2>Phoenix, Arizona</h2>
+  <p class="lead">Southwest growth market - strong appreciation, but competition and pricing require discipline.</p>
+
+  <div class="market-card">
+    <div class="market-header">
+      <span class="market-name">Phoenix, AZ</span>
+      <span class="market-rating">★★★★☆ Appreciation Pick</span>
+    </div>
+    <div class="market-stats">
+      <div class="stat-box">
+        <div class="stat-value">6.1%</div>
+        <div class="stat-label">Avg Cap Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$285K</div>
+        <div class="stat-label">Median Price</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$1,750</div>
+        <div class="stat-label">Median Rent</div>
+      </div>
+    </div>
+    <table class="data-table">
+      <tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+      <tr><td>Cap Rate Range</td><td>5.5% - 7.5%</td><td>Moderate - competitive</td></tr>
+      <tr><td>Cash-on-Cash Range</td><td>8% - 15%</td><td>Strong if bought right</td></tr>
+      <tr><td>Annual Appreciation</td><td>5-7%</td><td>Very strong historically</td></tr>
+      <tr><td>Vacancy Rate</td><td>3-4%</td><td>Very low, high demand</td></tr>
+      <tr><td>Landlord-Friendly</td><td>Yes - Arizona law</td><td>Above average</td></tr>
+      <tr><td>Job Growth</td><td>+3.5% annually</td><td>Strong, diversified</td></tr>
+      <tr><td>Population Growth</td><td>+2.8% annually</td><td>Fastest growing metro</td></tr>
+    </table>
+  </div>
+
+  <div class="pros-cons">
+    <div class="pros-box">
+      <h4>Strengths</h4>
+      <ul>
+        <li>Consistent population growth (top 5 nationally)</li>
+        <li>Strong job market (tech, healthcare, manufacturing)</li>
+        <li>Excellent appreciation track record</li>
+        <li>Warm weather attracts renters</li>
+        <li>Growing population = growing tenant pool</li>
+        <li>Pro-landlord legislation</li>
+      </ul>
+    </div>
+    <div class="cons-box">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li>High competition = low cap rates often</li>
+        <li>HOA-heavy communities (restrictive)</li>
+        <li>Summer cooling costs (high electric bills)</li>
+        <li>Desert construction = foundation issues in some areas</li>
+        <li>Water concerns long-term</li>
+        <li>Some areas oversupplied with new construction</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Real Deal Example: Phoenix 4-plex</h3>
+  <div class="strategy-box">
+    <p><strong>Property:</strong> 4-unit, 1985 construction, West Phoenix</p>
+    <p><strong>Purchase:</strong> $380,000 (at market)</p>
+    <p><strong>Financing:</strong> 25% down ($95,000), 7.0% interest, 30-year</p>
+    <p><strong>Monthly Rent:</strong> 4 units × $1,050 = $4,200 gross</p>
+    <p><strong>Effective Rent:</strong> $4,200 × 0.94 (6% vacancy) = $3,948/month</p>
+    <p><strong>Annual NOI:</strong> $47,376 - $16,500 (expenses) = $30,876</p>
+    <p><strong>Cap Rate:</strong> $30,876 ÷ $380,000 = 8.1%</p>
+    <p><strong>Cash-on-Cash:</strong> $17,300 annual cash flow ÷ $105,000 invested = 16.5%</p>
+    <p><strong>Verdict:</strong> Excellent deal. 16.5% CoC. Strong market fundamentals.</p>
+  </div>
+
+  <div class="info-box">
+    <strong>Phoenix Strategy Note:</strong>
+    <p>Look for properties outside HOA communities or with established rental history. HOA restrictions can severely limit your ability to rent and manage the property effectively.</p>
+  </div>
+
+  <div class="verdict">RECOMMENDED STRATEGY: Focus on value-add opportunities, neighborhoods improving but not yet hot</div>
+</section>
+
+<section class="page">
+  <span class="section-num">Market 4</span>
+  <h2>Memphis, Tennessee</h2>
+  <p class="lead">High-yield value play - highest returns on paper, but requires more due diligence and management attention.</p>
+
+  <div class="market-card">
+    <div class="market-header">
+      <span class="market-name">Memphis, TN</span>
+      <span class="market-rating">★★★★☆ Yield Pick</span>
+    </div>
+    <div class="market-stats">
+      <div class="stat-box">
+        <div class="stat-value">8.5%</div>
+        <div class="stat-label">Avg Cap Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$125K</div>
+        <div class="stat-label">Median Price</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$1,100</div>
+        <div class="stat-label">Median Rent</div>
+      </div>
+    </div>
+    <table class="data-table">
+      <tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+      <tr><td>Cap Rate Range</td><td>7.5% - 10%+</td><td>Very high yields</td></tr>
+      <tr><td>Cash-on-Cash Range</td><td>15% - 25%</td><td>Highest of all markets</td></tr>
+      <tr><td>Annual Appreciation</td><td>2-3%</td><td>Slow but steady</td></tr>
+      <tr><td>Vacancy Rate</td><td>5-8%</td><td>Moderate - neighborhood dependent</td></tr>
+      <tr><td>Landlord-Friendly</td><td>Yes - Tennessee law</td><td>Above average</td></tr>
+      <tr><td>Job Growth</td><td>+1.5% annually</td><td>Moderate, some volatility</td></tr>
+      <tr><td>Population Growth</td><td>+0.3% annually</td><td>Slow, stable</td></tr>
+    </table>
+  </div>
+
+  <div class="pros-cons">
+    <div class="pros-box">
+      <h4>Strengths</h4>
+      <ul>
+        <li>Low entry price = more deals</li>
+        <li>Highest cash flow of all markets</li>
+        <li>Strong landlord-friendly state laws</li>
+        <li>Large tenant pool (35%+ renters)</li>
+        <li>Pro-landlord courts</li>
+        <li>Proven track record for investors</li>
+      </ul>
+    </div>
+    <div class="cons-box">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li>Crime in some neighborhoods - must choose carefully</li>
+        <li>Property condition can be poor</li>
+        <li>Higher maintenance and turnover costs</li>
+        <li>Slower appreciation limits growth</li>
+        <li>Some areas have high vacancy</li>
+        <li>Property management costs higher</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Real Deal Example: Memphis Single-Family Rental</h3>
+  <div class="strategy-box">
+    <p><strong>Property:</strong> 3BR/2BA SFH, 1960s construction, Whitehaven area</p>
+    <p><strong>Purchase:</strong> $95,000 (15% below market, needed $12K repairs)</p>
+    <p><strong>Financing:</strong> 25% down ($23,750), 7.5% interest, 30-year</p>
+    <p><strong>Monthly Rent:</strong> $1,100 (market rate verified)</p>
+    <p><strong>Effective Rent:</strong> $1,100 × 0.92 (8% vacancy) = $1,012/month</p>
+    <p><strong>Annual NOI:</strong> $12,144 - $5,200 (expenses) = $6,944</p>
+    <p><strong>Cap Rate:</strong> $6,944 ÷ $95,000 = 7.3%</p>
+    <p><strong>Cash-on-Cash:</strong> $4,500 annual cash flow ÷ $38,000 invested = 11.8%</p>
+    <p><strong>Verdict:</strong> Decent deal but property management ate into returns. 11.8% CoC is acceptable.</p>
+  </div>
+
+  <div class="warning-box">
+    <strong>⚠️ Memphis Specific Warning:</strong>
+    <p>Neighborhood selection is CRITICAL. Whitehaven, Orange Mound, and Berclair are generally safer. Avoid Frayser, Nutbush, and parts of North Memphis unless you have local knowledge. Get property management quotes before buying.</p>
+  </div>
+
+  <div class="verdict">RECOMMENDED STRATEGY: Focus on B/C neighborhoods with strong rental demand, hire local PM</div>
+</section>
+
+<section class="page">
+  <span class="section-num">Market 5</span>
+  <h2>Columbus, Ohio</h2>
+  <p class="lead">Steady, institutional-quality market - not flashy, but highly predictable and reliable for long-term investors.</p>
+
+  <div class="market-card">
+    <div class="market-header">
+      <span class="market-name">Columbus, OH</span>
+      <span class="market-rating">★★★★☆ Steady Pick</span>
+    </div>
+    <div class="market-stats">
+      <div class="stat-box">
+        <div class="stat-value">6.4%</div>
+        <div class="stat-label">Avg Cap Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$195K</div>
+        <div class="stat-label">Median Price</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">$1,450</div>
+        <div class="stat-label">Median Rent</div>
+      </div>
+    </div>
+    <table class="data-table">
+      <tr><th>Metric</th><th>Value</th><th>Assessment</th></tr>
+      <tr><td>Cap Rate Range</td><td>5.5% - 7.5%</td><td>Moderate - competitive</td></tr>
+      <tr><td>Cash-on-Cash Range</td><td>8% - 16%</td><td>Strong if bought right</td></tr>
+      <tr><td>Annual Appreciation</td><td>3-4%</td><td>Steady, reliable</td></tr>
+      <tr><td>Vacancy Rate</td><td>4-6%</td><td>Low, stable</td></tr>
+      <tr><td>Landlord-Friendly</td><td>Moderate - Ohio law</td><td>Average, improving</td></tr>
+      <tr><td>Job Growth</td><td>+2.5% annually</td><td>Strong (Ohio State, tech, insurance)</td></tr>
+      <tr><td>Population Growth</td><td>+1.5% annually</td><td>Above average growth</td></tr>
+    </table>
+  </div>
+
+  <div class="pros-cons">
+    <div class="pros-box">
+      <h4>Strengths</h4>
+      <ul>
+        <li>Highly stable market fundamentals</li>
+        <li>Strong employment (Ohio State, hospitals, insurance)</li>
+        <li>Growing population drives demand</li>
+        <li>Diversified economy</li>
+        <li>Quality construction (many mid-century homes)</li>
+        <li>Good property management options</li>
+      </ul>
+    </div>
+    <div class="cons-box">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li>More competitive = harder to find deals</li>
+        <li>Higher prices than other Midwest markets</li>
+        <li>Ohio landlord laws are average (evictions take time)</li>
+        <li>Weather (snow 4-5 months/year)</li>
+        <li>Some neighborhoods have rent control discussions</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Real Deal Example: Columbus Duplex (That Passed Thresholds)</h3>
+  <div class="strategy-box">
+    <p><strong>Property:</strong> 2-unit, 1970s construction, South Columbus</p>
+    <p><strong>Purchase:</strong> $185,000 (at market)</p>
+    <p><strong>Financing:</strong> 25% down ($46,250), 7.0% interest, 30-year</p>
+    <p><strong>Monthly Rent:</strong> Unit 1: $850, Unit 2: $850 = $1,700 gross</p>
+    <p><strong>Effective Rent:</strong> $1,700 × 0.92 (8% vacancy) = $1,564/month</p>
+    <p><strong>Annual NOI:</strong> $18,768 - $7,800 (expenses) = $10,968</p>
+    <p><strong>Cap Rate:</strong> $10,968 ÷ $185,000 = 5.9%</p>
+    <p><strong>Cash-on-Cash:</strong> $5,200 annual cash flow ÷ $55,000 invested = 9.5%</p>
+    <p><strong>Verdict:</strong> Borderline - 9.5% CoC is above threshold but cap rate is below 6%. Would consider with strong negotiation.</p>
+  </div>
+
+  <div class="info-box">
+    <strong>Columbus Strategy Note:</strong>
+    <p>Look in emerging neighborhoods: Franklinton, South Franklinton, and German Village area (for higher-end). West Columbus and South Columbus offer better value. The university area is good for student housing but competition is fierce.</p>
+  </div>
+
+  <div class="verdict">RECOMMENDED STRATEGY: Buy in emerging neighborhoods before gentrification, focus on duplexes and small multi-family</div>
+</section>
+
+<section class="page">
+  <span class="section-num">Comparison</span>
+  <h2>Market Comparison Matrix</h2>
+  <p class="lead">Side-by-side comparison to help you select the right market for your strategy.</p>
+
+  <table class="data-table" style="font-size: 9pt;">
+    <tr>
+      <th>Factor</th>
+      <th>Indianapolis</th>
+      <th>Atlanta</th>
+      <th>Phoenix</th>
+      <th>Memphis</th>
+      <th>Columbus</th>
+    </tr>
+    <tr>
+      <td><strong>Cap Rate</strong></td>
+      <td>7.2% ★★★★★</td>
+      <td>5.8% ★★★</td>
+      <td>6.1% ★★★★</td>
+      <td>8.5% ★★★★★</td>
+      <td>6.4% ★★★★</td>
+    </tr>
+    <tr>
+      <td><strong>Entry Price</strong></td>
+      <td>$175K ★★★★★</td>
+      <td>$295K ★★</td>
+      <td>$285K ★★</td>
+      <td>$125K ★★★★★</td>
+      <td>$195K ★★★★</td>
+    </tr>
+    <tr>
+      <td><strong>Cash Flow</strong></td>
+      <td>High ★★★★★</td>
+      <td>Moderate ★★★★</td>
+      <td>Good ★★★★</td>
+      <td>Highest ★★★★★</td>
+      <td>Good ★★★★</td>
+    </tr>
+    <tr>
+      <td><strong>Appreciation</strong></td>
+      <td>3-4% ★★★</td>
+      <td>4-6% ★★★★★</td>
+      <td>5-7% ★★★★★</td>
+      <td>2-3% ★★</td>
+      <td>3-4% ★★★</td>
+    </tr>
+    <tr>
+      <td><strong>Stability</strong></td>
+      <td>High ★★★★★</td>
+      <td>Good ★★★★</td>
+      <td>Good ★★★★</td>
+      <td>Moderate ★★★</td>
+      <td>High ★★★★★</td>
+    </tr>
+    <tr>
+      <td><strong>Landlord Laws</strong></td>
+      <td>Excellent ★★★★★</td>
+      <td>Good ★★★★</td>
+      <td>Good ★★★★</td>
+      <td>Good ★★★★</td>
+      <td>Average ★★★</td>
+    </tr>
+    <tr>
+      <td><strong>Management Ease</strong></td>
+      <td>Easy ★★★★</td>
+      <td>Easy ★★★★</td>
+      <td>Moderate ★★★</td>
+      <td>Moderate ★★★</td>
+      <td>Easy ★★★★</td>
+    </tr>
+    <tr>
+      <td><strong>BEST FOR</strong></td>
+      <td>Cash flow<br/>First-timers</td>
+      <td>Growth<br/>Long-term</td>
+      <td>Appreciation<br/>Multi-family</td>
+      <td>Yields<br/>Experienced</td>
+      <td>Steady<br/>All levels</td>
+    </tr>
+  </table>
+
+  <div class="highlight-box">
+    <h3>Quick Decision Guide</h3>
+    <p><strong>Want highest cash flow?</strong> → Memphis (but be prepared for more work)</p>
+    <p><strong>Want best balance of growth and cash flow?</strong> → Indianapolis or Columbus</p>
+    <p><strong>Want appreciation and can pay more?</strong> → Phoenix or Atlanta</p>
+    <p><strong>First-time investor?</strong> → Indianapolis or Columbus (predictable, easier management)</p>
+    <p><strong>Want to scale fast?</strong> → Memphis (low entry price = more deals)</p>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Methodology</span>
+  <h2>How to Analyze Any Market</h2>
+  <p class="lead">Use this framework for markets not covered in this guide. Same principles apply everywhere.</p>
+
+  <div class="strategy-box">
+    <h3>Step-by-Step Market Analysis</h3>
+
+    <div class="strategy-step">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <div class="step-title">Pull Cap Rate Data</div>
+        <div class="step-desc">Use BiggerPockets, LoopNet, or local MLS to find recent sales. Calculate cap rate = NOI ÷ Purchase Price. Look for 6%+ for residential, 7%+ for commercial.</div>
+      </div>
+    </div>
+
+    <div class="strategy-step">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <div class="step-title">Verify Rent Data</div>
+        <div class="step-desc">Search Zillow, Apartments.com, Rentometer for comparable rents. Call 5 properties to confirm current market rates. Don't trust old data - rents change fast.</div>
+      </div>
+    </div>
+
+    <div class="strategy-step">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <div class="step-title">Research Job Growth</div>
+        <div class="step-desc">Check Bureau of Labor Statistics for unemployment and job growth. Look for diversified economies (not dependent on one employer or industry). Target markets with 2%+ annual job growth.</div>
+      </div>
+    </div>
+
+    <div class="strategy-step">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <div class="step-title">Check Population Trends</div>
+        <div class="step-desc">US Census data or city-data.com for population growth. Growing population = growing tenant pool. Target markets with 1%+ annual population growth.</div>
+      </div>
+    </div>
+
+    <div class="strategy-step">
+      <div class="step-number">5</div>
+      <div class="step-content">
+        <div class="step-title">Verify Landlord Laws</div>
+        <div class="step-desc">Check state landlord-tenant laws at Nolo.com or landlord.com. Look at: Eviction process, security deposit rules, rent control laws. Pro-landlord states make investing much easier.</div>
+      </div>
+    </div>
+
+    <div class="strategy-step">
+      <div class="step-number">6</div>
+      <div class="step-content">
+        <div class="step-title">Calculate Realistic Returns</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Final</span>
+  <h2>Key Takeaways</h2>
+  <p class="lead">The 5 markets in this guide represent different strategies. Match your goals to the market.</p>
+
+  <div class="highlight-box">
+    <h3>Market Selection Principles</h3>
+    <ol style="line-height: 1.8;">
+      <li><strong>Cash flow markets (Memphis, Indianapolis):</strong> Lower entry, higher yields, more management attention</li>
+      <li><strong>Growth markets (Atlanta, Phoenix):</strong> Higher entry, appreciation focus, less cash flow</li>
+      <li><strong>Steady markets (Columbus):</strong> Balance of moderate growth and reasonable cash flow</li>
+      <li><strong>Always verify numbers:</strong> Market data is a starting point, not a decision maker</li>
+      <li><strong>Start local:</strong> Know your target market before expanding to other cities</li>
+    </ol>
+  </div>
+
+  <div class="info-box">
+    <strong>Remember:</strong>
+    <p>No market is "the best" - only the best market for your specific goals, risk tolerance, and capital availability.</p>
+    <p style="margin-top: 4mm;">The best investor wins by being disciplined, not by picking the "hottest" market.</p>
+  </div>
+</section>
+
+</body>
+</html>

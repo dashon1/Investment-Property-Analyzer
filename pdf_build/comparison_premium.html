@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Comparison Analysis Template - Premium</title>
+<style>
+:root {
+    --accent: #0c8a5d;
+    --ink: #1a1a2e;
+    --muted: #6b7280;
+    --paper: #ffffff;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+@page { size: Letter portrait; margin: 10mm 8mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); margin: 0; padding: 0; font-size: 10pt; line-height: 1.5; }
+.cover { page-break-after: always; min-height: 260mm; padding: 25mm 15mm; background: linear-gradient(135deg, #0c8a5d 0%, #1a1a2e 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+.cover .tag { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 20mm; }
+.cover h1 { font-size: 26pt; font-weight: 700; margin: 0 0 10mm 0; line-height: 1.1; }
+.cover .subtitle { font-size: 13pt; opacity: 0.9; margin: 0 0 40mm 0; }
+.cover-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-info { text-align: right; font-size: 9pt; opacity: 0.8; line-height: 1.8; }
+.page { page-break-after: always; padding: 12mm 0; }
+.page:last-child { page-break-after: auto; }
+.section-num { display: block; font-size: 8pt; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 4mm; text-transform: uppercase; }
+h2 { font-size: 14pt; font-weight: 700; color: var(--ink); margin: 0 0 6mm 0; border-bottom: 2px solid var(--accent); padding-bottom: 3mm; }
+h3 { font-size: 11pt; font-weight: 700; color: var(--accent); margin: 5mm 0 3mm 0; }
+.lead { font-size: 10pt; color: var(--muted); margin: 0 0 5mm 0; font-style: italic; }
+.compare-table { width: 100%; border-collapse: collapse; margin: 5mm 0; }
+.compare-table th { background: var(--accent); color: white; padding: 4mm 3mm; text-align: left; font-size: 9pt; }
+.compare-table td { padding: 3mm; border: 1px solid #ddd; font-size: 9pt; vertical-align: top; }
+.compare-table tr:nth-child(even) td { background: #f9f9f9; }
+.compare-table .highlight { background: #dcfce7; font-weight: 600; }
+.compare-table .warning { background: #fef3c7; }
+.compare-table .danger { background: #fee2e2; }
+.input-cell { background: #fffef0; min-height: 8mm; }
+.section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6mm; margin: 6mm 0; page-break-inside: avoid; }
+.winner-box { background: linear-gradient(135deg, #dcfce7 0%, #10b981 100%); color: white; padding: 8mm; border-radius: 8px; margin: 6mm 0; text-align: center; }
+.winner-box h3 { color: white; margin: 0 0 4mm 0; }
+.winner-box .score { font-size: 36pt; font-weight: 700; }
+.score-card { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; margin: 6mm 0; }
+.score-item { background: white; border: 2px solid var(--accent); border-radius: 6px; padding: 4mm; text-align: center; }
+.score-item .property-name { font-weight: 600; font-size: 9pt; margin-bottom: 2mm; }
+.score-item .score-value { font-size: 20pt; font-weight: 700; color: var(--accent); }
+.score-item .score-label { font-size: 8pt; color: var(--muted); }
+.tie-breaker { background: #fef3c7; border-left: 4px solid var(--warning); padding: 5mm; margin: 5mm 0; }
+.legend { display: flex; gap: 6mm; margin: 6mm 0; font-size: 9pt; }
+.legend-item { display: flex; align-items: center; gap: 2mm; }
+.legend-color { width: 8mm; height: 8mm; border-radius: 2px; }
+.form-input { background: #fffef0; border: 1px solid #ddd; border-radius: 4px; padding: 3mm; margin: 2mm 0; min-height: 6mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="tag">Investment Property Analyzer</div>
+  <h1>Property Comparison Analysis Template</h1>
+  <p class="subtitle">Side-by-side evaluation framework to compare multiple investment properties and make data-driven decisions</p>
+  <div class="cover-meta">
+    <div class="cover-info">PREMIUM TOOL<br/>Version 2.0 | May 2026<br/>Compare Up to 5 Properties</div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Introduction</span>
+  <h2>How to Use This Comparison Template</h2>
+  <p class="lead">Compare up to 5 properties side-by-side using consistent metrics. The property with the highest score isn't always the best - it's about matching your goals.</p>
+
+  <div class="section">
+    <h3>When to Use This Template</h3>
+    <ul style="line-height: 1.6;">
+      <li><strong>Market Research:</strong> Comparing multiple markets before selecting one</li>
+      <li><strong>Deal Analysis:</strong> Comparing 2-4 properties in the same market</li>
+      <li><strong>Offer Decision:</strong> Deciding between competing properties</li>
+      <li><strong>Portfolio Review:</strong> Evaluating existing holdings against alternatives</li>
+    </ul>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-color" style="background: #dcfce7;"></div>
+      <span>Best in category</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #fef3c7;"></div>
+      <span>Above average</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background: #fee2e2;"></div>
+      <span>Below average</span>
+    </div>
+  </div>
+
+  <h3>Scoring System (1-5 Scale)</h3>
+  <table class="compare-table">
+    <tr>
+      <th>Score</th>
+      <th>Cap Rate / CoC</th>
+      <th>Cash Flow</th>
+      <th>Location</th>
+      <th>Condition</th>
+      <th>Financing</th>
+    </tr>
+    <tr>
+      <td><strong>5 - Excellent</strong></td>
+      <td>>8% / >15%</td>
+      <td>>$800/mo</td>
+      <td>Best in market</td>
+      <td>Move-in ready</td>
+      <td>Excellent terms</td>
+    </tr>
+    <tr>
+      <td><strong>4 - Good</strong></td>
+      <td>6-8% / 10-15%</td>
+      <td>$400-800/mo</td>
+      <td>Above average</td>
+      <td>Minor repairs</td>
+      <td>Good terms</td>
+    </tr>
+    <tr>
+      <td><strong>3 - Average</strong></td>
+      <td>5-6% / 8-10%</td>
+      <td>$200-400/mo</td>
+      <td>Average area</td>
+      <td>Moderate work</td>
+      <td>Standard terms</td>
+    </tr>
+    <tr>
+      <td><strong>2 - Below Avg</strong></td>
+      <td>4-5% / 5-8%</td>
+      <td>$0-200/mo</td>
+      <td>Below average</td>
+      <td>Significant work</td>
+      <td>Below market</td>
+    </tr>
+    <tr>
+      <td><strong>1 - Poor</strong></td>
+      <td>&lt;4% / &lt;5%</td>
+      <td>Negative</td>
+      <td>Problem area</td>
+      <td>Major rehab</td>
+      <td>Difficult terms</td>
+    </tr>
+  </table>
+</section>
+
+<section class="page">
+  <span class="section-num">Section 1</span>
+  <h2>Property Profiles</h2>
+  <p class="lead">Enter basic information for each property. Be consistent - use the same source for all property data.</p>
+
+  <table class="compare-table">
+    <tr>
+      <th style="width: 15%;">Field</th>
+      <th style="width: 17%;">Property 1</th>
+      <th style="width: 17%;">Property 2</th>
+      <th style="width: 17%;">Property 3</th>
+      <th style="width: 17%;">Property 4</th>
+      <th style="width: 17%;">Property 5</th>
+    </tr>
+    <tr>
+      <td><strong>Address/ID</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Property Type</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Units/Beds/Baths</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Year Built</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Square Footage</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Asking Price</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Market Value (ARV)</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Discount/Premium</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Repair Estimate</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Monthly Rent (verified)</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+  </table>
+</section>
+
+<section class="page">
+  <span class="section-num">Section 2</span>
+  <h2>Financial Metrics Comparison</h2>
+  <p class="lead">The numbers don't lie. Fill in actual figures from your analysis - not estimates or "what ifs."</p>
+
+  <table class="compare-table">
+    <tr>
+      <th style="width: 20%;">Metric</th>
+      <th>Property 1</th>
+      <th>Property 2</th>
+      <th>Property 3</th>
+      <th>Property 4</th>
+      <th>Property 5</th>
+    </tr>
+    <tr>
+      <td><strong>Down Payment ($)</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Loan Amount</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Interest Rate</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Monthly P&I</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr>
+      <td><strong>Total Cash Required</strong></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+      <td class="input-cell"></td>
+    </tr>
+    <tr style="background: var(--accent); color: white;">
+      <td><strong>Cap Rate</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr style="background: var(--accent); color: white;">
+      <td><strong>Cash-on-Cash Return</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr style="background: var(--accent); color: white;">
+      <td><strong>Monthly Cash Flow</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr style="background: var(--accent); color: white;">
+      <td><strong>Annual Cash Flow</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr style="background: var(--accent); color: white;">
+      <td><strong>DCR</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr style="background: var(--accent); color: white;">
+      <td><strong>Break-even Ratio</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr style="background: var(--accent); color: white;">
+      <td><strong>GRM</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </table>
+
+  <div class="tie-breaker">
+    <strong>Tie-Breaker Rules:</strong>
+    <ol style="margin: 3mm 0 0 0; padding-left: 6mm; font-size: 9pt;">
+      <li>If Cap Rate is equal, lower cash required wins (better liquidity)</li>
+      <li>If Cash-on-Cash is equal, lower vacancy assumption wins (more conservative)</li>
+      <li>If metrics are equal, better condition wins (less risk)</li>
+    </ol>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Section 3</span>
+  <h2>Scoring Matrix</h2>
+  <p class="lead">Rate each property 1-5 on each factor. Be honest - don't inflate scores to justify your favorite.</p>
+
+  <table class="compare-table">
+    <tr>
+      <th style="width: 18%;">Category</th>
+      <th>P1</th>
+      <th>P2</th>
+      <th>P3</th>
+      <th>P4</th>
+      <th>P5</th>
+      <th>Weight</th>
+    </tr>
+    <tr>
+      <td><strong>Financial Returns</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td rowspan="3">40%</td>
+    </tr>
+    <tr>
+      <td>Cap Rate Performance</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Cash-on-Cash Return</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Cash Flow Stability</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><strong>Property Quality</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td rowspan="3">25%</td>
+    </tr>
+    <tr>
+      <td>Condition/Less Work</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Age/Quality Construction</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Features/Amenities</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><strong>Location</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td rowspan="3">20%</td>
+    </tr>
+    <tr>
+      <td>Neighborhood Quality</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>School District</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Job Market/Demand</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td><strong>Deal Terms</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td rowspan="3">15%</td>
+    </tr>
+    <tr>
+      <td>Price vs Value</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Financing Ease</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Motivated Seller?</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr style="background: var(--accent); color: white;">
+      <td><strong>WEIGHTED TOTAL</strong></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td>100%</td>
+    </tr>
+  </table>
+</section>
+
+<section class="page">
+  <span class="section-num">Section 4</span>
+  <h2>Pros, Cons, and Risks</h2>
+  <p class="lead">Document what the numbers don't tell you. Each property has unique factors that affect your decision.</p>
+
+  <table class="compare-table" style="margin: 8mm 0;">
+    <tr>
+      <th style="width: 10%;">Property</th>
+      <th style="width: 45%;">Key Pros</th>
+      <th style="width: 45%;">Key Cons / Risks</th>
+    </tr>
+    <tr>
+      <td><strong>Property 1</strong></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+    </tr>
+    <tr>
+      <td><strong>Property 2</strong></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+    </tr>
+    <tr>
+      <td><strong>Property 3</strong></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+    </tr>
+    <tr>
+      <td><strong>Property 4</strong></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+    </tr>
+    <tr>
+      <td><strong>Property 5</strong></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+      <td class="input-cell" style="min-height: 30mm;"></td>
+    </tr>
+  </table>
+</section>
+
+<section class="page">
+  <span class="section-num">Section 5</span>
+  <h2>Final Comparison and Decision</h2>
+  <p class="lead">The numbers and scores point to a clear winner. Trust the process.</p>
+
+  <div class="winner-box">
+    <h3>WINNING PROPERTY</h3>
+    <p style="font-size: 16pt; margin: 4mm 0;"><strong>Property #_________</strong></p>
+    <div class="score" id="winner-score">__/25</div>
+    <p style="margin-top: 4mm;">Weighted Score (out of 25)</p>
+  </div>
+
+  <h3>Reason for Selection</h3>
+  <div class="form-input" style="min-height: 30mm;"></div>
+
+  <h3>Runner-Up Properties (if any)</h3>
+  <div class="form-input" style="min-height: 20mm;"></div>
+
+  <h3>Properties to Pass On</h3>
+  <div class="form-input" style="min-height: 20mm;"></div>
+
+  <div class="tie-breaker">
+    <strong>Decision Made:</strong> ☐ Proceed with winner ☐ Need more research ☐ Pass on all ☐ Revisit later
+    <p style="margin-top: 4mm;"><strong>Next Steps:</strong></p>
+    <div class="form-input" style="min-height: 25mm;"></div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Example</span>
+  <h2>Real Comparison Example: 3-Market Analysis</h2>
+  <p class="lead">See how the comparison template works with real data from 3 different markets.</p>
+
+  <table class="compare-table">
+    <tr>
+      <th>Metric</th>
+      <th>Indianapolis Duplex</th>
+      <th>Atlanta Duplex</th>
+      <th>Memphis SFH</th>
+    </tr>
+    <tr>
+      <td><strong>Price</strong></td>
+      <td>$175,000</td>
+      <td>$285,000</td>
+      <td>$95,000</td>
+    </tr>
+    <tr>
+      <td><strong>Monthly Rent</strong></td>
+      <td>$1,500</td>
+      <td>$2,400</td>
+      <td>$1,100</td>
+    </tr>
+    <tr>
+      <td><strong>Cap Rate</strong></td>
+      <td class="highlight">7.2%</td>
+      <td>5.8%</td>
+      <td class="highlight">8.5%</td>
+    </tr>
+    <tr>
+      <td><strong>Cash-on-Cash</strong></td>
+      <td>12%</td>
+      <td>11%</td>
+      <td class="highlight">17.8%</td>
+    </tr>
+    <tr>
+      <td><strong>Monthly Cash Flow</strong></td>
+      <td class="highlight">$576</td>
+      <td>$450</td>
+      <td>$420</td>
+    </tr>
+    <tr>
+      <td><strong>Cash Required</strong></td>
+      <td>$52,000</td>
+      <td>$85,000</td>
+      <td class="highlight">$32,000</td>
+    </tr>
+    <tr>
+      <td><strong>DCR</strong></td>
+      <td class="highlight">1.32</td>
+      <td>1.28</td>
+      <td>1.18</td>
+    </tr>
+    <tr>
+      <td><strong>Weighted Score</strong></td>
+      <td class="highlight">21/25</td>
+      <td>17/25</td>
+      <td>18/25</td>
+    </tr>
+  </table>
+
+  <div class="winner-box">
+    <h3>ANALYSIS RESULT</h3>
+    <p><strong>Indianapolis Duplex wins</strong> despite not having the highest cash flow because:</p>
+    <ol style="text-align: left; max-width: 120mm; margin: 6mm auto; font-size: 10pt;">
+      <li>Best balance of all metrics</li>
+      <li>Highest DCR = safest (more margin for error)</li>
+      <li>Moderate cash required = good liquidity</li>
+      <li>Stable market = easier to manage long-term</li>
+    </ol>
+    <p style="margin-top: 4mm;">Memphis had higher returns but lower DCR and more management risk.</p>
+  </div>
+</section>
+
+</body>
+</html>

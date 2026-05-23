@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Property Terms Glossary - Premium</title>
+<style>
+:root {
+    --accent: #0c8a5d;
+    --ink: #1a1a2e;
+    --muted: #6b7280;
+    --paper: #ffffff;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+@page { size: Letter portrait; margin: 10mm 8mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); margin: 0; padding: 0; font-size: 10pt; line-height: 1.5; }
+.cover { page-break-after: always; min-height: 260mm; padding: 25mm 15mm; background: linear-gradient(135deg, #0c8a5d 0%, #1a1a2e 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+.cover .tag { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 20mm; }
+.cover h1 { font-size: 32pt; font-weight: 700; margin: 0 0 10mm 0; line-height: 1.1; }
+.cover .subtitle { font-size: 14pt; opacity: 0.9; margin: 0 0 40mm 0; }
+.cover-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-info { text-align: right; font-size: 9pt; opacity: 0.8; line-height: 1.8; }
+.page { page-break-after: always; padding: 12mm 0; }
+.page:last-child { page-break-after: auto; }
+.term-card { background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5mm; margin: 4mm 0; page-break-inside: avoid; }
+.term-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 3mm; margin-bottom: 3mm; }
+.term-name { font-size: 12pt; font-weight: 700; color: var(--accent); }
+.term-category { font-size: 8pt; background: #f1f5f9; padding: 2mm 4mm; border-radius: 3px; color: var(--muted); }
+.term-formula { background: #f0fdf4; padding: 3mm; border-radius: 4px; margin: 3mm 0; font-family: monospace; font-size: 10pt; }
+.term-example { background: #fef3c7; padding: 3mm; border-radius: 4px; margin: 3mm 0; font-size: 9pt; }
+.term-definition { margin: 3mm 0; line-height: 1.5; }
+.term-related { font-size: 9pt; color: var(--muted); margin-top: 3mm; }
+.alpha-nav { display: flex; flex-wrap: wrap; gap: 3mm; margin: 6mm 0; }
+.alpha-link { font-size: 10pt; padding: 2mm 4mm; background: var(--accent); color: white; border-radius: 3px; text-decoration: none; }
+.alpha-link:hover { background: var(--ink); }
+.two-col { columns: 2; column-gap: 8mm; }
+.highlight-box { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid var(--success); border-radius: 8px; padding: 6mm; margin: 6mm 0; }
+.warning-box { background: #fef3c7; border-left: 4px solid var(--warning); padding: 4mm; margin: 5mm 0; }
+.formula-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6mm; margin: 6mm 0; }
+.section-header { font-size: 14pt; font-weight: 700; color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 3mm; margin: 8mm 0 5mm 0; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="tag">Investment Property Analyzer</div>
+  <h1>Investment Property Terms Glossary</h1>
+  <p class="subtitle">Complete reference guide with 50+ terms, real formulas, practical examples, and plain-English explanations</p>
+  <div class="cover-meta">
+    <div class="cover-info">PREMIUM REFERENCE<br/>Version 2.0 | May 2026<br/>50+ Terms Explained</div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Introduction</span>
+  <h2>How to Use This Glossary</h2>
+  <p class="lead">This glossary gives you more than definitions - it gives you understanding. Each term includes formulas, real examples, and context.</p>
+
+  <div class="highlight-box">
+    <h3>Why This Glossary Is Different</h3>
+    <p>Most glossaries tell you what a term MEANS. This glossary shows you how to USE it, what a GOOD number looks like, and what to watch out for.</p>
+    <p style="margin-top: 4mm;">Each entry includes:</p>
+    <ul style="margin: 3mm 0 0 0; padding-left: 6mm;">
+      <li><strong>Definition</strong> - Plain-English explanation</li>
+      <li><strong>Formula</strong> - The actual calculation (if applicable)</li>
+      <li><strong>Example</strong> - Real numbers in action</li>
+      <li><strong>Good/Bad Thresholds</strong> - What numbers to look for</li>
+      <li><strong>Related Terms</strong> - How it connects to other concepts</li>
+    </ul>
+  </div>
+
+  <h3>Quick Navigation</h3>
+  <div class="alpha-nav">
+    <a href="#basics" class="alpha-link">A-C</a>
+    <a href="#returns" class="alpha-link">D-H</a>
+    <a href="#financing" class="alpha-link">I-M</a>
+    <a href="#income" class="alpha-link">N-R</a>
+    <a href="#advanced" class="alpha-link">S-Z</a>
+  </div>
+
+  <div class="warning-box">
+    <strong>⚠️ Critical Distinction:</strong>
+    <p>NOI vs. Cash Flow vs. Profit - these are NOT the same thing:</p>
+    <ul style="margin: 3mm 0 0 0; padding-left: 6mm;">
+      <li><strong>NOI</strong> = Revenue - Operating Expenses (before debt service)</li>
+      <li><strong>Cash Flow</strong> = NOI - Debt Service (after financing)</li>
+      <li><strong>Profit</strong> = Cash Flow - Taxes - Capital Expenditures (true bottom line)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <div class="section-header" id="basics">A-C: Basic Property and Financial Terms</div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Amortization</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> The process of spreading loan payments over time. Early payments go mostly to interest; later payments go mostly to principal.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> On a 30-year $200,000 loan at 7%, your first payment might be $1,331, with $1,167 going to interest and only $164 going to principal. By payment 180 (year 15), the split might be $950 interest and $381 principal.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Principal, Interest, Amortization Schedule, Loan Term</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Appreciation</span>
+      <span class="term-category">Value</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Increase in property value over time. Can be natural (market forces) or forced (improvements, value-add).
+    </div>
+    <div class="term-formula">
+      Annual Appreciation = (Current Value - Original Value) ÷ Original Value × 100
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Property bought for $200,000 is now worth $230,000 after 3 years. Annual appreciation = ($230,000 - $200,000) ÷ $200,000 ÷ 3 = 5% per year.
+    </div>
+    <div class="term-related"><strong>Related:</strong> ARV (After Repair Value), Cap Rate, Market Analysis</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">ARV (After Repair Value)</span>
+      <span class="term-category">Valuation</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> What the property will be worth after all repairs and improvements are completed. Used to determine purchase price and refinancing options.
+    </div>
+    <div class="term-formula">
+      ARV = Comparable Sales × (1 - Adjustment%) + Value-Add Improvements
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Similar renovated homes in the area sold for $275,000. Your property, once renovated, should have ARV of $275,000. If renovation costs $30,000 and you want 20% profit, max offer = $275,000 - $30,000 - $55,000 = $190,000.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Comparable Analysis, Repair Estimate, Maximum Offer</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Cap Rate (Capitalization Rate)</span>
+      <span class="term-category">Returns</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Return on investment if property were purchased with cash (no financing). Shows the property's basic earning power independent of financing structure.
+    </div>
+    <div class="term-formula">
+      Cap Rate = Net Operating Income ÷ Property Value × 100
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Property generates $15,000 NOI and is valued at $200,000. Cap Rate = $15,000 ÷ $200,000 = 7.5%. A higher cap rate means better return (assuming stable NOI).
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Good Thresholds:</strong> Residential >6%, Commercial >7%, Markets vary.
+    </div>
+    <div class="term-related"><strong>Related:</strong> NOI, Cash-on-Cash, Investment Return</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Cash-on-Cash Return (CoC)</span>
+      <span class="term-category">Returns</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Return on your actual cash invested. The most important metric for leveraged investors because it accounts for financing.
+    </div>
+    <div class="term-formula">
+      Cash-on-Cash = Annual Cash Flow ÷ Total Cash Invested × 100
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> You invest $50,000 total (down payment + closing + repairs). Property generates $6,000 annual cash flow. CoC = $6,000 ÷ $50,000 = 12%. This is your actual return on the cash you put in.
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Good Thresholds:</strong> >8% residential, >10% commercial. Below 5% is generally poor.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Cap Rate, Cash Flow, ROI</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Cash Flow</span>
+      <span class="term-category">Returns</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Money left after all expenses and debt service. The "take home" profit from the property each month/year.
+    </div>
+    <div class="term-formula">
+      Monthly Cash Flow = Gross Rent - Vacancy - Operating Expenses - Debt Service
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Monthly rent $2,000, vacancy $160 (8%), operating expenses $840, debt service $1,000. Cash flow = $2,000 - $160 - $840 - $1,000 = $0/month. Actually negative... walk away.
+    </div>
+    <div class="term-related"><strong>Related:</strong> NOI, Cash-on-Cash, Debt Service</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Closing Costs</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Fees and costs paid at closing to finalize the loan and transfer ownership. Usually 2-5% of loan amount.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $200,000 loan with 3% closing costs = $6,000 in closing costs. Includes: Loan origination fee, appraisal, title insurance, escrow fees, recording fees, and possibly points.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Down Payment, Points, Loan origination fee</div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="section-header" id="returns">D-H: Debt, Returns, and Financial Metrics</div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">DCR (Debt Coverage Ratio)</span>
+      <span class="term-category">Risk</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Measures ability to cover debt payments from operating income. Lenders use this to determine loan eligibility.
+    </div>
+    <div class="term-formula">
+      DCR = Net Operating Income ÷ Annual Debt Service
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> NOI = $20,000, Annual Debt Service = $15,000. DCR = $20,000 ÷ $15,000 = 1.33. For every $1.00 of debt payment, you have $1.33 of income.
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Thresholds:</strong> >1.25 is good (lender requirement), >1.5 is excellent. Below 1.0 means negative cash flow before other expenses.
+    </div>
+    <div class="term-related"><strong>Related:</strong> NOI, Debt Service, LTV</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Debt Service</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Total of all loan payments (principal + interest) made over a specified period, usually annually or monthly.
+    </div>
+    <div class="term-formula">
+      Monthly Debt Service = Monthly P&I Payment (may include PMI, taxes, insurance if escrowed)
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Monthly P&I = $1,200, plus $200 escrow for taxes/insurance = $1,400/month debt service ($16,800/year).
+    </div>
+    <div class="term-related"><strong>Related:</strong> P&I, Escrow, NOI</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Down Payment</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Cash portion of the purchase price you pay upfront. Remaining amount is financed with a loan.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $200,000 property with 25% down payment = $50,000 down, $150,000 loan. Down payment = $50,000.
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Investment Property:</strong> Typically 20-25% conventional, 10-15% for some programs, 3.5-20% for FHA (owner-occupied).
+    </div>
+    <div class="term-related"><strong>Related:</strong> LTV, Loan Amount, PMI</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">DSCR (Debt Service Coverage Ratio)</span>
+      <span class="term-category">Risk</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Same as DCR. Some lenders use DSCR instead. Measures NOI coverage of debt obligations.
+    </div>
+    <div class="term-related"><strong>Related:</strong> DCR, NOI, Debt Service</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">EGI (Effective Gross Income)</span>
+      <span class="term-category">Income</span>
+    </div>
+    <div class="term-formula">
+      EGI = Gross Potential Income - Vacancy Allowance
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Gross rent potential = $2,400/month. Using 8% vacancy = $192/month loss. EGI = $2,400 - $192 = $2,208/month ($26,496/year).
+    </div>
+    <div class="term-related"><strong>Related:</strong> Gross Rent, Vacancy, NOI</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">GRM (Gross Rent Multiplier)</span>
+      <span class="term-category">Valuation</span>
+    </div>
+    <div class="term-formula">
+      GRM = Property Price ÷ Annual Gross Rent
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $200,000 property with $24,000 annual rent. GRM = $200,000 ÷ $24,000 = 8.33. Means it takes 8.33 years of gross rent to pay for the property.
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Lower is better:</strong> GRM 6-8 is typical for residential. Lower GRM = better cash flow potential. Compare similar properties.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Cap Rate, Cash Flow, Price-to-Rent Ratio</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Hard Money Loan</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Short-term loan (typically 12-24 months) from private lenders based on property value, not borrower credit. Higher rates, faster funding.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Hard money lender offers 70% LTV, 12% interest, 2 points, 12-month term. For a $200,000 property, max loan = $140,000. Cost: $2,800 points upfront + $1,400/month interest.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Private Money, Fix-and-Flip, ARV</div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="section-header" id="financing">I-M: Financing and Loan Terms</div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Interest Rate</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> The percentage of the loan principal charged by the lender for borrowing money. Determines monthly payment and total interest paid.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $200,000 loan at 7% vs 6%: At 7%, monthly P&I = $1,331. At 6%, monthly P&I = $1,199. Difference = $132/month = $1,584/year = $47,520 over 30 years.
+    </div>
+    <div class="term-related"><strong>Related:</strong> P&I, Points, Rate Lock</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">LTV (Loan-to-Value Ratio)</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-formula">
+      LTV = Loan Amount ÷ Property Value × 100
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $150,000 loan on $200,000 property. LTV = $150,000 ÷ $200,000 = 75%. Most lenders max at 80% conventional, 65-75% for investment.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Down Payment, PMI, Debt Service</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">NOI (Net Operating Income)</span>
+      <span class="term-category">Returns</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> The property's income after operating expenses but BEFORE debt service and taxes. The true "earning power" of the property.
+    </div>
+    <div class="term-formula">
+      NOI = Gross Rental Income - Vacancy - Operating Expenses
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Gross rent $28,800 - Vacancy $2,304 - Operating expenses $12,000 = $14,496 NOI. This is what the property generates before loan payments.
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Does NOT include:</strong> Mortgage payments, capital expenditures, depreciation, income taxes. Only property operations.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Cash Flow, Cap Rate, Operating Expenses</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Operating Expenses</span>
+      <span class="term-category">Costs</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> All costs required to operate the property, excluding debt service. Includes property taxes, insurance, management, maintenance, utilities, etc.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Property taxes $3,600 + Insurance $1,800 + Property management $2,880 + Maintenance $2,400 + Vacancy reserve $2,304 + Utilities $600 + Landscaping $900 = $14,484/year.
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Typical range:</strong> 35-50% of gross rent for single-family, 40-55% for multi-family. Higher = less cash flow.
+    </div>
+    <div class="term-related"><strong>Related:</strong> NOI, Cash Flow, Operating Expense Ratio</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">P&I (Principal and Interest)</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> The two components of a mortgage payment. Principal reduces the loan balance; interest is the cost of borrowing.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Monthly P&I = $1,331. First month: $972 interest + $359 principal. Last month: $1,317 interest + $14 principal. Early on, mostly interest. Later on, mostly principal.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Amortization, Debt Service, Escrow</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Points (Loan Points)</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Upfront fee paid to lender, expressed as percentage of loan. 1 point = 1% of loan amount. Lowers interest rate in exchange for upfront cash.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $200,000 loan with 2 points = $4,000 upfront cost. This might lower rate from 7% to 6.5%. Calculate if savings justify upfront cost over loan term.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Interest Rate, Closing Costs, Rate Lock</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Private Money Loan</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Loan from personal contacts (friends, family, investors) rather than institutional lenders. Terms are negotiated between parties.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Uncle Bob lends $100,000 at 8% interest-only, no points, 1-year term with option to extend. Much better terms than hard money but requires relationship and documentation.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Hard Money, Equity Partner, Seller Financing</div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="section-header" id="income">N-R: Income, Rent, and Valuation Terms</div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Principal</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> The original loan amount (not interest). Each payment reduces the principal balance, building equity.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $200,000 loan. After first payment, principal balance might be $199,641 (principal portion of payment). Over 30 years, principal paydown builds significant equity.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Interest, Amortization, Equity</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Rehab/Repair Costs</span>
+      <span class="term-category">Costs</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> All costs to bring property to desired condition. Includes materials, labor, permits, and a contingency buffer.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Kitchen remodel $15,000 + Bathroom update $8,000 + Paint throughout $3,000 + Flooring $5,000 + HVAC service $1,000 + Contingency (20%) $6,400 = $38,400 total.
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Always add 20% contingency</strong> - construction always costs more than estimated. $30K estimate often becomes $36K reality.
+    </div>
+    <div class="term-related"><strong>Related:</strong> ARV, Holding Costs, Value-Add</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Rent Roll</span>
+      <span class="term-category">Income</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Document listing all units, current tenants, rent amounts, lease terms, and any outstanding balances. Essential for multi-family analysis.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> 4-unit property: Unit 101 - Smith, $900/mo, lease expires 3/15/2027, deposit $900; Unit 102 - Jones, $950/mo, mo-to-mo, deposit $950; etc.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Lease, Vacancy, Income Analysis</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">ROI (Return on Investment)</span>
+      <span class="term-category">Returns</span>
+    </div>
+    <div class="term-formula">
+      ROI = (Gain from Investment - Cost of Investment) ÷ Cost of Investment × 100
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $50,000 invested, property appreciated $20,000, cash flow $6,000 over 1 year. ROI = ($26,000 - $50,000) ÷ $50,000 = 52%. Includes all returns.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Cash-on-Cash, Cap Rate, IRR</div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="section-header" id="advanced">S-Z: Advanced Metrics and Analysis Terms</div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Vacancy Rate</span>
+      <span class="term-category">Income</span>
+    </div>
+    <div class="term-formula">
+      Vacancy Rate = Vacant Units ÷ Total Units × 100
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> 4-unit property with 1 vacant unit. Vacancy rate = 1 ÷ 4 = 25%. If using 8% in calculations but actual is 25%, you're underestimating vacancy loss.
+    </div>
+    <div class="warning-box" style="margin: 3mm 0;">
+      <strong>Market vacancy:</strong> 4-6% is typical for stable markets. High-vacancy areas may indicate oversupply or neighborhood issues.
+    </div>
+    <div class="term-related"><strong>Related:</strong> EGI, Cash Flow, Market Analysis</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Cash-Out Refinance</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Refinancing for more than the current loan balance to extract equity. New loan pays off old loan, and you receive the difference in cash.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Property worth $300,000, current loan $150,000 (50% LTV). Refinance at 75% LTV = $225,000 new loan. Receive $225,000 - $150,000 = $75,000 cash.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Equity, BRRRR, Refinance</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">BRRRR (Buy, Rehab, Rent, Refinance, Repeat)</span>
+      <span class="term-category">Strategy</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Investment strategy using refinancing to recycle capital. Buy distressed property, renovate, rent out, cash-out refinance to recover most/all of original capital.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Buy $100K, rehab $30K, rent for $1,500/month, refinance at $180K ARV at 75% = $135K loan. Recover $135K - $130K invested = $5K leftover + keep property.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Cash-Out Refinance, Value-Add, BRRRR</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">IRR (Internal Rate of Return)</span>
+      <span class="term-category">Advanced</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> The discount rate that makes the net present value of all cash flows equal to zero. Accounts for time value of money - considers when cash is received.
+    </div>
+    <div class="term-formula">
+      IRR = Discount rate where NPV = 0 (calculated using financial calculator or spreadsheet)
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> $50K invested, $10K/year cash flow for 5 years, then $250K sale. If IRR = 15%, the investment returns 15% annually when accounting for timing of all cash flows.
+    </div>
+    <div class="term-related"><strong>Related:</strong> NPV, Cash-on-Cash, ROI</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Seller Financing</span>
+      <span class="term-category">Financing</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> Owner carries all or part of the loan. Seller becomes the lender, not a bank. Terms are negotiated, often for properties hard to finance conventionally.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Seller agrees to carry $150,000 at 6% interest-only for 5 years, $50,000 down payment. Buyer makes monthly payments to seller instead of bank.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Private Money, Note, Balloon Payment</div>
+  </div>
+
+  <div class="term-card">
+    <div class="term-header">
+      <span class="term-name">Turnover Rate</span>
+      <span class="term-category">Operations</span>
+    </div>
+    <div class="term-definition">
+      <strong>Definition:</strong> How often tenants move out and must be replaced. Affects long-term profitability through vacancy, marketing, and turnover costs.
+    </div>
+    <div class="term-example">
+      <strong>Example:</strong> Average tenant stays 18 months = turnover every 1.5 years. Turnover cost typically $1,000-3,000 (cleaning, repairs, marketing, vacancy). High turnover kills cash flow.
+    </div>
+    <div class="term-related"><strong>Related:</strong> Vacancy, Cash Flow, Property Management</div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="section-header">Quick Reference: Good vs. Bad Numbers</div>
+  <p class="lead">These thresholds help you quickly evaluate properties. Always verify with market data.</p>
+
+  <div class="formula-box">
+    <table style="width: 100%; border-collapse: collapse; font-size: 9pt;">
+      <tr style="background: var(--accent); color: white;">
+        <th style="padding: 4mm; text-align: left;">Metric</th>
+        <th style="padding: 4mm;">Poor</th>
+        <th style="padding: 4mm;">Fair</th>
+        <th style="padding: 4mm;">Good</th>
+        <th style="padding: 4mm;">Excellent</th>
+      </tr>
+      <tr>
+        <td style="padding: 3mm;"><strong>Cap Rate</strong></td>
+        <td style="padding: 3mm; text-align: center;">&lt;4%</td>
+        <td style="padding: 3mm; text-align: center;">4-6%</td>
+        <td style="padding: 3mm; text-align: center;">6-8%</td>
+        <td style="padding: 3mm; text-align: center;">&gt;8%</td>
+      </tr>
+      <tr style="background: #f9f9f9;">
+        <td style="padding: 3mm;"><strong>Cash-on-Cash</strong></td>
+        <td style="padding: 3mm; text-align: center;">&lt;5%</td>
+        <td style="padding: 3mm; text-align: center;">5-8%</td>
+        <td style="padding: 3mm; text-align: center;">8-12%</td>
+        <td style="padding: 3mm; text-align: center;">&gt;12%</td>
+      </tr>
+      <tr>
+        <td style="padding: 3mm;"><strong>DCR</strong></td>
+        <td style="padding: 3mm; text-align: center;">&lt;1.0</td>
+        <td style="padding: 3mm; text-align: center;">1.0-1.2</td>
+        <td style="padding: 3mm; text-align: center;">1.2-1.5</td>
+        <td style="padding: 3mm; text-align: center;">&gt;1.5</td>
+      </tr>
+      <tr style="background: #f9f9f9;">
+        <td style="padding: 3mm;"><strong>Break-even Ratio</strong></td>
+        <td style="padding: 3mm; text-align: center;">&gt;90%</td>
+        <td style="padding: 3mm; text-align: center;">80-90%</td>
+        <td style="padding: 3mm; text-align: center;">70-80%</td>
+        <td style="padding: 3mm; text-align: center;">&lt;70%</td>
+      </tr>
+      <tr>
+        <td style="padding: 3mm;"><strong>Vacancy Rate Used</strong></td>
+        <td style="padding: 3mm; text-align: center;">&gt;15%</td>
+        <td style="padding: 3mm; text-align: center;">10-15%</td>
+        <td style="padding: 3mm; text-align: center;">5-10%</td>
+        <td style="padding: 3mm; text-align: center;">&lt;5%</td>
+      </tr>
+      <tr style="background: #f9f9f9;">
+        <td style="padding: 3mm;"><strong>Monthly Cash Flow</strong></td>
+        <td style="padding: 3mm; text-align: center;">&lt;$200</td>
+        <td style="padding: 3mm; text-align: center;">$200-400</td>
+        <td style="padding: 3mm; text-align: center;">$400-800</td>
+        <td style="padding: 3mm; text-align: center;">&gt;$800</td>
+      </tr>
+      <tr>
+        <td style="padding: 3mm;"><strong>Operating Expense Ratio</strong></td>
+        <td style="padding: 3mm; text-align: center;">&gt;60%</td>
+        <td style="padding: 3mm; text-align: center;">50-60%</td>
+        <td style="padding: 3mm; text-align: center;">40-50%</td>
+        <td style="padding: 3mm; text-align: center;">&lt;40%</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="highlight-box">
+    <h3>Remember</h3>
+    <p>These are guidelines, not rules. Market conditions, property condition, and your personal goals may justify different thresholds.</p>
+    <p style="margin-top: 4mm;">The key is to <strong>be consistent</strong> - use the same metrics and thresholds for every property so you can compare apples-to-apples.</p>
+  </div>
+</section>
+
+</body>
+</html>

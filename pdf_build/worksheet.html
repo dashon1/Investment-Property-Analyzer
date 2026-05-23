@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental Property Evaluation Worksheet</title>
+<style>
+:root {
+    --accent: #3b82f6;
+    --ink: #1e3a5f;
+    --muted: #64748b;
+    --paper: #ffffff;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --expense: #ef4444;
+}
+@page { size: Letter portrait; margin: 12mm 10mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); margin: 0; padding: 0; font-size: 10pt; line-height: 1.5; }
+.cover { page-break-after: always; min-height: 250mm; padding: 20mm 15mm; background: linear-gradient(135deg, #3b82f6 0%, #1e3a5f 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+.cover .tag { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 15mm; }
+.cover h1 { font-size: 26pt; font-weight: 700; margin: 0 0 8mm 0; line-height: 1.2; }
+.cover .subtitle { font-size: 13pt; opacity: 0.9; margin: 0 0 30mm 0; }
+.cover-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-info { text-align: right; font-size: 9pt; opacity: 0.8; line-height: 1.6; }
+.page { page-break-after: always; padding: 10mm 0; }
+.page:last-child { page-break-after: auto; }
+.section-num { display: block; font-size: 8pt; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 3mm; text-transform: uppercase; }
+h2 { font-size: 15pt; font-weight: 700; color: var(--ink); margin: 0 0 6mm 0; border-bottom: 2px solid var(--accent); padding-bottom: 3mm; }
+.lead { font-size: 10pt; color: var(--muted); margin: 0 0 8mm 0; font-style: italic; }
+.table-card { margin: 0 0 8mm 0; }
+.table-card figcaption { font-size: 10pt; font-weight: 600; color: var(--ink); margin-bottom: 3mm; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { background: var(--accent); color: white; font-weight: 600; text-align: left; padding: 4mm 3mm; border: 1px solid var(--accent); }
+td { border: 1px solid #ddd; padding: 3mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f9f9f9; }
+.source { font-size: 8pt; color: var(--muted); margin-top: 2mm; font-style: italic; }
+.checklist-item { display: flex; margin-bottom: 4mm; border-bottom: 1px solid #eee; padding-bottom: 3mm; }
+.check-box { width: 6mm; height: 6mm; border: 2px solid var(--accent); margin-right: 4mm; flex-shrink: 0; }
+.check-content { flex: 1; }
+.check-title { font-weight: 600; color: var(--ink); margin-bottom: 1mm; }
+.check-details { font-size: 9pt; color: var(--muted); }
+.term-item { margin-bottom: 6mm; padding-bottom: 4mm; border-bottom: 1px solid #eee; }
+.term-name { font-weight: 700; color: var(--accent); font-size: 11pt; margin-bottom: 2mm; }
+.term-def { color: var(--ink); line-height: 1.6; }
+.footnotes { page-break-before: always; margin-top: 10mm; padding: 8mm; background: #f5f5f5; border-radius: 4px; }
+.footnotes h3 { font-size: 11pt; margin: 0 0 4mm 0; }
+.footnotes ul { margin: 0; padding-left: 8mm; }
+.footnotes li { font-size: 9pt; color: var(--muted); margin-bottom: 2mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="tag">Investment Property Analyzer</div>
+  <h1>Rental Property Evaluation Worksheet</h1>
+  <p class="subtitle">Investment Property Financial Analysis Toolkit</p>
+  <div class="cover-meta">
+    <div class="cover-info">EVALUATION WORKSHEET<br/>Version 1.0 | May 2026</div>
+  </div>
+</section>
+<section class='page' id='property-info'>
+<span class='section-num'>Section 1</span>
+<h2>Section 1: Property Information</h2>
+<p class='lead'>Record basic information about the property you&#x27;re evaluating.</p>
+<figure class='table-card'><figcaption>Property Details</figcaption><table><thead><tr><th>Field</th><th>Input</th></tr></thead><tbody><tr><td>Property Address</td><td></td></tr><tr><td>Property Type (Single Family / Multi-Family / Condo)</td><td></td></tr><tr><td>Number of Units</td><td></td></tr><tr><td>Year Built</td><td></td></tr><tr><td>Square Footage</td><td></td></tr><tr><td>Lot Size</td><td></td></tr><tr><td>Listing Price</td><td>$</td></tr><tr><td>Days on Market</td><td></td></tr><tr><td>MLS Number</td><td></td></tr></tbody></table></figure>
+</section><section class='page' id='location-analysis'>
+<span class='section-num'>Section 2</span>
+<h2>Section 2: Location Analysis</h2>
+<p class='lead'>Evaluate the property&#x27;s location. Rate each factor 1-5 (5 being excellent).</p>
+<figure class='table-card'><figcaption>Location Scoring (1=Poor, 5=Excellent)</figcaption><table><thead><tr><th>Factor</th><th>Score (1-5)</th><th>Notes</th></tr></thead><tbody><tr><td>Neighborhood desirability</td><td>_____</td><td></td></tr><tr><td>School district quality</td><td>_____</td><td></td></tr><tr><td>Job market proximity</td><td>_____</td><td></td></tr><tr><td>Public transportation access</td><td>_____</td><td></td></tr><tr><td>Shopping &amp; amenities nearby</td><td>_____</td><td></td></tr><tr><td>Crime rate (inverse)</td><td>_____</td><td></td></tr><tr><td>Future development in area</td><td>_____</td><td></td></tr><tr><td>Natural disaster risk</td><td>_____</td><td></td></tr><tr><td>Proximity to highways/main roads</td><td>_____</td><td></td></tr><tr><td>Overall Location Score</td><td>/50</td><td></td></tr></tbody></table></figure>
+</section><section class='page' id='property-condition'>
+<span class='section-num'>Section 3</span>
+<h2>Section 3: Property Condition Assessment</h2>
+<p class='lead'>Evaluate the physical condition of the property. Rate each item 1-5.</p>
+<figure class='table-card'><figcaption>Physical Condition Scoring (1=Poor, 5=Excellent)</figcaption><table><thead><tr><th>Component</th><th>Score (1-5)</th><th>Notes / Estimated Repair Cost</th></tr></thead><tbody><tr><td>Roof condition</td><td>_____</td><td>$</td></tr><tr><td>HVAC system age/condition</td><td>_____</td><td>$</td></tr><tr><td>Plumbing (pipes, water heater)</td><td>_____</td><td>$</td></tr><tr><td>Electrical system</td><td>_____</td><td>$</td></tr><tr><td>Foundation &amp; structural</td><td>_____</td><td>$</td></tr><tr><td>Exterior (siding, paint, trim)</td><td>_____</td><td>$</td></tr><tr><td>Interior (floors, walls, ceilings)</td><td>_____</td><td>$</td></tr><tr><td>Kitchen condition</td><td>_____</td><td>$</td></tr><tr><td>Bathroom condition</td><td>_____</td><td>$</td></tr><tr><td>Windows &amp; doors</td><td>_____</td><td>$</td></tr><tr><td>Appliances included</td><td>_____</td><td>$</td></tr><tr><td>Landscaping &amp; curb appeal</td><td>_____</td><td>$</td></tr><tr><td>Total Condition Score</td><td>/65</td><td></td></tr></tbody></table></figure>
+</section><section class='page' id='financial-analysis'>
+<span class='section-num'>Section 4</span>
+<h2>Section 4: Financial Analysis</h2>
+<p class='lead'>Enter the financial details of the potential investment.</p>
+<figure class='table-card'><figcaption>Purchase Financing</figcaption><table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>Purchase Price</td><td>$</td></tr><tr><td>Down Payment</td><td>$</td></tr><tr><td>Loan Amount</td><td>$</td></tr><tr><td>Interest Rate</td><td>%</td></tr><tr><td>Loan Term</td><td>years</td></tr><tr><td>Monthly Mortgage (P&amp;I)</td><td>$</td></tr><tr><td>Closing Costs</td><td>$</td></tr></tbody></table></figure>
+<figure class='table-card'><figcaption>Monthly Income &amp; Expenses</figcaption><table><thead><tr><th>Item</th><th>Monthly</th></tr></thead><tbody><tr><td>Gross Monthly Rent</td><td>$</td></tr><tr><td>Other Income</td><td>$</td></tr><tr><td>Total Income</td><td>$</td></tr><tr><td>Property Taxes</td><td>$</td></tr><tr><td>Insurance</td><td>$</td></tr><tr><td>HOA Fees</td><td>___</td></tr><tr><td>Property Management (if applicable)</td><td>$</td></tr><tr><td>Maintenance Reserve</td><td>$</td></tr><tr><td>Vacancy Reserve</td><td>$</td></tr><tr><td>Utilities (if landlord pays)</td><td>$</td></tr><tr><td>Other Expenses</td><td>$</td></tr><tr><td>Total Expenses</td><td>$</td></tr><tr><td>Net Cash Flow</td><td>$</td></tr></tbody></table></figure>
+</section><section class='page' id='market-analysis'>
+<span class='section-num'>Section 5</span>
+<h2>Section 5: Market Analysis</h2>
+<p class='lead'>Research the local rental market to validate your investment assumptions.</p>
+<figure class='table-card'><figcaption>Market Research Data</figcaption><table><thead><tr><th>Metric</th><th>Data</th></tr></thead><tbody><tr><td>Average Rent for Similar Properties</td><td>$</td></tr><tr><td>Rent Range (Low - High)</td><td>$ - $</td></tr><tr><td>Vacancy Rate in Area</td><td>%</td></tr><tr><td>Average Days to Rent</td><td></td></tr><tr><td>Year-over-Year Rent Growth</td><td>%</td></tr><tr><td>Typical Lease Term</td><td>months</td></tr><tr><td>Tenant Demand (High/Medium/Low)</td><td></td></tr><tr><td>Comparable Properties for Sale</td><td></td></tr><tr><td>Average Days on Market (Sales)</td><td></td></tr><tr><td> appreciation (5-year)</td><td>%</td></tr></tbody></table></figure>
+</section><section class='page' id='investment-metrics'>
+<span class='section-num'>Section 6</span>
+<h2>Section 6: Investment Performance Metrics</h2>
+<p class='lead'>Calculate the key metrics to evaluate investment viability.</p>
+<figure class='table-card'><figcaption>Performance Metrics</figcaption><table><thead><tr><th>Metric</th><th>Calculation</th><th>Result</th></tr></thead><tbody><tr><td>Cap Rate</td><td>NOI / Purchase Price</td><td>______%</td></tr><tr><td>Cash-on-Cash Return</td><td>Cash Flow / Cash Invested</td><td>______%</td></tr><tr><td>Gross Rent Multiplier (GRM)</td><td>Purchase Price / Annual Rent</td><td>______</td></tr><tr><td>Debt Coverage Ratio (DCR)</td><td>NOI / Annual Debt Service</td><td>______</td></tr><tr><td>Break-even Ratio</td><td>(Expenses + Debt) / Gross Income</td><td>______%</td></tr><tr><td>Expense Ratio</td><td>Total Expenses / Gross Income</td><td>______%</td></tr><tr><td>Operating Expense Ratio</td><td>Operating Expenses / Gross Income</td><td>______%</td></tr></tbody></table></figure>
+</section><section class='page' id='scoring-summary'>
+<span class='section-num'>Section 7</span>
+<h2>Section 7: Overall Investment Score</h2>
+<p class='lead'>Calculate the composite score to determine investment quality.</p>
+<figure class='table-card'><figcaption>Scoring Summary</figcaption><table><thead><tr><th>Category</th><th>Max Score</th><th>Your Score</th></tr></thead><tbody><tr><td>Location Analysis</td><td>50</td><td></td></tr><tr><td>Property Condition</td><td>65</td><td></td></tr><tr><td>Financial Metrics (20 pts per metric ≥ threshold)</td><td>40</td><td></td></tr><tr><td>Market Strength</td><td>20</td><td></td></tr><tr><td>TOTAL SCORE</td><td>175</td><td></td></tr></tbody></table></figure>
+<figure class='table-card'><figcaption>Investment Recommendation Guide</figcaption><table><thead><tr><th>Score Range</th><th>Recommendation</th><th>Action</th></tr></thead><tbody><tr><td>150-175</td><td>Excellent Investment</td><td>Strong buy - act quickly</td></tr><tr><td>125-149</td><td>Good Investment</td><td>Consider making an offer</td></tr><tr><td>100-124</td><td>Average Investment</td><td>Negotiate better price or terms</td></tr><tr><td>75-99</td><td>Below Average</td><td>Proceed with caution or pass</td></tr><tr><td>Below 75</td><td>Poor Investment</td><td>Avoid or significantly renegotiate</td></tr></tbody></table></figure>
+</section><section class='page' id='notes'>
+<span class='section-num'>Section 8</span>
+<h2>Section 8: Additional Notes &amp; Observations</h2>
+<p class='lead'>Document any additional observations that affect your decision.</p>
+<figure class='table-card'><figcaption>Notes</figcaption><table><thead><tr><th>Observation / Note</th></tr></thead><tbody><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr></tbody></table></figure>
+</section>
+<div class="footnotes">
+            <h3>Notes & Recommendations</h3>
+            <ul>
+                <li>Scoring Tips: Location and Condition scores are weighted equally. Financial metrics score requires meeting minimum thresholds.</li><li>Recommended Thresholds: Cap Rate &gt; 6%, Cash-on-Cash &gt; 8%, DCR &gt; 1.2, GRM &lt; 15 for good investments.</li><li>Final decision should combine quantitative scores with your personal investment criteria and risk tolerance.</li>
+            </ul>
+        </div>
+</body>
+</html>

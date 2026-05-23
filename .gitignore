@@ -1,0 +1,9 @@
+# Keep PDF source files and sales page
+# Ignore build artifacts and temporary files
+*.log
+*.tmp
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.env

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental Property Evaluation Guide - Investment Property Analyzer</title>
+<style>
+@page { size: Letter; margin: 0.75in 0.6in; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Georgia, serif; color: #1a1a1a; font-size: 10pt; line-height: 1.6; }
+
+.cover {
+    page-break-after: always;
+    min-height: 9in;
+    background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5in;
+    text-align: center;
+}
+.cover h1 { font-size: 36pt; font-weight: bold; margin-bottom: 20px; line-height: 1.2; }
+.cover .subtitle { font-size: 14pt; opacity: 0.9; margin-bottom: 60px; }
+.cover .tag { font-size: 10pt; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7; margin-bottom: 30px; }
+
+.toc { page-break-after: always; padding: 40px 0; }
+.toc h2 { font-size: 18pt; color: #1e3a5f; margin-bottom: 20px; border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; }
+.toc-item { padding: 8px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; }
+
+.section { page-break-inside: avoid; padding: 25px 0; }
+.section h2 { font-size: 16pt; color: #1e3a5f; margin-bottom: 12px; border-bottom: 2px solid #1e3a5f; padding-bottom: 8px; }
+.section h3 { font-size: 12pt; color: #333; margin: 15px 0 8px 0; font-weight: bold; }
+.section p { margin-bottom: 8px; text-align: justify; }
+
+.step-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px; margin: 12px 0; }
+.step-box h4 { color: #1e3a5f; font-size: 11pt; margin-bottom: 6px; }
+
+.action-box { background: #f0fdf4; border-left: 4px solid #22c55e; padding: 12px; margin: 12px 0; }
+.action-box h4 { color: #166534; font-size: 11pt; margin-bottom: 6px; }
+
+.warning-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 12px; margin: 12px 0; }
+.warning-box h4 { color: #92400e; font-size: 11pt; margin-bottom: 6px; }
+
+.case-box { background: #fee2e2; border: 1px solid #ef4444; border-radius: 8px; padding: 15px; margin: 15px 0; }
+.case-box h4 { color: #991b1b; font-size: 12pt; margin-bottom: 8px; }
+
+.table-box { margin: 12px 0; }
+.table-box h4 { font-size: 11pt; color: #1e3a5f; margin-bottom: 8px; }
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 9pt; }
+th { background: #1e3a5f; color: white; padding: 6px 5px; text-align: left; font-weight: bold; }
+td { border: 1px solid #ddd; padding: 5px; vertical-align: top; }
+tr:nth-child(even) { background: #f9f9f9; }
+
+.score-table th { width: 40%; }
+.score-cell { text-align: center; font-weight: bold; }
+
+.checklist { margin: 12px 0; }
+.checklist li { margin: 6px 0; padding-left: 20px; position: relative; }
+.checklist li:before { content: "☐"; position: absolute; left: 0; color: #1e3a5f; font-size: 12pt; }
+
+.transform-box {
+    background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%);
+    color: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+.transform-box h4 { margin-bottom: 10px; font-size: 12pt; }
+.transform-box ul { padding-left: 20px; }
+.transform-box li { margin: 5px 0; }
+
+.summary-box {
+    background: #0c8a5d;
+    color: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.footer-note {
+    background: #1a1a2e;
+    color: white;
+    padding: 25px;
+    margin-top: 25px;
+    page-break-before: always;
+}
+.footer-note h3 { color: #3b82f6; margin-bottom: 12px; }
+.footer-note ul { padding-left: 20px; }
+.footer-note li { margin: 6px 0; font-size: 9.5pt; }
+
+.page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+    <div class="tag">Investment Property Analyzer</div>
+    <h1>Rental Property Evaluation Guide</h1>
+    <p class="subtitle">A Comprehensive System for Evaluating Residential Investment Properties</p>
+    <p style="opacity: 0.7; font-size: 10pt;">Version 1.0 | May 2026</p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <div class="toc-item"><span>Introduction: The Evaluation Framework</span><span>3</span></div>
+    <div class="toc-item"><span>Chapter 1: Location Analysis System</span><span>4</span></div>
+    <div class="toc-item"><span>Chapter 2: Property Condition Assessment</span><span>6</span></div>
+    <div class="toc-item"><span>Chapter 3: Financial Viability Check</span><span>8</span></div>
+    <div class="toc-item"><span>Chapter 4: Market Strength Evaluation</span><span>10</span></div>
+    <div class="toc-item"><span>Chapter 5: The Complete Scoring System</span><span>12</span></div>
+    <div class="toc-item"><span>Chapter 6: Real-World Case Studies</span><span>14</span></div>
+    <div class="toc-item"><span>Decision Matrix & Next Steps</span><span>16</span></div>
+</div>
+
+<!-- INTRODUCTION -->
+<div class="section">
+    <h2>Introduction: The Evaluation Framework</h2>
+
+    <p>Most first-time investors evaluate properties the same way: they fall in love with the kitchen, ignore the cracked foundation, and buy based on emotion. Then they wonder why their investment doesn't perform.</p>
+
+    <p>This guide provides a systematic approach to property evaluation. It takes the emotion out of the equation and gives you a clear, objective way to compare properties and make confident decisions.</p>
+
+    <div class="transform-box">
+        <h4>The Transformation: From Gut Feeling to Data-Driven</h4>
+        <ul>
+            <li><strong>Before:</strong> "This property feels right."</li>
+            <li><strong>After:</strong> "This property scores 87/100 and exceeds all thresholds."</li>
+            <li><strong>Before:</strong> "The seller seems trustworthy."</li>
+            <li><strong>After:</strong> "Comparable rents confirm $1,150/month, not the claimed $1,400."</li>
+            <li><strong>Before:</strong> "I hope it works out."</li>
+            <li><strong>After:</strong> "The numbers show 10.2% cash-on-cash return with 8% vacancy."</li>
+        </ul>
+    </div>
+
+    <h3>The Four Pillars of Property Evaluation</h3>
+    <p>Every investment property can be evaluated across four key dimensions:</p>
+    <ol style="margin: 10px 0 10px 30px;">
+        <li><strong>Location:</strong> Where is it? Why does that matter?</li>
+        <li><strong>Condition:</strong> What state is it in? What will it cost?</li>
+        <li><strong>Financials:</strong> Does the math work?</li>
+        <li><strong>Market:</strong> Is this a good time to invest here?</li>
+    </ol>
+    <p>Each pillar contributes equally to your overall score. A perfect property in a bad location isn't an investment—it's a hobby. A great location with terrible financials will drain your savings.</p>
+
+    <div class="warning-box">
+        <h4>The Critical Truth About Property Evaluation</h4>
+        <p>Every property can be analyzed correctly. The question isn't whether you CAN evaluate a property—it's whether you WILL take the time to do it properly before you sign the contract.</p>
+        <p style="margin-top: 8px;"><strong>The difference between successful investors and those who lose money is simple: successful investors use this system. Others rely on luck.</strong></p>
+    </div>
+</div>
+
+<!-- CHAPTER 1: LOCATION ANALYSIS -->
+<div class="section page-break">
+    <h2>Chapter 1: Location Analysis System</h2>
+
+    <p>Real estate's first rule is location, location, location. But what does that actually mean? It means you're not just buying a property—you're buying into a neighborhood, a school district, an employment hub. These factors will determine your ability to attract quality tenants and achieve appreciation.</p>
+
+    <h3>1.1 Neighborhood Assessment Framework</h3>
+    <p>Rate each factor on a scale of 1-5 (5 being excellent). Be honest—don't give credit you wouldn't give a stranger's property.</p>
+
+    <table class="score-table">
+        <tr><th colspan="2">Neighborhood Quality Scorecard</th></tr>
+        <tr><th>Factor</th><th>Score (1-5)</th></tr>
+        <tr><td>Overall neighborhood appearance and maintenance</td><td class="score-cell">_____</td></tr>
+        <tr><td>Visibility of deferred maintenance or blight</td><td class="score-cell">_____</td></tr>
+        <tr><td>Types of properties (owner-occupied vs. rental ratio)</td><td class="score-cell">_____</td></tr>
+        <tr><td>Street conditions and infrastructure</td><td class="score-cell">_____</td></tr>
+        <tr><td>Presence of vacant or abandoned properties</td><td class="score-cell">_____</td></tr>
+    </table>
+
+    <div class="step-box">
+        <h4>How to Research Neighborhoods</h4>
+        <p><strong>Step 1:</strong> Drive the neighborhood at different times (morning, evening, weekend)</p>
+        <p><strong>Step 2:</strong> Use Google Street View to see historical changes</p>
+        <p><strong>Step 3:</strong> Check crime maps (spotcrime.com, neighborhoodscout.com)</p>
+        <p><strong>Step 4:</strong> Talk to local business owners and residents</p>
+        <p><strong>Step 5:</strong> Review zoning maps for future development potential</p>
+    </div>
+
+    <h3>1.2 School District Analysis</h3>
+    <p>Even if you don't have children, school quality matters. Properties in top-rated school districts appreciate faster and rent for higher prices.</p>
+
+    <table>
+        <tr><th colspan="2">School District Research</th></tr>
+        <tr><th>Data Point</th><th>Where to Find It</th></tr>
+        <tr><td>GreatSchools.org ratings</td><td>greatschools.org</td></tr>
+        <tr><td>Test scores and rankings</td><td>State education department website</td></tr>
+        <tr><td>School boundary maps</td><td>Local school district website</td></tr>
+        <tr><td>Teacher-to-student ratios</td><td>School report cards</td></tr>
+        <tr><td>Recent academic performance trends</td><td>News articles, district reports</td></tr>
+    </table>
+
+    <h3>1.3 Employment & Economic Factors</h3>
+    <p>Strong local employment = stable rental demand. Research the major employers and employment trends:</p>
+
+    <ul class="checklist">
+        <li>Who are the top 5 employers in the area?</li>
+        <li>What industries dominate? (diversified = stable)</li>
+        <li>What's the unemployment rate trend?</li>
+        <li>Are there major employers planning expansion or contraction?</li>
+        <li>What's the average commute distance for residents?</li>
+    </ul>
+
+    <div class="action-box">
+        <h4>Location Score Calculation</h4>
+        <p><strong>Add your scores:</strong> Neighborhood + Schools + Employment + Transport + Amenities + Safety = ____ / 30</p>
+        <p><strong>Conversion:</strong> Divide by 30 and multiply by 100 = Location Score (out of 100)</p>
+        <p><strong>Example:</strong> 22/30 = 73% location score</p>
+    </div>
+</div>
+
+<!-- CHAPTER 2: PROPERTY CONDITION -->
+<div class="section page-break">
+    <h2>Chapter 2: Property Condition Assessment</h2>
+
+    <p>The physical condition of a property determines your upfront costs and long-term maintenance burden. A "good deal" that needs $30,000 in repairs isn't a good deal—it's an expensive lesson.</p>
+
+    <h3>2.1 Exterior Evaluation</h3>
+
+    <table>
+        <tr><th colspan="3">Exterior Condition Checklist</th></tr>
+        <tr><th>Component</th><th>What to Look For</th><th>Score (1-5)</th></tr>
+        <tr><td><strong>Roof</strong></td><td>Missing shingles, sagging, age (20+ years = concern)</td><td>_____</td></tr>
+        <tr><td><strong>Siding/Exterior</strong></td><td>Cracks, rot, peeling paint, missing pieces</td><td>_____</td></tr>
+        <tr><td><strong>Foundation</strong></td><td>Cracks, settling, water damage, termite damage</td><td>_____</td></tr>
+        <tr><td><strong>Windows/Doors</strong></td><td>Age, condition, energy efficiency</td><td>_____</td></tr>
+        <tr><td><strong>Driveway/Parking</strong></td><td>Cracks, drainage issues, adequate space</td><td>_____</td></tr>
+        <tr><td><strong>Landscaping</strong></td><td>Maintenance level, drainage away from foundation</td><td>_____</td></tr>
+    </table>
+
+    <div class="warning-box">
+        <h4>Red Flags: Exterior Issues That Cost Big Money</h4>
+        <ul style="margin: 5px 0 0 20px; font-size: 9pt;">
+            <li>Sagging roof = structural issues, possibly $10,000+ to fix</li>
+            <li>Foundation cracks wider than 1/4 inch = serious problem</li>
+            <li>Rotting wood near base = water damage, possibly termite damage</li>
+            <li>Multiple failing windows = energy inefficiency, $500-1000 each to replace</li>
+        </ul>
+    </div>
+
+    <h3>2.2 Interior Evaluation</h3>
+
+    <table>
+        <tr><th colspan="3">Interior Condition Checklist</th></tr>
+        <tr><th>Component</th><th>What to Look For</th><th>Score (1-5)</th></tr>
+        <tr><td><strong>Structural</strong></td><td>Cracks in walls, doors that stick, sloping floors</td><td>_____</td></tr>
+        <tr><td><strong>Electrical</strong></td><td>Outdated wiring (knob-and-tube = danger), panel age/capacity</td><td>_____</td></tr>
+        <tr><td><strong>Plumbing</strong></td><td>Pipe material (copper/PEX good, galvanized bad), water pressure</td><td>_____</td></tr>
+        <tr><td><strong>HVAC</strong></td><td>Age (15+ years = concern), last service, overall condition</td><td>_____</td></tr>
+        <tr><td><strong>Kitchen</strong></td><td>Cabinet condition, appliance age, countertops</td><td>_____</td></tr>
+        <tr><td><strong>Bathrooms</strong></td><td>Grout/mold issues, fixture condition, water pressure</td><td>_____</td></tr>
+        <tr><td><strong>Floors/Walls</strong></td><td>Water stains, damaged flooring, cracked drywall</td><td>_____</td></tr>
+    </table>
+
+    <h3>2.3 Major Systems Age Guide</h3>
+    <p>Estimate remaining useful life based on typical lifespans:</p>
+
+    <table>
+        <tr><th>System</th><th>Average Lifespan</th><th>Warning Signs</th></tr>
+        <tr><td>Roof (asphalt shingles)</td><td>20-25 years</td><td>Curling, missing, granule loss</td></tr>
+        <tr><td>HVAC (furnace/AC)</td><td>15-20 years</td><td>Rust, noise, inefficiency</td></tr>
+        <tr><td>Water Heater</td><td>10-15 years</td><td>Rust, sediment, age</td></tr>
+        <tr><td>Kitchen Cabinets</td><td>20-30 years</td><td>Dents, broken hinges, water damage</td></tr>
+        <tr><td>Carpet/Flooring</td><td>7-10 years</td><td>Wear, stains, odor</td></tr>
+        <tr><td>Garbage Disposal</td><td>10-15 years</td><td>Leaks, noise, age</td></tr>
+        <tr><td>Electrical Panel</td><td>30-40 years</td><td>Fuses vs. breakers, capacity</td></tr>
+    </table>
+
+    <div class="case-box">
+        <h4>Case Study: The $45,000 Surprise</h4>
+        <p>Robert bought a "move-in ready" duplex for $180,000. His inspection found "minor cosmetic issues." What the inspection didn't catch:</p>
+        <ul style="margin: 8px 0 0 20px; font-size: 9pt;">
+            <li>Electrical system was 40 years old knob-and-tube wiring = $8,000 to replace</li>
+            <li>HVAC was 22 years old and failing = $7,500 to replace</li>
+            <li>Galvanized plumbing throughout = $12,000 to repipe</li>
+            <li>Roof was 23 years old with hidden water damage = $15,000 to replace</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>Total unexpected costs: $42,500. His cash flow went from projected $400/month positive to $300/month negative.</strong></p>
+        <p>This guide will teach you to spot these issues before you buy.</p>
+    </div>
+</div>
+
+<!-- CHAPTER 3: FINANCIAL VIABILITY -->
+<div class="section page-break">
+    <h2>Chapter 3: Financial Viability Check</h2>
+
+    <p>Even a perfect property in a perfect location fails as an investment if the numbers don't work. This chapter ensures you understand exactly what you're getting into financially.</p>
+
+    <h3>3.1 Purchase Financials</h3>
+
+    <table>
+        <tr><th colspan="2">Purchase Analysis</th></tr>
+        <tr><td>Purchase Price</td><td>$____________</td></tr>
+        <tr><td>As-Is Value (if fixed up)</td><td>$____________</td></tr>
+        <tr><td>After Repair Value (ARV)</td><td>$____________</td></tr>
+        <tr><td>Estimated Repair Costs</td><td>$____________</td></tr>
+        <tr><td>Total Cash Needed</td><td>$____________</td></tr>
+        <tr><td>Equity Position (ARV - Total Investment)</td><td>$____________</td></tr>
+    </table>
+
+    <div class="step-box">
+        <h4>The 70% Rule for Fix-and-Flip</h4>
+        <p>Maximum purchase price should be: (ARV × 0.70) - Repair Costs</p>
+        <p><strong>Example:</strong> ARV = $250,000, Repairs = $30,000</p>
+        <p>Maximum = ($250,000 × 0.70) - $30,000 = $175,000 - $30,000 = $145,000</p>
+    </div>
+
+    <h3>3.2 Income Analysis</h3>
+    <p>Verify rent estimates independently. Never accept seller's claims without verification.</p>
+
+    <table>
+        <tr><th colspan="3">Income Verification</th></tr>
+        <tr><th>Unit</th><th>Market Rent (Researched)</th><th>Verification Source</th></tr>
+        <tr><td>Unit 1</td><td>$____________</td><td>Zillow / Apartments.com / Rentometer</td></tr>
+        <tr><td>Unit 2</td><td>$____________</td><td>Zillow / Apartments.com / Rentometer</td></tr>
+        <tr><td>Other</td><td>$____________</td><td></td></tr>
+        <tr><td><strong>Gross Monthly Rent</strong></td><td><strong>$____________</strong></td><td></td></tr>
+        <tr><td>Vacancy (8%)</td><td>$____________</td><td></td></tr>
+        <tr><td><strong>Effective Monthly Income</strong></td><td><strong>$____________</strong></td><td></td></tr>
+    </table>
+
+    <h3>3.3 Expense Analysis</h3>
+
+    <table>
+        <tr><th colspan="2">Monthly Operating Expenses</th></tr>
+        <tr><td>Property Taxes (monthly)</td><td>$____________</td></tr>
+        <tr><td>Insurance (monthly)</td><td>$____________</td></tr>
+        <tr><td>Property Management (8-10%)</td><td>$____________</td></tr>
+        <tr><td>Maintenance Reserve (5-10%)</td><td>$____________</td></tr>
+        <tr><td>HOA/Utilities/Maintenance</td><td>$____________</td></tr>
+        <tr><td><strong>Total Monthly Expenses</strong></td><td><strong>$____________</strong></td></tr>
+    </table>
+
+    <div class="summary-box">
+        <h4>Financial Viability Score</h4>
+        <p><strong>Monthly Cash Flow:</strong> Effective Income - Total Expenses - Mortgage = $____________</p>
+        <p><strong>Cash-on-Cash Return:</strong> (Annual Cash Flow ÷ Total Cash Invested) × 100 = ____%</p>
+        <p><strong>Financial Score:</strong> Based on meeting thresholds (Cap Rate >6%, Cash-on-Cash >8%)</p>
+    </div>
+</div>
+
+<!-- CHAPTER 4: MARKET STRENGTH -->
+<div class="section page-break">
+    <h2>Chapter 4: Market Strength Evaluation</h2>
+
+    <p>The best properties in declining markets struggle to appreciate. Good markets with adequate properties can still generate strong returns. Understanding market dynamics is crucial to timing and location decisions.</p>
+
+    <h3>4.1 Supply & Demand Indicators</h3>
+
+    <table>
+        <tr><th colspan="3">Market Analysis Metrics</th></tr>
+        <tr><th>Metric</th><th>What It Tells You</th><th>Your Market</th></tr>
+        <tr>
+            <td>Months of Inventory</td>
+            <td><6 months = seller's market, >6 months = buyer's market</td>
+            <td>_____ months</td>
+        </tr>
+        <tr>
+            <td>Average Days on Market</td>
+            <td>Short = high demand, long = oversupply</td>
+            <td>_____ days</td>
+        </tr>
+        <tr>
+            <td>List-to-Sale Price Ratio</td>
+            <td>High ratio = strong pricing power</td>
+            <td>_____ %</td>
+        </tr>
+        <tr>
+            <td>Rental Vacancy Rate</td>
+            <td><5% = landlord's market, >8% = tenant's market</td>
+            <td>_____ %</td>
+        </tr>
+        <tr>
+            <td>Rent Growth Rate</td>
+            <td>Positive = healthy demand</td>
+            <td>_____ %/year</td>
+        </tr>
+    </table>
+
+    <h3>4.2 Appreciation Trends</h3>
+
+    <table>
+        <tr><th colspan="3">Historical Performance</th></tr>
+        <tr><th>Time Period</th><th>Appreciation</th><th>Source</th></tr>
+        <tr><td>Last 12 months</td><td>_____ %</td><td>Zillow, Redfin, local MLS</td></tr>
+        <tr><td>Last 5 years</td><td>_____ %</td><td>FHFA, local assessors</td></tr>
+        <tr><td>Last 10 years</td><td>_____ %</td><td>FHFA, local assessors</td></tr>
+        <tr><td>Annual Average</td><td>_____ %</td><td>Calculate from above</td></tr>
+    </table>
+
+    <div class="action-box">
+        <h4>Market Score Calculation</h4>
+        <p>Combine Supply/Demand Score + Appreciation Score + Rental Demand Score</p>
+        <p><strong>Best markets for rental investment:</strong></p>
+        <ul style="margin: 5px 0 0 20px; font-size: 9pt;">
+            <li>Population growth > 1% annually</li>
+            <li>Job growth > 2% annually</li>
+            <li>Rent-to-price ratio > 1% (e.g., $1,500 rent / $200,000 price = 0.75%, need higher)</li>
+            <li>Vacancy rates < 5%</li>
+        </ul>
+    </div>
+
+    <h3>4.3 Tenant Demand Factors</h3>
+    <p>Understanding who rents in your market helps you price and position your property:</p>
+
+    <ul class="checklist">
+        <li>What are the dominant tenant profiles? (young professionals, families, students?)</li>
+        <li>What's the typical lease term? (12 months standard, 6 months for students?)</li>
+        <li>Are there major employers within commuting distance?</li>
+        <li>What's the typical move-in condition tenants expect?</li>
+        <li>Are utilities typically included or separate?</li>
+    </ul>
+
+    <div class="warning-box">
+        <h4>Market Timing Mistakes to Avoid</h4>
+        <ul style="margin: 5px 0 0 20px; font-size: 9pt;">
+            <li><strong>Don't buy at market peaks:</strong> You'll have negative equity for years</li>
+            <li><strong>Don't time the market perfectly:</strong> Time in market beats timing the market</li>
+            <li><strong>Do focus on cash flow:</strong> Even in soft markets, good cash flow properties perform</li>
+            <li><strong>Do look for distressed sellers:</strong> Market downturns create opportunities</li>
+        </ul>
+    </div>
+</div>
+
+<!-- CHAPTER 5: SCORING SYSTEM -->
+<div class="section page-break">
+    <h2>Chapter 5: The Complete Scoring System</h2>
+
+    <p>Now that you've analyzed all four pillars, it's time to combine them into a single, comparable score. This score lets you objectively compare properties and make confident decisions.</p>
+
+    <h3>5.1 Scoring Rubric</h3>
+
+    <table>
+        <tr><th>Category</th><th>Max Points</th><th>Your Score</th><th>Weight</th></tr>
+        <tr><td>Location Analysis</td><td>/30</td><td>_____</td><td>25%</td></tr>
+        <tr><td>Property Condition</td><td>/25</td><td>_____</td><td>25%</td></tr>
+        <tr><td>Financial Viability</td><td>/25</td><td>_____</td><td>25%</td></tr>
+        <tr><td>Market Strength</td><td>/20</td><td>_____</td><td>25%</td></tr>
+        <tr><td><strong>TOTAL SCORE</strong></td><td><strong>/100</strong></td><td><strong>_____</strong></td><td>100%</td></tr>
+    </table>
+
+    <h3>5.2 Investment Decision Matrix</h3>
+
+    <table>
+        <tr><th>Score Range</th><th>Recommendation</th><th>Action</th></tr>
+        <tr style="background: #dcfce7;">
+            <td><strong>80-100: Excellent</strong></td>
+            <td>Outstanding investment opportunity</td>
+            <td>Move quickly, make competitive offer</td>
+        </tr>
+        <tr style="background: #fef9c3;">
+            <td><strong>65-79: Good</strong></td>
+            <td>Strong investment, minor concerns</td>
+            <td>Make offer with inspection contingency</td>
+        </tr>
+        <tr style="background: #fef3c7;">
+            <td><strong>50-64: Average</strong></td>
+            <td>Acceptable with negotiation</td>
+            <td>Negotiate price reduction or seller concessions</td>
+        </tr>
+        <tr style="background: #fee2e2;">
+            <td><strong>35-49: Below Average</strong></td>
+            <td>Significant concerns</td>
+            <td>Major renegotiation or pass</td>
+        </tr>
+        <tr style="background: #fecaca;">
+            <td><strong>Below 35: Poor</strong></td>
+            <td>Not recommended</td>
+            <td>Walk away—no exceptions</td>
+        </tr>
+    </table>
+
+    <div class="transform-box">
+        <h4>The Scoring System in Action</h4>
+        <p><strong>Property A:</strong> Beautiful kitchen, bad location, weak financials<br>Score: 45/100 → <strong>WALK AWAY</strong></p>
+        <p><strong>Property B:</strong> Modest appearance, excellent location, strong financials<br>Score: 82/100 → <strong>MAKE OFFER</strong></p>
+        <p><strong>Property C:</strong> Average everything<br>Score: 58/100 → <strong>NEGOTIATE HARD OR PASS</strong></p>
+    </div>
+
+    <h3>5.3 Weighted Score Calculation</h3>
+    <p>Convert your raw scores to weighted percentages:</p>
+
+    <table>
+        <tr><th>Category</th><th>Raw Score</th><th>Weight</th><th>Weighted Points</th></tr>
+        <tr><td>Location (out of 30)</td><td>_____ ÷ 30</td><td>× 25%</td><td>= _____%</td></tr>
+        <tr><td>Condition (out of 25)</td><td>_____ ÷ 25</td><td>× 25%</td><td>= _____%</td></tr>
+        <tr><td>Financial (out of 25)</td><td>_____ ÷ 25</td><td>× 25%</td><td>= _____%</td></tr>
+        <tr><td>Market (out of 20)</td><td>_____ ÷ 20</td><td>× 25%</td><td>= _____%</td></tr>
+        <tr><td><strong>FINAL SCORE</strong></td><td colspan="3"><strong>= _____%</strong></td></tr>
+    </table>
+</div>
+
+<!-- CHAPTER 6: CASE STUDIES -->
+<div class="section page-break">
+    <h2>Chapter 6: Real-World Case Studies</h2>
+
+    <p>See how the scoring system works in real situations:</p>
+
+    <div class="case-box">
+        <h4>Case Study 1: The "Perfect" Condo (Score: 38/100)</h4>
+        <p><strong>Location:</strong> Trendy downtown neighborhood. 18/30. (Trendy but has homeless issues)</p>
+        <p><strong>Condition:</strong> Updated kitchen, new floors. 18/25. (Good but 25-year-old HVAC)</p>
+        <p><strong>Financials:</strong> $450,000 price, $3,200 rent = 0.71% rent ratio. 8/25. (Very poor)</p>
+        <p><strong>Market:</strong> Saturated with condos, falling prices. 5/20. (Weak)</p>
+        <p><strong>Total Score: 38/100 → WALK AWAY</strong></p>
+        <p style="margin-top: 8px;"><strong>Why:</strong> The investor who bought similar units in 2021 at $380,000 is now underwater. High HOA fees ($600/month) kill cash flow. Beautiful doesn't pay the mortgage.</p>
+    </div>
+
+    <div class="case-box">
+        <h4>Case Study 2: The "Uggo" Duplex (Score: 84/100)</h4>
+        <p><strong>Location:</strong> Working-class neighborhood with stable jobs. 22/30. (Good)</p>
+        <p><strong>Condition:</strong> Needs $25,000 in updates, but solid bones. 15/25. (Fair)</p>
+        <p><strong>Financials:</strong> $175,000 price, $2,300 rent = 1.31% ratio. 23/25. (Excellent)</p>
+        <p><strong>Market:</strong> Low vacancy, strong rental demand. 18/20. (Very strong)</p>
+        <p><strong>Total Score: 84/100 → EXCELLENT INVESTMENT</strong></p>
+        <p style="margin-top: 8px;"><strong>Outcome:</strong> After $25,000 in updates, rents increased to $2,500/month. Current owner has 14% cash-on-cash return and property has appreciated $45,000 in 3 years.</p>
+    </div>
+
+    <div class="case-box">
+        <h4>Case Study 3: The Middle Ground (Score: 62/100)</h4>
+        <p><strong>Location:</strong> Suburban, decent schools. 20/30. (Average)</p>
+        <p><strong>Condition:</strong> Move-in ready, no major repairs needed. 19/25. (Good)</p>
+        <p><strong>Financials:</strong> $295,000 price, $2,100 rent = 0.71% ratio. 12/25. (Below average)</p>
+        <p><strong>Market:</strong> Stable but not growing. 11/20. (Average)</p>
+        <p><strong>Total Score: 62/100 → NEGOTIATE OR PASS</strong></p>
+        <p style="margin-top: 8px;"><strong>What happened:</strong> Investor negotiated $20,000 price reduction to $275,000. With lower purchase price, cash-on-cash improved to 9.2%. Passed on original price.</p>
+    </div>
+
+    <div class="action-box">
+        <h4>The Key Lesson from Case Studies</h4>
+        <p><strong>Beauty doesn't pay. Cash flow does.</strong> The "uggo" duplex outperformed the "perfect" condo because the numbers worked. Use this guide to find properties where the math works, not where the kitchen sparkles.</p>
+    </div>
+</div>
+
+<!-- DECISION MATRIX -->
+<div class="section page-break">
+    <h2>Decision Matrix & Next Steps</h2>
+
+    <h3>Your Property Evaluation Score</h3>
+
+    <table>
+        <tr><th>Category</th><th>Your Score</th><th>Notes</th></tr>
+        <tr><td>Location (out of 30)</td><td>_____</td><td></td></tr>
+        <tr><td>Condition (out of 25)</td><td>_____</td><td></td></tr>
+        <tr><td>Financial Viability (out of 25)</td><td>_____</td><td></td></tr>
+        <tr><td>Market Strength (out of 20)</td><td>_____</td><td></td></tr>
+        <tr><td><strong>TOTAL SCORE (out of 100)</strong></td><td><strong>_____</strong></td><td></td></tr>
+    </table>
+
+    <h3>Investment Decision</h3>
+
+    <table>
+        <tr><th>Based on your score, this property is:</th><td></td></tr>
+        <tr><td><strong>☐ Excellent (80-100):</strong> Strong buy—act decisively</td><td>□</td></tr>
+        <tr><td><strong>☐ Good (65-79):</strong> Make offer with inspection contingency</td><td>□</td></tr>
+        <tr><td><strong>☐ Average (50-64):</strong> Negotiate hard or pass</td><td>□</td></tr>
+        <tr><td><strong>☐ Below Average (35-49):</strong> Major renegotiation or walk</td><td>□</td></tr>
+        <tr><td><strong>☐ Poor (Below 35):</strong> Walk away, no exceptions</td><td>□</td></tr>
+    </table>
+
+    <h3>If You're Moving Forward</h3>
+
+    <ul class="checklist">
+        <li>Get professional home inspection (non-negotiable)</li>
+        <li>Verify all income and expense figures independently</li>
+        <li>Get insurance quote before closing</li>
+        <li>Review HOA documents and financials (if applicable)</li>
+        <li>Order title search and survey</li>
+        <li>Negotiate repairs or price reduction based on inspection findings</li>
+        <li>Confirm financing terms and closing timeline</li>
+    </ul>
+
+    <div class="warning-box">
+        <h4>Before You Sign Anything</h4>
+        <p>Have you:</p>
+        <ul style="margin: 5px 0 0 20px; font-size: 9pt;">
+            <li>Completed ALL sections of this guide?</li>
+            <li>Verified rent comparables independently?</li>
+            <li>Budgeted for repairs and contingencies?</li>
+            <li>Run the numbers with conservative assumptions?</li>
+            <li>Calculated your cash-on-cash return and confirmed it meets your threshold?</li>
+        </ul>
+        <p style="margin-top: 8px;"><strong>If the answer to any of these is "no," you're not ready to proceed.</strong></p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-note">
+    <h3>Key Principles from This Guide</h3>
+    <ul>
+        <li><strong>Location matters, but cash flow matters more.</strong> A mediocre property in a great location with bad financials is a hobby, not an investment.</li>
+        <li><strong>Beauty is expensive.</strong> Move-in ready properties command premium prices. Ugly properties with good bones can be excellent investments.</li>
+        <li><strong>Always verify independently.</strong> Seller claims are always optimistic. Your research is the only truth.</li>
+        <li><strong>Conservative assumptions protect you.</strong> Budget for the worst; hope for the best.</li>
+        <li><strong>Scoring systems remove emotion.</strong> Use the score, not your gut. Properties don't care about your feelings.</li>
+    </ul>
+
+    <h3 style="margin-top: 20px;">Your Evaluation Checklist</h3>
+    <ul>
+        <li>□ Location Analysis Complete</li>
+        <li>□ Property Condition Assessment Done</li>
+        <li>□ Financial Viability Verified</li>
+        <li>□ Market Strength Evaluated</li>
+        <li>□ Total Score Calculated</li>
+        <li>□ Decision Made Based on Score</li>
+    </ul>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "title": "Rental Property Evaluation Worksheet",
+    "subtitle": "Investment Property Financial Analysis Toolkit",
+    "author": "MiniMax Agent",
+    "date": "2026-05-19",
+    "locale": "en-US",
+    "page_format": "Letter",
+    "style": "evaluation"
+  },
+  "theme": {
+    "accent": "#3b82f6",
+    "ink": "#1e3a5f",
+    "muted": "#64748b",
+    "paper": "#ffffff",
+    "score_good": "#22c55e",
+    "score_warn": "#f59e0b",
+    "score_bad": "#ef4444"
+  },
+  "sections": [
+    {
+      "id": "property-info",
+      "title": "Section 1: Property Information",
+      "lead": "Record basic information about the property you're evaluating.",
+      "tables": [
+        {
+          "caption": "Property Details",
+          "columns": ["Field", "Input"],
+          "rows": [
+            ["Property Address", ""],
+            ["Property Type (Single Family / Multi-Family / Condo)", ""],
+            ["Number of Units", ""],
+            ["Year Built", ""],
+            ["Square Footage", ""],
+            ["Lot Size", ""],
+            ["Listing Price", "$"],
+            ["Days on Market", ""],
+            ["MLS Number", ""]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "location-analysis",
+      "title": "Section 2: Location Analysis",
+      "lead": "Evaluate the property's location. Rate each factor 1-5 (5 being excellent).",
+      "tables": [
+        {
+          "caption": "Location Scoring (1=Poor, 5=Excellent)",
+          "columns": ["Factor", "Score (1-5)", "Notes"],
+          "rows": [
+            ["Neighborhood desirability", "_____", ""],
+            ["School district quality", "_____", ""],
+            ["Job market proximity", "_____", ""],
+            ["Public transportation access", "_____", ""],
+            ["Shopping & amenities nearby", "_____", ""],
+            ["Crime rate (inverse)", "_____", ""],
+            ["Future development in area", "_____", ""],
+            ["Natural disaster risk", "_____", ""],
+            ["Proximity to highways/main roads", "_____", ""],
+            ["Overall Location Score", "/50", ""]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "property-condition",
+      "title": "Section 3: Property Condition Assessment",
+      "lead": "Evaluate the physical condition of the property. Rate each item 1-5.",
+      "tables": [
+        {
+          "caption": "Physical Condition Scoring (1=Poor, 5=Excellent)",
+          "columns": ["Component", "Score (1-5)", "Notes / Estimated Repair Cost"],
+          "rows": [
+            ["Roof condition", "_____", "$"],
+            ["HVAC system age/condition", "_____", "$"],
+            ["Plumbing (pipes, water heater)", "_____", "$"],
+            ["Electrical system", "_____", "$"],
+            ["Foundation & structural", "_____", "$"],
+            ["Exterior (siding, paint, trim)", "_____", "$"],
+            ["Interior (floors, walls, ceilings)", "_____", "$"],
+            ["Kitchen condition", "_____", "$"],
+            ["Bathroom condition", "_____", "$"],
+            ["Windows & doors", "_____", "$"],
+            ["Appliances included", "_____", "$"],
+            ["Landscaping & curb appeal", "_____", "$"],
+            ["Total Condition Score", "/65", ""]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "financial-analysis",
+      "title": "Section 4: Financial Analysis",
+      "lead": "Enter the financial details of the potential investment.",
+      "tables": [
+        {
+          "caption": "Purchase Financing",
+          "columns": ["Item", "Amount"],
+          "rows": [
+            ["Purchase Price", "$"],
+            ["Down Payment", "$"],
+            ["Loan Amount", "$"],
+            ["Interest Rate", "%"],
+            ["Loan Term", "years"],
+            ["Monthly Mortgage (P&I)", "$"],
+            ["Closing Costs", "$"]
+          ],
+          "source": ""
+        },
+        {
+          "caption": "Monthly Income & Expenses",
+          "columns": ["Item", "Monthly"],
+          "rows": [
+            ["Gross Monthly Rent", "$"],
+            ["Other Income", "$"],
+            ["Total Income", "$"],
+            ["Property Taxes", "$"],
+            ["Insurance", "$"],
+            ["HOA Fees", "___"],
+            ["Property Management (if applicable)", "$"],
+            ["Maintenance Reserve", "$"],
+            ["Vacancy Reserve", "$"],
+            ["Utilities (if landlord pays)", "$"],
+            ["Other Expenses", "$"],
+            ["Total Expenses", "$"],
+            ["Net Cash Flow", "$"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "market-analysis",
+      "title": "Section 5: Market Analysis",
+      "lead": "Research the local rental market to validate your investment assumptions.",
+      "tables": [
+        {
+          "caption": "Market Research Data",
+          "columns": ["Metric", "Data"],
+          "rows": [
+            ["Average Rent for Similar Properties", "$"],
+            ["Rent Range (Low - High)", "$ - $"],
+            ["Vacancy Rate in Area", "%"],
+            ["Average Days to Rent", ""],
+            ["Year-over-Year Rent Growth", "%"],
+            ["Typical Lease Term", "months"],
+            ["Tenant Demand (High/Medium/Low)", ""],
+            ["Comparable Properties for Sale", ""],
+            ["Average Days on Market (Sales)", ""],
+            [" appreciation (5-year)", "%"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "investment-metrics",
+      "title": "Section 6: Investment Performance Metrics",
+      "lead": "Calculate the key metrics to evaluate investment viability.",
+      "tables": [
+        {
+          "caption": "Performance Metrics",
+          "columns": ["Metric", "Calculation", "Result"],
+          "rows": [
+            ["Cap Rate", "NOI / Purchase Price", "______%"],
+            ["Cash-on-Cash Return", "Cash Flow / Cash Invested", "______%"],
+            ["Gross Rent Multiplier (GRM)", "Purchase Price / Annual Rent", "______"],
+            ["Debt Coverage Ratio (DCR)", "NOI / Annual Debt Service", "______"],
+            ["Break-even Ratio", "(Expenses + Debt) / Gross Income", "______%"],
+            ["Expense Ratio", "Total Expenses / Gross Income", "______%"],
+            ["Operating Expense Ratio", "Operating Expenses / Gross Income", "______%"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "scoring-summary",
+      "title": "Section 7: Overall Investment Score",
+      "lead": "Calculate the composite score to determine investment quality.",
+      "tables": [
+        {
+          "caption": "Scoring Summary",
+          "columns": ["Category", "Max Score", "Your Score"],
+          "rows": [
+            ["Location Analysis", "50", ""],
+            ["Property Condition", "65", ""],
+            ["Financial Metrics (20 pts per metric ≥ threshold)", "40", ""],
+            ["Market Strength", "20", ""],
+            ["TOTAL SCORE", "175", ""]
+          ],
+          "source": ""
+        },
+        {
+          "caption": "Investment Recommendation Guide",
+          "columns": ["Score Range", "Recommendation", "Action"],
+          "rows": [
+            ["150-175", "Excellent Investment", "Strong buy - act quickly"],
+            ["125-149", "Good Investment", "Consider making an offer"],
+            ["100-124", "Average Investment", "Negotiate better price or terms"],
+            ["75-99", "Below Average", "Proceed with caution or pass"],
+            ["Below 75", "Poor Investment", "Avoid or significantly renegotiate"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Section 8: Additional Notes & Observations",
+      "lead": "Document any additional observations that affect your decision.",
+      "tables": [
+        {
+          "caption": "Notes",
+          "columns": ["Observation / Note"],
+          "rows": [
+            [""],
+            [""],
+            [""],
+            [""],
+            [""],
+            [""],
+            [""],
+            [""]
+          ],
+          "source": ""
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    "Scoring Tips: Location and Condition scores are weighted equally. Financial metrics score requires meeting minimum thresholds.",
+    "Recommended Thresholds: Cap Rate > 6%, Cash-on-Cash > 8%, DCR > 1.2, GRM < 15 for good investments.",
+    "Final decision should combine quantitative scores with your personal investment criteria and risk tolerance."
+  ]
+}

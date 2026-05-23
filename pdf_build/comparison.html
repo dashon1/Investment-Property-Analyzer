@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Comparison Matrix</title>
+<style>
+:root {
+    --accent: #0891b2;
+    --ink: #0f172a;
+    --muted: #475569;
+    --paper: #ffffff;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --expense: #ef4444;
+}
+@page { size: Letter portrait; margin: 12mm 10mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); margin: 0; padding: 0; font-size: 10pt; line-height: 1.5; }
+.cover { page-break-after: always; min-height: 250mm; padding: 20mm 15mm; background: linear-gradient(135deg, #0891b2 0%, #0f172a 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+.cover .tag { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 15mm; }
+.cover h1 { font-size: 26pt; font-weight: 700; margin: 0 0 8mm 0; line-height: 1.2; }
+.cover .subtitle { font-size: 13pt; opacity: 0.9; margin: 0 0 30mm 0; }
+.cover-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-info { text-align: right; font-size: 9pt; opacity: 0.8; line-height: 1.6; }
+.page { page-break-after: always; padding: 10mm 0; }
+.page:last-child { page-break-after: auto; }
+.section-num { display: block; font-size: 8pt; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 3mm; text-transform: uppercase; }
+h2 { font-size: 15pt; font-weight: 700; color: var(--ink); margin: 0 0 6mm 0; border-bottom: 2px solid var(--accent); padding-bottom: 3mm; }
+.lead { font-size: 10pt; color: var(--muted); margin: 0 0 8mm 0; font-style: italic; }
+.table-card { margin: 0 0 8mm 0; }
+.table-card figcaption { font-size: 10pt; font-weight: 600; color: var(--ink); margin-bottom: 3mm; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { background: var(--accent); color: white; font-weight: 600; text-align: left; padding: 4mm 3mm; border: 1px solid var(--accent); }
+td { border: 1px solid #ddd; padding: 3mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f9f9f9; }
+.source { font-size: 8pt; color: var(--muted); margin-top: 2mm; font-style: italic; }
+.checklist-item { display: flex; margin-bottom: 4mm; border-bottom: 1px solid #eee; padding-bottom: 3mm; }
+.check-box { width: 6mm; height: 6mm; border: 2px solid var(--accent); margin-right: 4mm; flex-shrink: 0; }
+.check-content { flex: 1; }
+.check-title { font-weight: 600; color: var(--ink); margin-bottom: 1mm; }
+.check-details { font-size: 9pt; color: var(--muted); }
+.term-item { margin-bottom: 6mm; padding-bottom: 4mm; border-bottom: 1px solid #eee; }
+.term-name { font-weight: 700; color: var(--accent); font-size: 11pt; margin-bottom: 2mm; }
+.term-def { color: var(--ink); line-height: 1.6; }
+.footnotes { page-break-before: always; margin-top: 10mm; padding: 8mm; background: #f5f5f5; border-radius: 4px; }
+.footnotes h3 { font-size: 11pt; margin: 0 0 4mm 0; }
+.footnotes ul { margin: 0; padding-left: 8mm; }
+.footnotes li { font-size: 9pt; color: var(--muted); margin-bottom: 2mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="tag">Investment Property Analyzer</div>
+  <h1>Property Comparison Matrix</h1>
+  <p class="subtitle">Investment Property Financial Analysis Toolkit</p>
+  <div class="cover-meta">
+    <div class="cover-info">COMPARISON MATRIX<br/>Version 1.0 | May 2026</div>
+  </div>
+</section>
+<section class='page' id='property-overview'>
+<span class='section-num'>Comparison Overview</span>
+<h2>Comparison Overview</h2>
+<p class='lead'>Enter details for up to 4 properties you want to compare side-by-side.</p>
+<figure class='table-card'><figcaption>Property Summary</figcaption><table><thead><tr><th>Field</th><th>Property 1</th><th>Property 2</th><th>Property 3</th><th>Property 4</th></tr></thead><tbody><tr><td>Property Name/Address</td><td></td><td></td><td></td><td></td></tr><tr><td>Property Type</td><td></td><td></td><td></td><td></td></tr><tr><td>Purchase Price</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Number of Units</td><td></td><td></td><td></td><td></td></tr><tr><td>Square Footage</td><td></td><td></td><td></td><td></td></tr><tr><td>Year Built</td><td></td><td></td><td></td><td></td></tr><tr><td>Bedrooms / Bathrooms</td><td> / </td><td> / </td><td> / </td><td> / </td></tr></tbody></table></figure>
+</section><section class='page' id='financial-comparison'>
+<span class='section-num'>Financial Comparison</span>
+<h2>Financial Comparison</h2>
+<p class='lead'>Compare key financial metrics across all properties.</p>
+<figure class='table-card'><figcaption>Investment Metrics</figcaption><table><thead><tr><th>Metric</th><th>Property 1</th><th>Property 2</th><th>Property 3</th><th>Property 4</th></tr></thead><tbody><tr><td>Down Payment</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Loan Amount</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Interest Rate</td><td>%</td><td>%</td><td>%</td><td>%</td></tr><tr><td>Monthly Mortgage (P&amp;I)</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Monthly Gross Rent</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Annual Gross Income</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Annual Operating Expenses</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Net Operating Income (NOI)</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Annual Cash Flow</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Total Cash Required</td><td>$</td><td>$</td><td>$</td><td>$</td></tr></tbody></table></figure>
+</section><section class='page' id='performance-metrics'>
+<span class='section-num'>Performance Metrics</span>
+<h2>Performance Metrics</h2>
+<p class='lead'>Compare calculated investment performance metrics.</p>
+<figure class='table-card'><figcaption>Key Performance Indicators</figcaption><table><thead><tr><th>Metric</th><th>Property 1</th><th>Property 2</th><th>Property 3</th><th>Property 4</th></tr></thead><tbody><tr><td>Cap Rate</td><td>%</td><td>%</td><td>%</td><td>%</td></tr><tr><td>Cash-on-Cash Return</td><td>%</td><td>%</td><td>%</td><td>%</td></tr><tr><td>GRM (Gross Rent Multiplier)</td><td></td><td></td><td></td><td></td></tr><tr><td>DCR (Debt Coverage Ratio)</td><td></td><td></td><td></td><td></td></tr><tr><td>Break-even Ratio</td><td>%</td><td>%</td><td>%</td><td>%</td></tr><tr><td>Expense Ratio</td><td>%</td><td>%</td><td>%</td><td>%</td></tr><tr><td>Cash Flow per Unit</td><td>$/unit</td><td>$/unit</td><td>$/unit</td><td>$/unit</td></tr><tr><td>NOI per Unit</td><td>$/unit</td><td>$/unit</td><td>$/unit</td><td>$/unit</td></tr></tbody></table></figure>
+</section><section class='page' id='location-scores'>
+<span class='section-num'>Location Scores</span>
+<h2>Location Scores</h2>
+<p class='lead'>Rate each property&#x27;s location (1-5 scale, 5 being best).</p>
+<figure class='table-card'><figcaption>Location Factors (1=Poor, 5=Excellent)</figcaption><table><thead><tr><th>Factor</th><th>Prop 1</th><th>Prop 2</th><th>Prop 3</th><th>Prop 4</th></tr></thead><tbody><tr><td>Neighborhood Quality</td><td></td><td></td><td></td><td></td></tr><tr><td>School District</td><td></td><td></td><td></td><td></td></tr><tr><td>Job Market Proximity</td><td></td><td></td><td></td><td></td></tr><tr><td>Transportation Access</td><td></td><td></td><td></td><td></td></tr><tr><td>Amenities &amp; Shopping</td><td></td><td></td><td></td><td></td></tr><tr><td>Crime Rate (inverse)</td><td></td><td></td><td></td><td></td></tr><tr><td>Future Development</td><td></td><td></td><td></td><td></td></tr><tr><td>Location Score Total</td><td>/35</td><td>/35</td><td>/35</td><td>/35</td></tr></tbody></table></figure>
+</section><section class='page' id='condition-scores'>
+<span class='section-num'>Condition Scores</span>
+<h2>Condition Scores</h2>
+<p class='lead'>Rate each property&#x27;s physical condition (1-5 scale, 5 being best).</p>
+<figure class='table-card'><figcaption>Property Condition (1=Poor, 5=Excellent)</figcaption><table><thead><tr><th>Component</th><th>Prop 1</th><th>Prop 2</th><th>Prop 3</th><th>Prop 4</th></tr></thead><tbody><tr><td>Structure &amp; Foundation</td><td></td><td></td><td></td><td></td></tr><tr><td>Roof Condition</td><td></td><td></td><td></td><td></td></tr><tr><td>HVAC System</td><td></td><td></td><td></td><td></td></tr><tr><td>Plumbing &amp; Electrical</td><td></td><td></td><td></td><td></td></tr><tr><td>Interior Finish</td><td></td><td></td><td></td><td></td></tr><tr><td>Kitchen &amp; Bathrooms</td><td></td><td></td><td></td><td></td></tr><tr><td>Curb Appeal</td><td></td><td></td><td></td><td></td></tr><tr><td>Condition Score Total</td><td>/35</td><td>/35</td><td>/35</td><td>/35</td></tr></tbody></table></figure>
+</section><section class='page' id='analysis-scores'>
+<span class='section-num'>Analysis Scores</span>
+<h2>Analysis Scores</h2>
+<p class='lead'>Calculate overall scores for each property.</p>
+<figure class='table-card'><figcaption>Overall Scoring Summary</figcaption><table><thead><tr><th>Category</th><th>Property 1</th><th>Property 2</th><th>Property 3</th><th>Property 4</th></tr></thead><tbody><tr><td>Performance Metrics Score</td><td>/40</td><td>/40</td><td>/40</td><td>/40</td></tr><tr><td>Location Score</td><td>/35</td><td>/35</td><td>/35</td><td>/35</td></tr><tr><td>Condition Score</td><td>/35</td><td>/35</td><td>/35</td><td>/35</td></tr><tr><td>Financial Viability</td><td>/30</td><td>/30</td><td>/30</td><td>/30</td></tr><tr><td>TOTAL SCORE</td><td>/140</td><td>/140</td><td>/140</td><td>/140</td></tr></tbody></table></figure>
+<figure class='table-card'><figcaption>Investment Recommendation</figcaption><table><thead><tr><th>Score Range</th><th>Recommendation</th></tr></thead><tbody><tr><td>120-140</td><td>Excellent - Strong Buy</td></tr><tr><td>100-119</td><td>Good - Consider</td></tr><tr><td>80-99</td><td>Average - Negotiate</td></tr><tr><td>60-79</td><td>Below Average - Caution</td></tr><tr><td>Below 60</td><td>Poor - Avoid or Pass</td></tr></tbody></table></figure>
+</section><section class='page' id='pros-cons'>
+<span class='section-num'>Pros &amp; Cons Analysis</span>
+<h2>Pros &amp; Cons Analysis</h2>
+<p class='lead'>Document advantages and disadvantages of each property.</p>
+<figure class='table-card'><figcaption>Property Pros and Cons</figcaption><table><thead><tr><th>Property</th><th>Pros</th><th>Cons</th></tr></thead><tbody><tr><td>Property 1</td><td></td><td></td></tr><tr><td>Property 2</td><td></td><td></td></tr><tr><td>Property 3</td><td></td><td></td></tr><tr><td>Property 4</td><td></td><td></td></tr></tbody></table></figure>
+</section><section class='page' id='recommendation'>
+<span class='section-num'>Final Recommendation</span>
+<h2>Final Recommendation</h2>
+<p class='lead'>Record your final decision and reasoning.</p>
+<figure class='table-card'><figcaption>Investment Decision</figcaption><table><thead><tr><th>Item</th><th>Details</th></tr></thead><tbody><tr><td>Recommended Property</td><td></td></tr><tr><td>Purchase Price</td><td>$</td></tr><tr><td>Why This Property?</td><td></td></tr><tr><td>Key Strengths</td><td></td></tr><tr><td>Risks to Monitor</td><td></td></tr><tr><td>Next Steps</td><td></td></tr><tr><td>Target Closing Date</td><td></td></tr></tbody></table></figure>
+</section>
+<div class="footnotes">
+            <h3>Notes & Recommendations</h3>
+            <ul>
+                <li>Comparison Tips: Use similar assumptions for all properties (same vacancy rate, same expense percentages) to ensure fair comparison.</li><li>Performance metric thresholds: Cap Rate &gt; 6%, Cash-on-Cash &gt; 8%, DCR &gt; 1.2, GRM &lt; 15 indicate good investments.</li><li>Final decision should combine quantitative scores with your personal investment goals and risk tolerance.</li>
+            </ul>
+        </div>
+</body>
+</html>

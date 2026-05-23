@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Analysis Calculator</title>
+<style>
+:root {
+    --accent: #0c8a5d;
+    --ink: #1a1a2e;
+    --muted: #6b7280;
+    --paper: #ffffff;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+@page { size: Letter portrait; margin: 12mm 10mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); margin: 0; padding: 0; font-size: 10pt; line-height: 1.5; }
+.cover { page-break-after: always; min-height: 250mm; padding: 20mm 15mm; background: linear-gradient(135deg, #0c8a5d 0%, #1a1a2e 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+.cover .tag { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 15mm; }
+.cover h1 { font-size: 28pt; font-weight: 700; margin: 0 0 8mm 0; line-height: 1.2; }
+.cover .subtitle { font-size: 14pt; opacity: 0.9; margin: 0 0 30mm 0; }
+.cover-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-info { text-align: right; font-size: 9pt; opacity: 0.8; line-height: 1.6; }
+.page { page-break-after: always; padding: 10mm 0; }
+.page:last-child { page-break-after: auto; }
+.section-num { display: block; font-size: 8pt; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 3mm; text-transform: uppercase; }
+h2 { font-size: 15pt; font-weight: 700; color: var(--ink); margin: 0 0 6mm 0; border-bottom: 2px solid var(--accent); padding-bottom: 3mm; }
+.lead { font-size: 10pt; color: var(--muted); margin: 0 0 6mm 0; font-style: italic; }
+.content-block p { margin: 0 0 4mm 0; font-size: 10pt; }
+.table-card { margin: 0 0 6mm 0; page-break-inside: avoid; }
+.table-card figcaption { font-size: 10pt; font-weight: 600; color: var(--ink); margin-bottom: 3mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+th { background: var(--accent); color: white; font-weight: 600; text-align: left; padding: 3mm 2mm; border: 1px solid var(--accent); }
+td { border: 1px solid #ddd; padding: 2.5mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f9f9f9; }
+.source { font-size: 8pt; color: var(--muted); margin-top: 2mm; font-style: italic; }
+.tips-box { background: #fffbeb; border-left: 4px solid var(--warning); padding: 4mm; margin: 4mm 0; font-size: 9pt; }
+.tips-box ul { margin: 2mm 0 0 6mm; }
+.tips-box li { margin-bottom: 1.5mm; }
+.transformation-box { background: #f0fdf4; border-left: 4px solid var(--success); padding: 4mm; margin: 4mm 0; font-size: 9pt; }
+.transformation-box strong { color: var(--accent); }
+.transformation-box ul { margin: 2mm 0 0 6mm; }
+.transformation-box li { margin-bottom: 1.5mm; font-weight: 500; }
+.case-study { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; padding: 5mm; margin: 6mm 0; page-break-inside: avoid; }
+.case-title { font-size: 11pt; font-weight: 700; color: #92400e; margin-bottom: 3mm; }
+.case-content { font-size: 9pt; line-height: 1.6; }
+.case-content p { margin: 0 0 2mm 0; }
+.scoring-guide { background: #e0f2fe; border-left: 4px solid #0284c7; padding: 4mm; margin: 4mm 0; font-size: 9pt; }
+.scoring-guide ul { margin: 2mm 0 0 6mm; }
+.scoring-guide li { margin-bottom: 1.5mm; }
+.footnotes { page-break-before: always; margin-top: 10mm; padding: 8mm; background: #f5f5f5; border-radius: 4px; }
+.footnotes h3 { font-size: 11pt; margin: 0 0 4mm 0; }
+.footnotes ul { margin: 0; padding-left: 8mm; }
+.footnotes li { font-size: 9pt; color: var(--muted); margin-bottom: 2mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="tag">Investment Property Analyzer</div>
+  <h1>Property Analysis Calculator</h1>
+  <p class="subtitle">Complete financial analysis toolkit with real frameworks, case studies, and transformation steps</p>
+  <div class="cover-meta">
+    <div class="cover-info">FINANCIAL TOOLKIT<br/>Version 1.0 | May 2026</div>
+  </div>
+</section>
+<section class='page' id='introduction'>
+<span class='section-num'>How to Use This Calculator</span>
+<h2>How to Use This Calculator</h2>
+<p class='lead'>A step-by-step guide to analyzing any investment property with confidence.</p>
+<div class='content-block'><p>Property Analysis Calculator is your systematic approach to evaluating investment properties. This guide will help you make data-driven decisions instead of emotional ones.</p><p>Step 1: Gather Property Data - Collect all financial documents from the seller or listing agent. Don&#x27;t rely on verbal information - always verify.</p><p>Step 2: Input Purchase Details - Enter the purchase price, down payment, loan terms, and closing costs. Be conservative with your estimates.</p><p>Step 3: Project Income - Use actual rent comparables from the area. Don&#x27;t trust the seller&#x27;s rent projections without verification.</p><p>Step 4: Estimate Expenses - Use the guidelines in this document. Budget for surprises - they always happen.</p><p>Step 5: Calculate Metrics - Use the formulas below to determine if the property meets your investment criteria.</p><p>Step 6: Run Sensitivity Analysis - Test different scenarios. What happens if vacancy increases? What if interest rates rise?</p></div>
+</section><section class='page' id='purchase-details'>
+<span class='section-num'>Section 1</span>
+<h2>Section 1: Purchase Details</h2>
+<p class='lead'>Enter the basic purchase information for your investment property.</p>
+<figure class='table-card'><figcaption>Purchase Information</figcaption><table><thead><tr><th>Field</th><th>Value</th><th>Your Input</th></tr></thead><tbody><tr><td>Purchase Price</td><td>$</td><td></td></tr><tr><td>Down Payment ($)</td><td>$</td><td></td></tr><tr><td>Down Payment (%)</td><td>%</td><td></td></tr><tr><td>Loan Amount</td><td>$</td><td></td></tr><tr><td>Interest Rate</td><td>%</td><td></td></tr><tr><td>Loan Term (years)</td><td></td><td></td></tr><tr><td>Closing Costs</td><td>$</td><td></td></tr><tr><td>Rehabilitation Costs</td><td>$</td><td></td></tr><tr><td>Total Cash Required</td><td>$</td><td></td></tr></tbody></table></figure>
+<div class='tips-box'><strong>Tips:</strong><ul><li>Down Payment: Most conventional loans require 20-25% for investment properties.</li><li>Closing Costs: Budget 2-5% of purchase price for closing costs.</li><li>Rehab Costs: Always overestimate. Add 20% contingency to your estimates.</li></ul></div>
+</section><section class='page' id='rental-income'>
+<span class='section-num'>Section 2</span>
+<h2>Section 2: Rental Income</h2>
+<p class='lead'>Document all expected rental income sources with verifiable data.</p>
+<figure class='table-card'><figcaption>Monthly Rental Income</figcaption><table><thead><tr><th>Income Source</th><th>Amount</th><th>Notes</th></tr></thead><tbody><tr><td>Gross Monthly Rent</td><td>$</td><td></td></tr><tr><td>Laundry Income</td><td>$</td><td></td></tr><tr><td>Parking Income</td><td>$</td><td></td></tr><tr><td>Storage Income</td><td>$</td><td></td></tr><tr><td>Other Income</td><td>$</td><td></td></tr><tr><td>Total Monthly Income</td><td>$</td><td></td></tr></tbody></table></figure>
+<div class='case-study'>
+        <div class='case-title'>Case Study: How to Verify Rent Estimates</div>
+        <div class='case-content'>
+            <p>Sarah found a duplex listed at $285,000 with &#x27;$2,400/month rental income.&#x27; Instead of accepting this, she:</p><p>1. Checked 5 comparable properties on Zillow and Apartments.com</p><p>2. Found similar units renting for $1,100-1,200/month each</p><p>3. Calculated realistic income: 2 × $1,150 = $2,300/month</p><p>4. Subtracted 8% vacancy: $2,300 × 0.92 = $2,116 effective income</p><p>The &#x27;seller&#x27;s numbers&#x27; were inflated by $1,100/month. This single verification step saved her from a negative cash flow property.</p>
+        </div>
+    </div>
+</section><section class='page' id='operating-expenses'>
+<span class='section-num'>Section 3</span>
+<h2>Section 3: Operating Expenses</h2>
+<p class='lead'>Calculate your monthly and annual operating costs using industry benchmarks.</p>
+<figure class='table-card'><figcaption>Monthly Operating Expenses (Industry Benchmarks)</figcaption><table><thead><tr><th>Expense Category</th><th>Monthly Cost</th><th>Annual Cost</th><th>Benchmark</th></tr></thead><tbody><tr><td>Property Taxes</td><td>$</td><td>$</td><td>1-1.5% of value/year</td></tr><tr><td>Insurance</td><td>$</td><td>$</td><td>$100-200/unit/year</td></tr><tr><td>HOA Fees</td><td>$</td><td>$</td><td>Varies - verify with HOA</td></tr><tr><td>Property Management</td><td>$</td><td>$</td><td>8-10% of rent</td></tr><tr><td>Maintenance Reserve</td><td>$</td><td>$</td><td>5-10% of rent</td></tr><tr><td>Vacancy Reserve</td><td>$</td><td>$</td><td>5-10% of rent</td></tr><tr><td>Repairs (beyond reserve)</td><td>$</td><td>$</td><td>Budget for surprises</td></tr><tr><td>Utilities (if landlord pays)</td><td>$</td><td>$</td><td>Usually tenant-paid</td></tr><tr><td>Landscaping/Snow Removal</td><td>$</td><td>$</td><td>$50-150/month</td></tr><tr><td>Accounting/Legal</td><td>$</td><td>$</td><td>$50-100/month</td></tr><tr><td>Capital Expenditures</td><td>$</td><td>$</td><td>Roof, HVAC replacements</td></tr><tr><td>Other Expenses</td><td>$</td><td>$</td><td></td></tr><tr><td>TOTAL EXPENSES</td><td>$</td><td>$</td><td></td></tr></tbody></table></figure>
+<div class='transformation-box'><strong>Key Rules:</strong><ul><li>Rule 1: Never use seller&#x27;s expense estimates. They almost always underestimate.</li><li>Rule 2: Always add a 20% contingency to repairs and capital expenditures.</li><li>Rule 3: Assume 1-2 months vacancy per year in your calculations.</li><li>Rule 4: Property management isn&#x27;t optional - even if you self-manage, account for the cost of your time.</li><li>Rule 5: Budget for major systems: HVAC (15-20 years), roof (20-30 years), water heater (10-15 years).</li></ul></div>
+</section><section class='page' id='financial-metrics'>
+<span class='section-num'>Section 4</span>
+<h2>Section 4: Key Financial Metrics - The Formulas That Matter</h2>
+<p class='lead'>Master these five metrics to evaluate any investment property like a pro.</p>
+<div class='content-block'><p>These five metrics will determine whether a property is worth your money. Learn them, memorize them, use them on every property.</p></div>
+<figure class='table-card'><figcaption>The 5 Metrics Every Investor Must Know</figcaption><table><thead><tr><th>Metric</th><th>Formula</th><th>What It Tells You</th></tr></thead><tbody><tr><td>Cap Rate</td><td>NOI ÷ Property Value × 100</td><td>Return on total investment (ignoring financing)</td></tr><tr><td>Cash-on-Cash Return</td><td>Cash Flow ÷ Total Cash Invested × 100</td><td>Return on your actual cash invested</td></tr><tr><td>Debt Coverage Ratio (DCR)</td><td>NOI ÷ Annual Debt Service</td><td>Can the property cover its debt? (&gt;1.2 is good)</td></tr><tr><td>Break-even Ratio</td><td>(Expenses + Debt) ÷ GSI × 100</td><td>What % of income goes to costs? (&lt;80% is good)</td></tr><tr><td>Gross Rent Multiplier (GRM)</td><td>Purchase Price ÷ Annual Rent</td><td>How many years of rent to pay for property</td></tr></tbody></table></figure>
+<figure class='table-card'><figcaption>Investment Performance Metrics</figcaption><table><thead><tr><th>Metric</th><th>Calculation</th><th>Your Result</th></tr></thead><tbody><tr><td>Gross Rental Income</td><td>Annual Gross Rent</td><td>$____________</td></tr><tr><td>Effective Gross Income (EGI)</td><td>Gross - Vacancy (8%)</td><td>$____________</td></tr><tr><td>Net Operating Income (NOI)</td><td>EGI - Operating Expenses</td><td>$____________</td></tr><tr><td>Cap Rate</td><td>NOI ÷ Purchase Price × 100</td><td>______%</td></tr><tr><td>Annual Debt Service</td><td>Monthly Payment × 12</td><td>$____________</td></tr><tr><td>Cash Flow (Monthly)</td><td>NOI/12 - Debt Service/12</td><td>$____________</td></tr><tr><td>Cash Flow (Annual)</td><td>NOI - Debt Service</td><td>$____________</td></tr><tr><td>Cash-on-Cash Return</td><td>Cash Flow ÷ Total Cash × 100</td><td>______%</td></tr><tr><td>Break-even Ratio</td><td>(Expenses + Debt) ÷ GSI × 100</td><td>______%</td></tr><tr><td>Debt Coverage Ratio (DCR)</td><td>NOI ÷ Annual Debt Service</td><td>______</td></tr></tbody></table></figure>
+<div class='transformation-box'><strong>Key Rules:</strong><ul><li>THRESHOLD 1: Cap Rate should be &gt;6% for residential, &gt;7% for commercial.</li><li>THRESHOLD 2: Cash-on-Cash return should be &gt;8% for residential, &gt;10% for commercial.</li><li>THRESHOLD 3: DCR must be &gt;1.2 (lenders won&#x27;t finance below 1.0).</li><li>THRESHOLD 4: Break-even ratio should be &lt;85%. Below 70% is excellent.</li></ul></div>
+</section><section class='page' id='example-calculations'>
+<span class='section-num'>Section 5</span>
+<h2>Section 5: Complete Worked Example</h2>
+<p class='lead'>Follow this real-world example to understand how the analysis works.</p>
+<div class='case-study'>
+        <div class='case-title'>Case Study: The Maple Street Duplex Analysis</div>
+        <div class='case-content'>
+            <p>PROPERTY: 2-unit duplex in Columbus, Ohio</p><p>PURCHASE DETAILS:</p><p>- Asking Price: $225,000</p><p>- Negotiated Price: $210,000</p><p>- Down Payment (25%): $52,500</p><p>- Loan Amount: $157,500</p><p>- Interest Rate: 7.0%</p><p>- Loan Term: 30 years</p><p>- Monthly P&amp;I: $1,049</p><p>- Closing Costs: $6,300</p><p>- Rehab Budget: $15,000</p><p>- Total Cash Needed: $73,800</p><p>INCOME ANALYSIS:</p><p>- Unit 1 (2BR/1BA): $1,150/month</p><p>- Unit 2 (2BR/1BA): $1,150/month</p><p>- Gross Monthly Rent: $2,300</p><p>- Vacancy (8%): $184</p><p>- Effective Gross Income: $2,116/month ($25,392/year)</p><p>EXPENSE ANALYSIS:</p><p>- Property Taxes: $3,200/year ($267/month)</p><p>- Insurance: $1,800/year ($150/month)</p><p>- Property Management (10%): $2,280/year</p><p>- Maintenance Reserve (8%): $1,824/year</p><p>- Vacancy Reserve: $1,824/year</p><p>- Repairs &amp; Utilities: $1,200/year</p><p>- Total Operating Expenses: $12,128/year</p><p>METRIC CALCULATIONS:</p><p>1. NOI = $25,392 - $12,128 = $13,264</p><p>2. Cap Rate = $13,264 ÷ $210,000 = 6.3%</p><p>3. Annual Debt Service = $1,049 × 12 = $12,588</p><p>4. Annual Cash Flow = $13,264 - $12,588 = $676</p><p>5. Cash-on-Cash = $676 ÷ $73,800 = 0.9%</p><p>6. DCR = $13,264 ÷ $12,588 = 1.05</p><p>VERDICT: This property is barely viable. Cash-on-cash return of 0.9% is below the 8% threshold. The DCR of 1.05 means little margin for error. This investor walked away and found a better deal.</p>
+        </div>
+    </div>
+</section><section class='page' id='loan-amortization'>
+<span class='section-num'>Section 6</span>
+<h2>Section 6: Loan Amortization Schedule</h2>
+<p class='lead'>Track your loan balance and equity buildup over time.</p>
+<figure class='table-card'><figcaption>Annual Loan Summary (First 5 Years)</figcaption><table><thead><tr><th>Year</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>2</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>3</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>4</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>5</td><td>$</td><td>$</td><td>$</td><td>$</td></tr></tbody></table></figure>
+<div class='transformation-box'><strong>Key Rules:</strong><ul><li>In the early years of a mortgage, most payments go to interest.</li><li>Example: At 7% on a 30-year loan, in year 1, only 18% of your payment goes to principal.</li><li>This is why buy-and-hold investors focus on cash flow, not appreciation or principal paydown.</li><li>Use extra payments strategically - they dramatically reduce term and total interest paid.</li></ul></div>
+</section><section class='page' id='five-year-projection'>
+<span class='section-num'>Section 7</span>
+<h2>Section 7: 5-Year Investment Projection</h2>
+<p class='lead'>Project your investment performance over 5 years with appreciation and rent growth.</p>
+<figure class='table-card'><figcaption>5-Year Cash Flow Projection (Assume 3% annual appreciation, 3% rent growth)</figcaption><table><thead><tr><th>Year</th><th>Annual Rent</th><th>Property Value</th><th>Annual Cash Flow</th><th>Equity Built</th><th>Total Return</th></tr></thead><tbody><tr><td>1</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>2</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>3</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>4</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>5</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr></tbody></table></figure>
+<div class='transformation-box'><strong>Key Rules:</strong><ul><li>Conservative assumptions: 2-3% annual appreciation, 2-3% rent growth.</li><li>Don&#x27;t count on appreciation - it&#x27;s a bonus, not a plan.</li><li>The best investors model for flat markets and still make money on cash flow.</li></ul></div>
+</section><section class='page' id='scoring'>
+<span class='section-num'>Section 8</span>
+<h2>Section 8: Investment Score</h2>
+<p class='lead'>Evaluate your investment based on key thresholds and your personal criteria.</p>
+<figure class='table-card'><figcaption>Investment Criteria Thresholds</figcaption><table><thead><tr><th>Metric</th><th>Poor</th><th>Fair</th><th>Good</th><th>Excellent</th><th>Your Score</th></tr></thead><tbody><tr><td>Cap Rate</td><td>&lt; 4%</td><td>4-6%</td><td>6-8%</td><td>&gt; 8%</td><td>______%</td></tr><tr><td>Cash-on-Cash Return</td><td>&lt; 5%</td><td>5-8%</td><td>8-12%</td><td>&gt; 12%</td><td>______%</td></tr><tr><td>DCR</td><td>&lt; 1.0</td><td>1.0-1.2</td><td>1.2-1.5</td><td>&gt; 1.5</td><td>______</td></tr><tr><td>Break-even Ratio</td><td>&gt; 85%</td><td>80-85%</td><td>70-80%</td><td>&lt; 70%</td><td>______%</td></tr><tr><td>Vacancy Rate Used</td><td>&gt; 15%</td><td>10-15%</td><td>5-10%</td><td>&lt; 5%</td><td>______%</td></tr></tbody></table></figure>
+<div class='scoring-guide'>
+        <strong>Quick Scoring System</strong>
+        <ul><li>4 points: Excellent (meets or exceeds threshold)</li><li>3 points: Good (within 10% of threshold)</li><li>2 points: Fair (within 25% of threshold)</li><li>1 point: Poor (below threshold by &gt;25%)</li><li>Total &gt;16 points: Strong investment</li><li>Total 12-16 points: Consider with caution</li><li>Total &lt;12 points: Walk away</li></ul>
+    </div>
+</section>
+<div class="footnotes">
+  <h3>Key Principles & Next Steps</h3>
+  <ul>
+    <li><strong>These calculations are only as good as your assumptions.</strong> Garbage in, garbage out.</li>
+    <li><strong>Always verify income and expense figures independently.</strong> Never rely on seller-provided numbers.</li>
+    <li><strong>The goal is POSITIVE CASH FLOW from day one.</strong> If the math doesn't work, walk away.</li>
+    <li><strong>Recommended Thresholds:</strong> Cap Rate > 6%, Cash-on-Cash > 8%, DCR > 1.2, Break-even < 80%</li>
+    <li><strong>Use this calculator on every property.</strong> Build the habit of systematic analysis before making offers.</li>
+  </ul>
+</div>
+</body>
+</html>

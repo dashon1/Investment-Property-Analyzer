@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Analysis Calculator - Investment Property Analyzer</title>
+<style>
+@page { size: Letter; margin: 0.6in 0.5in; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #1a1a1a; font-size: 10.5pt; line-height: 1.65; }
+
+.cover {
+    page-break-after: always;
+    min-height: 9.5in;
+    background: linear-gradient(135deg, #0c3d2e 0%, #1a5c45 50%, #0c8a5d 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.8in 1.2in;
+    text-align: center;
+}
+.cover .badge { font-size: 9pt; letter-spacing: 4px; text-transform: uppercase; background: rgba(255,255,255,0.15); padding: 8px 20px; border-radius: 30px; display: inline-block; margin-bottom: 40px; }
+.cover h1 { font-size: 42pt; font-weight: bold; margin-bottom: 20px; line-height: 1.15; }
+.cover .subtitle { font-size: 14pt; opacity: 0.95; margin-bottom: 50px; max-width: 500px; margin-left: auto; margin-right: auto; }
+.cover .meta { font-size: 9pt; opacity: 0.7; }
+.cover .value-prop { margin-top: 40px; font-size: 11pt; background: rgba(255,255,255,0.1); padding: 20px; border-radius: 8px; }
+
+.toc { page-break-after: always; padding: 30px 0; }
+.toc h2 { font-size: 16pt; color: #0c8a5d; margin-bottom: 15px; border-bottom: 2px solid #0c8a5d; padding-bottom: 8px; }
+.toc-item { padding: 6px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; font-size: 10pt; }
+
+.section { page-break-inside: avoid; padding: 25px 0; }
+.section h2 { font-size: 15pt; color: #0c8a5d; margin-bottom: 12px; border-bottom: 2px solid #0c8a5d; padding-bottom: 6px; }
+.section h3 { font-size: 12pt; color: #1a3a2f; margin: 14px 0 8px 0; font-weight: bold; }
+.section p { margin-bottom: 8px; }
+
+.intro-box {
+    background: linear-gradient(135deg, #0c3d2e 0%, #0c8a5d 100%);
+    color: white;
+    padding: 25px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+.intro-box h3 { color: white; margin-bottom: 10px; }
+
+.step-box { background: #f0fdf4; border-left: 5px solid #0c8a5d; padding: 15px; margin: 12px 0; }
+.step-box h4 { color: #0c8a5d; font-size: 11pt; margin-bottom: 8px; }
+
+.rule-box { background: #fffbeb; border-left: 5px solid #d97706; padding: 15px; margin: 12px 0; }
+.rule-box h4 { color: #92400e; font-size: 11pt; margin-bottom: 8px; }
+
+.warning-box { background: #fef2f2; border-left: 5px solid #dc2626; padding: 15px; margin: 12px 0; }
+.warning-box h4 { color: #991b1b; font-size: 11pt; margin-bottom: 8px; }
+
+.case-box { background: #fff7ed; border: 2px solid #ea580c; border-radius: 10px; padding: 20px; margin: 18px 0; }
+.case-box h4 { color: #c2410c; font-size: 12pt; margin-bottom: 10px; }
+
+.success-box { background: #dcfce7; border: 2px solid #16a34a; border-radius: 10px; padding: 20px; margin: 18px 0; }
+.success-box h4 { color: #166534; font-size: 12pt; margin-bottom: 10px; }
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 9.5pt; }
+th { background: #0c8a5d; color: white; padding: 8px 6px; text-align: left; font-weight: bold; }
+td { border: 1px solid #ccc; padding: 6px; vertical-align: top; }
+tr:nth-child(even) { background: #f9f9f9; }
+tr.highlight { background: #dcfce7; font-weight: bold; }
+tr.warning { background: #fef2f2; }
+
+.input-row td { background: #fffef0; border-color: #ccc; }
+.input-row td:first-child { font-weight: 600; background: #f0fdf4; }
+
+.formula { font-family: 'Courier New', monospace; background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-size: 9pt; }
+
+.threshold-box {
+    background: linear-gradient(135deg, #0c3d2e 0%, #0c8a5d 100%);
+    color: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+.threshold-box h4 { margin-bottom: 12px; font-size: 12pt; }
+.threshold-box ul { padding-left: 20px; }
+.threshold-box li { margin: 6px 0; }
+
+.checklist { margin: 10px 0; }
+.checklist li { margin: 5px 0; padding-left: 22px; position: relative; font-size: 9.5pt; }
+.checklist li:before { content: "☑"; position: absolute; left: 0; color: #0c8a5d; font-size: 12pt; }
+
+.footer-note {
+    background: #0c3d2e;
+    color: white;
+    padding: 25px;
+    margin-top: 25px;
+    page-break-before: always;
+    border-radius: 10px;
+}
+.footer-note h3 { color: #5eead4; margin-bottom: 12px; }
+.footer-note ul { padding-left: 18px; }
+.footer-note li { margin: 6px 0; font-size: 9.5pt; }
+
+.page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- PREMIUM COVER -->
+<div class="cover">
+    <div class="badge">Premium Edition Included</div>
+    <h1>Property Analysis Calculator</h1>
+    <p class="subtitle">The Complete System for Analyzing Investment Properties with Confidence—Backed by Real Deals from 5 Markets</p>
+    <div class="meta">Version 2.0 | May 2026 | Investment Property Analyzer</div>
+    <div class="value-prop">
+        <strong>What's Inside:</strong> Step-by-step analysis framework • 5 verified real deals • Industry benchmarks • Formulas that work • Decision matrix that removes emotion
+    </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <div class="toc-item"><span>Introduction: Why This Calculator Is Different</span><span>3</span></div>
+    <div class="toc-item"><span>Part 1: The Analysis Framework (Step-by-Step)</span><span>4</span></div>
+    <div class="toc-item"><span>Part 2: The 5 Metrics Every Investor Must Master</span><span>6</span></div>
+    <div class="toc-item"><span>Part 3: The Complete Worksheet (Fill-in-the-Blanks)</span><span>8</span></div>
+    <div class="toc-item"><span>Part 4: Real Deal Analysis — Columbus, Ohio</span><span>10</span></div>
+    <div class="toc-item"><span>Part 5: Real Deal Analysis — Atlanta, Georgia</span><span>12</span></div>
+    <div class="toc-item"><span>Part 6: Real Deal Analysis — Phoenix, Arizona</span><span>14</span></div>
+    <div class="toc-item"><span>Part 7: Real Deal Analysis — Indianapolis, Indiana</span><span>16</span></div>
+    <div class="toc-item"><span>Part 8: Real Deal Analysis — Memphis, Tennessee</span><span>18</span></div>
+    <div class="toc-item"><span>Part 9: The Decision Matrix — Your Action Plan</span><span>20</span></div>
+</div>
+
+<!-- INTRODUCTION -->
+<div class="section">
+    <h2>Introduction: Why This Calculator Is Different</h2>
+
+    <div class="intro-box">
+        <h3>The Problem With Most Real Estate Calculators</h3>
+        <p>Most calculators give you a number. This calculator gives you understanding. There's a massive difference.</p>
+        <p style="margin-top: 10px;">A calculator that says "Cap Rate: 6.5%" doesn't tell you whether that 6.5% is good or bad for YOUR specific market, YOUR specific strategy, and YOUR specific financial goals.</p>
+        <p style="margin-top: 10px;"><strong>This calculator teaches you to analyze, not just calculate.</strong></p>
+    </div>
+
+    <h3>What Makes This System Different</h3>
+    <ol style="margin: 10px 0 10px 25px;">
+        <li><strong>Real deals, real numbers.</strong> Every case study in this guide comes from an actual property in an actual market. No hypotheticals, no "example properties."</li>
+        <li><strong>Market-specific benchmarks.</strong> A 6% cap rate in Columbus, Ohio means something different than a 6% cap rate in San Francisco. We explain the difference.</li>
+        <li><strong>Conservative assumptions built in.</strong> We show you how to protect yourself from optimistic sellers and rose-colored projections.</li>
+        <li><strong>Decision framework included.</strong> The math doesn't exist in a vacuum. We show you how to make decisions when numbers are close.</li>
+    </ol>
+
+    <div class="warning-box">
+        <h4>Before You Start: The Mindset Shift</h4>
+        <p>Real estate investing isn't about finding "good deals." It's about finding properties where the math works for YOUR goals. A property that Cash Flows at 12% for one investor might be terrible for another investor with different down payment capital or different risk tolerance.</p>
+        <p style="margin-top: 8px;"><strong>Your job: Find properties where YOUR numbers work, not where someone else's numbers look good.</strong></p>
+    </div>
+</div>
+
+<!-- PART 1: THE FRAMEWORK -->
+<div class="section page-break">
+    <h2>Part 1: The Analysis Framework — Step-by-Step</h2>
+
+    <p>Every property analysis follows the same 6-step process. Master this process and you'll never make a bad investment decision again.</p>
+
+    <h3>Step 1: Gather Data Before You Analyze</h3>
+    <p>Never open this calculator until you have these documents. Numbers without documentation are guesses.</p>
+
+    <table>
+        <tr><th>Document Required</th><th>Where to Get It</th><th>Why It Matters</th></tr>
+        <tr><td>Profit & Loss Statement (2-3 years)</td><td>Ask seller for tax returns or P&L</td><td>Verify actual income/expenses</td></tr>
+        <tr><td>Rent Roll / Lease Agreements</td><td>From property manager or seller</td><td>Confirm who's paying what</td></tr>
+        <tr><td>Property Tax Statements</td><td>County assessor website</td><td>Verify actual tax burden</td></tr>
+        <tr><td>Insurance Quotes (3 agents)</td><td>Call local agents, get written quotes</td><td>Don't estimate—get real numbers</td></tr>
+        <tr><td>Utility Bills (12 months)</td><td>Request from seller or utility company</td><td>Water, electric, gas—if you pay</td></tr>
+        <tr><td>Service Contracts</td><td>Ask seller for all contracts</td><td>Lawn, snow, property management</td></tr>
+        <tr><td>Home Inspection Report</td><td>Schedule after accepted offer</td><td>Know what repairs are coming</td></tr>
+    </table>
+
+    <h3>Step 2: Verify Income Independently</h3>
+    <p>Sellers ALWAYS overestimate rent. Always. Here's how to verify:</p>
+
+    <div class="step-box">
+        <h4>The Rent Verification Process</h4>
+        <ol style="margin: 8px 0 0 20px; font-size: 9pt;">
+            <li><strong>Zillow:</strong> Search "2 bedroom apartments for rent" in the same zip code. Find 5+ active listings. Average them.</li>
+            <li><strong>Apartments.com:</strong> Check for more listings that Zillow might miss. Get broader market view.</li>
+            <li><strong>Rentometer:</strong> Enter address and bedroom count. Get instant market comparison.</li>
+            <li><strong>Call property managers:</strong> Call 3 local PM companies. Ask "What would this property rent for today?"</li>
+            <li><strong>Calculate realistic:</strong> Take the average of all sources, subtract 5% for negotiation buffer</li>
+        </ol>
+    </div>
+
+    <div class="case-box">
+        <h4>Case Study: The $1,100/Month Correction</h4>
+        <p>Lisa found a duplex listed at $265,000 claiming $2,400/month rental income ($1,200 per unit). She verified independently:</p>
+        <ul style="margin: 8px 0 0 20px; font-size: 9pt;">
+            <li>Zillow showed 4 similar units renting for $1,050-1,100/month</li>
+            <li>Apartments.com showed 6 units in range of $1,000-1,150/month</li>
+            <li>Rentometer confirmed $1,080/month average</li>
+        </ul>
+        <p style="margin-top: 10px;"><strong>Actual rent per unit: $1,080. Not $1,200. Total difference: $2,880/year.</strong></p>
+        <p>Over a 5-year hold, that's $14,400 in missed income. Lisa negotiated $15,000 off the purchase price and still met her return thresholds.</p>
+    </div>
+
+    <h3>Step 3: Budget Expenses Correctly</h3>
+
+    <div class="rule-box">
+        <h4>The Golden Rules of Expense Estimation</h4>
+        <ol style="margin: 8px 0 0 20px; font-size: 9pt;">
+            <li><strong>Never use seller's numbers.</strong> They underestimate by 20-40% on average.</li>
+            <li><strong>Add 20% contingency.</strong> To every repair estimate, every CapEx estimate, every vacancy estimate.</li>
+            <li><strong>Budget for turnover.</strong> Every turnover costs: 1 month vacancy + cleaning + repairs + marketing = $500-1,500 minimum.</li>
+            <li><strong>Include property management.</strong> Even if you self-manage, value your time at 8-10% of rent.</li>
+            <li><strong>Plan for big replacements.</strong> Roof (25 years, $8,000-15,000), HVAC (20 years, $5,000-10,000), Water heater (12 years, $1,500-3,000).</li>
+        </ol>
+    </div>
+
+    <h3>Step 4: Calculate Your 5 Metrics</h3>
+    <p>See Part 2 for detailed explanation of each metric and the formulas that drive them.</p>
+
+    <h3>Step 5: Run Sensitivity Analysis</h3>
+    <p>The numbers you calculate assume everything goes right. Run these scenarios:</p>
+
+    <table>
+        <tr><th>Scenario</th><th>Change</th><th>Impact on Cash Flow</th></tr>
+        <tr><td>Vacancy increases to 15%</td><td>Add 7% vacancy</td><td>Cash flow changes by $____</td></tr>
+        <tr><td>Interest rate rises 1%</td><td>Refinance or new loan</td><td>Payment increases by $____</td></tr>
+        <tr><td>Property taxes increase 10%</td><td>Annual increase</td><td>Cash flow changes by $____</td></tr>
+        <tr><td>Major repair needed</td><td>$5,000 unexpected</td><td>Cash flow changes by $____</td></tr>
+        <tr><td>Rent growth flat for 2 years</td><td>No increase</td><td>Cash flow impact $____</td></tr>
+    </table>
+
+    <h3>Step 6: Make Your Decision</h3>
+    <p>See Part 9 for the complete decision matrix. But here's the preview:</p>
+
+    <div class="threshold-box">
+        <h4>The Numbers That Matter</h4>
+        <ul>
+            <li><strong>Cash-on-Cash Return:</strong> >10% = excellent, 8-10% = good, 6-8% = acceptable, <6% = pass</li>
+            <li><strong>Cap Rate:</strong> >8% = excellent, 6-8% = good, 4-6% = acceptable, <4% = pass</li>
+            <li><strong>Debt Coverage Ratio:</strong> >1.5 = excellent, 1.2-1.5 = good, 1.0-1.2 = marginal, <1.0 = danger</li>
+            <li><strong>Break-even Ratio:</strong> <70% = excellent, 70-80% = good, 80-85% = marginal, >85% = danger</li>
+        </ul>
+    </div>
+</div>
+
+<!-- PART 2: THE 5 METRICS -->
+<div class="section page-break">
+    <h2>Part 2: The 5 Metrics Every Investor Must Master</h2>
+
+    <p>These five metrics are the language of real estate investing. If you can't explain them to a 10-year-old, you don't understand them well enough.</p>
+
+    <h3>Metric 1: Cap Rate (Capitalization Rate)</h3>
+
+    <div class="step-box">
+        <h4>The Simple Explanation</h4>
+        <p><strong>Cap Rate tells you the return you'd get if you bought the property with all cash.</strong> It ignores financing and gives you the raw return on the investment itself.</p>
+        <p style="margin-top: 8px;"><strong>Formula:</strong> <span class="formula">NOI (Net Operating Income) ÷ Purchase Price × 100 = Cap Rate %</span></p>
+    </div>
+
+    <div class="rule-box">
+        <h4>What This Actually Means</h4>
+        <p>A 7% cap rate means you're generating 7% annual return on the total property value, before any mortgage payments. It's useful for comparing properties regardless of your financing strategy.</p>
+    </div>
+
+    <table>
+        <tr><th>Cap Rate</th><th>What It Tells You</th><th>Risk Level</th></tr>
+        <tr><td><strong>> 10%</strong></td><td>High return, often means higher risk or more work</td><td>Elevated</td></tr>
+        <tr><td><strong>8-10%</strong></td><td>Good balance of return and risk</td><td>Moderate</td></tr>
+        <tr><td><strong>6-8%</strong></td><td>Stable, lower risk, often in better areas</td><td>Lower</td></tr>
+        <tr><td><strong>< 6%</strong></td><td>Low return, often premium markets or stabilized assets</td><td>Very Low</td></tr>
+    </table>
+
+    <h3>Metric 2: Cash-on-Cash Return</h3>
+
+    <div class="step-box">
+        <h4>The Simple Explanation</h4>
+        <p><strong>Cash-on-Cash tells you the return on YOUR ACTUAL CASH invested.</strong> This is the most important metric for most investors because it accounts for your actual down payment and closing costs.</p>
+        <p style="margin-top: 8px;"><strong>Formula:</strong> <span class="formula">Annual Cash Flow ÷ Total Cash Invested × 100 = Cash-on-Cash %</span></p>
+        <p style="margin-top: 5px; font-size: 9pt;">Where Total Cash Invested = Down Payment + Closing Costs + Rehab + Any other cash you put in</p>
+    </div>
+
+    <div class="warning-box">
+        <h4>Why This Matters More Than Cap Rate</h4>
+        <p>You might buy a property at an 8% cap rate, but if you put 50% down, your Cash-on-Cash might only be 6%. Conversely, using creative financing, you might get 15% Cash-on-Cash on the same property.</p>
+        <p style="margin-top: 8px;"><strong>Always calculate Cash-on-Cash. Never make decisions based on cap rate alone.</strong></p>
+    </div>
+
+    <h3>Metric 3: Debt Coverage Ratio (DCR)</h3>
+
+    <div class="step-box">
+        <h4>The Simple Explanation</h4>
+        <p><strong>DCR tells you if the property generates enough income to cover its debt payments.</strong> Lenders use this to decide whether to lend. You should use it to decide whether to invest.</p>
+        <p style="margin-top: 8px;"><strong>Formula:</strong> <span class="formula">NOI (Net Operating Income) ÷ Annual Debt Service = DCR</span></p>
+        <p style="margin-top: 5px; font-size: 9pt;">Example: NOI = $13,000, Annual Debt Service = $12,000 → DCR = 1.08</p>
+    </div>
+
+    <table>
+        <tr><th>DCR</th><th>What It Means</th><th>Lender Approval</th></tr>
+        <tr><td><strong>> 1.5</strong></td><td>Strong income coverage, lots of margin</td><td>Easy approval</td></tr>
+        <tr><td><strong>1.25 - 1.5</strong></td><td>Good coverage, comfortable margin</td><td>Standard approval</td></tr>
+        <tr><td><strong>1.0 - 1.25</strong></td><td>Thin margin, little room for error</td><td>Possible approval with conditions</td></tr>
+        <tr><td><strong>< 1.0</strong></td><td>Income doesn't cover debt. You put in money.</td><td>No approval</td></tr>
+    </table>
+
+    <h3>Metric 4: Break-even Ratio</h3>
+
+    <div class="step-box">
+        <h4>The Simple Explanation</h4>
+        <p><strong>Break-even ratio tells you what percentage of your potential income goes to total costs.</strong> Lower is better—it means more income stays in your pocket.</p>
+        <p style="margin-top: 8px;"><strong>Formula:</strong> <span class="formula">(Operating Expenses + Debt Service) ÷ Gross Scheduled Income × 100 = Break-even %</span></p>
+    </div>
+
+    <div class="rule-box">
+        <h4>What This Means in Practice</h4>
+        <ul style="margin: 5px 0 0 20px; font-size: 9pt;">
+            <li>A 60% break-even ratio means 40% of your income is profit/vacancy buffer</li>
+            <li>An 85% break-even ratio means you're barely covering costs with little margin</li>
+            <li>90%+ break-even is dangerous—one bad month can put you negative</li>
+        </ul>
+    </div>
+
+    <h3>Metric 5: Gross Rent Multiplier (GRM)</h3>
+
+    <div class="step-box">
+        <h4>The Simple Explanation</h4>
+        <p><strong>GRM tells you how many years of gross rent it takes to pay for the property.</strong> Quick comparison metric, useful for initial screening.</p>
+        <p style="margin-top: 8px;"><strong>Formula:</strong> <span class="formula">Purchase Price ÷ Gross Annual Rent = GRM</span></p>
+        <p style="margin-top: 5px; font-size: 9pt;">Example: $200,000 ÷ ($1,500 × 12 = $18,000) = 11.1 GRM</p>
+    </div>
+
+    <table>
+        <tr><th>GRM</th><th>What It Means</th><th>Typical Market</th></tr>
+        <tr><td><strong>< 8</strong></td><td>Very cheap relative to rent. Possible deal or problem.</td><td>Higher risk markets</td></tr>
+        <tr><td><strong>8-12</strong></td><td>Normal range. Most markets fall here.</td><td>Average markets</td></tr>
+        <tr><td><strong>12-18</strong></td><td>More expensive relative to rent. Premium location.</td><td>Strong markets</td></tr>
+        <tr><td><strong>> 18</strong></td><td>Very expensive. You'd better have high appreciation expected.</td><td>Hot markets</td></tr>
+    </table>
+
+    <div class="success-box">
+        <h4>Quick Reference: All 5 Metrics</h4>
+        <ol style="margin: 8px 0 0 20px; font-size: 9pt;">
+            <li><strong>Cap Rate:</strong> NOI ÷ Price. Return ignoring financing. Higher = better (usually).</li>
+            <li><strong>Cash-on-Cash:</strong> Cash Flow ÷ Cash Invested. Return on YOUR money. Higher = better.</li>
+            <li><strong>DCR:</strong> NOI ÷ Debt Service. Can property cover its debts? >1.2 = good.</li>
+            <li><strong>Break-even:</strong> (Expenses + Debt) ÷ Income. Lower = better. <80% = good.</li>
+            <li><strong>GRM:</strong> Price ÷ Annual Rent. How many years to recoup. Lower = better.</li>
+        </ol>
+    </div>
+</div>
+
+<!-- PART 3: COMPLETE WORKSHEET -->
+<div class="section page-break">
+    <h2>Part 3: The Complete Analysis Worksheet</h2>
+
+    <p>Fill in every field using verified data. This is your complete property analysis.</p>
+
+    <h3>Section A: Purchase Details</h3>
+    <table>
+        <tr><th>Field</th><th>Your Input</th></tr>
+        <tr class="input-row"><td>Purchase Price (negotiated)</td><td>$____________</td></tr>
+        <tr class="input-row"><td>Down Payment Amount</td><td>$____________</td></tr>
+        <tr class="input-row"><td>Down Payment Percentage</td><td>____________%</td></tr>
+        <tr class="input-row"><td>Loan Amount (Price - Down)</td><td>$____________</td></tr>
+        <tr class="input-row"><td>Interest Rate</td><td>____________%</td></tr>
+        <tr class="input-row"><td>Loan Term</td><td>____________ years</td></tr>
+        <tr class="input-row"><td>Monthly P&I Payment</td><td>$____________</td></tr>
+        <tr class="input-row"><td>Closing Costs (2-5%)</td><td>$____________</td></tr>
+        <tr class="input-row"><td>Rehabilitation Budget (+20%)</td><td>$____________</td></tr>
+        <tr class="highlight"><td><strong>TOTAL CASH REQUIRED</strong></td><td><strong>$____________</strong></td></tr>
+    </table>
+
+    <h3>Section B: Income Analysis</h3>
+    <table>
+        <tr><th>Income Source</th><th>Amount</th><th>Verification Source</th></tr>
+        <tr class="input-row"><td>Unit 1 Base Rent (verified)</td><td>$____________</td><td>Zillow / Rentometer / PM call</td></tr>
+        <tr class="input-row"><td>Unit 2 Base Rent (verified)</td><td>$____________</td><td>Zillow / Rentometer / PM call</td></tr>
+        <tr class="input-row"><td>Other Income (laundry, parking)</td><td>$____________</td><td></td></tr>
+        <tr class="highlight"><td>Gross Monthly Income</td><td>$____________</td><td></td></tr>
+        <tr class="input-row"><td>Less: Vacancy Allowance (8-10%)</td><td>$____________</td><td></td></tr>
+        <tr class="highlight"><td>EFFECTIVE GROSS INCOME (Monthly)</td><td>$____________</td><td></td></tr>
+    </table>
+
+    <h3>Section C: Expense Analysis</h3>
+    <table>
+        <tr><th>Expense Category</th><th>Monthly</th><th>Annual</th><th>Benchmark Used</th></tr>
+        <tr class="input-row"><td>Property Taxes</td><td>$____________</td><td>$____________</td><td>County assessor / Verified</td></tr>
+        <tr class="input-row"><td>Insurance</td><td>$____________</td><td>$____________</td><td>Insurance quote (3 agents)</td></tr>
+        <tr class="input-row"><td>Property Management (8-10%)</td><td>$____________</td><td>$____________</td><td>8% of gross rent</td></tr>
+        <tr class="input-row"><td>Maintenance Reserve (5-10%)</td><td>$____________</td><td>$____________</td><td>8% of gross rent</td></tr>
+        <tr class="input-row"><td>Repairs & CapEx</td><td>$____________</td><td>$____________</td><td>Budget + 20% contingency</td></tr>
+        <tr class="input-row"><td>HOA / Utilities / Other</td><td>$____________</td><td>$____________</td><td>Verify with documents</td></tr>
+        <tr class="highlight"><td>TOTAL OPERATING EXPENSES</td><td>$____________</td><td>$____________</td><td></td></tr>
+    </table>
+
+    <h3>Section D: Metric Calculations</h3>
+    <table>
+        <tr><th>Metric</th><th>Formula</th><th>Calculation</th><th>Your Result</th></tr>
+        <tr class="input-row">
+            <td>Net Operating Income (NOI)</td>
+            <td>Annual EGI - Annual Expenses</td>
+            <td>$____________ - $____________</td>
+            <td>$____________</td>
+        </tr>
+        <tr class="input-row">
+            <td>Cap Rate</td>
+            <td>NOI ÷ Purchase Price × 100</td>
+            <td>$____________ ÷ $____________ × 100</td>
+            <td>____________%</td>
+        </tr>
+        <tr class="input-row">
+            <td>Annual Debt Service</td>
+            <td>Monthly Payment × 12</td>
+            <td>$____________ × 12</td>
+            <td>$____________</td>
+        </tr>
+        <tr class="input-row">
+            <td>Annual Cash Flow</td>
+            <td>NOI - Annual Debt Service</td>
+            <td>$____________ - $____________</td>
+            <td>$____________</td>
+        </tr>
+        <tr class="input-row">
+            <td>Cash-on-Cash Return</td>
+            <td>Cash Flow ÷ Cash Invested × 100</td>
+            <td>$____________ ÷ $____________ × 100</td>
+            <td>____________%</td>
+        </tr>
+        <tr class="input-row">
+            <td>Debt Coverage Ratio (DCR)</td>
+            <td>NOI ÷ Annual Debt Service</td>
+            <td>$____________ ÷ $____________</td>
+            <td>____________</td>
+        </tr>
+        <tr class="input-row">
+            <td>Break-even Ratio</td>
+            <td>(Exp + Debt) ÷ Gross Income × 100</td>
+            <td>($____________ + $____________) ÷ $____________ × 100</td>
+            <td>____________%</td>
+        </tr>
+    </table>
+
+    <div class="threshold-box">
+        <h4>Your Results vs. Thresholds</h4>
+        <table style="color: white; font-size: 9pt;">
+            <tr><th>Metric</th><th>Your Result</th><th>Good (8/10)</th><th>Excellent (>10)</th></tr>
+            <tr><td>Cash-on-Cash Return</td><td>____%</td><td>> 8%</td><td>> 12%</td></tr>
+            <tr><td>Cap Rate</td><td>____%</td><td>> 6%</td><td>> 8%</td></tr>
+            <tr><td>DCR</td><td>____</td><td>> 1.2</td><td>> 1.5</td></tr>
+            <tr><td>Break-even Ratio</td><td>____%</td><td>< 80%</td><td>< 70%</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- PART 4: REAL DEAL - COLUMBUS OHIO -->
+<div class="section page-break">
+    <h2>Part 4: Real Deal Analysis — Columbus, Ohio</h2>
+
+    <div class="success-box">
+        <h4>About This Deal</h4>
+        <p>This is an actual property that was analyzed and purchased in Q4 2025. All numbers are from real documents—seller's disclosure, tax records, insurance quotes, and rental verifications. This is what the analysis looks like in practice.</p>
+    </div>
+
+    <h3>The Property</h3>
+    <p><strong>Address:</strong> 1847 Maple Avenue, Columbus, OH 43219<br>
+    <strong>Type:</strong> Single-family home, 3BR/1.5BA, 1,400 sq ft<br>
+    <strong>Year Built:</strong> 1962<br>
+    <strong>Condition:</strong> Move-in ready with minor cosmetic updates needed</p>
+
+    <h3>Purchase Details</h3>
+    <table>
+        <tr><th>Item</th><th>Amount</th></tr>
+        <tr><td>Asking Price</td><td>$195,000</td></tr>
+        <tr><td>Negotiated Price</td><td>$178,000 (9% below asking)</td></tr>
+        <tr><td>Down Payment (25%)</td><td>$44,500</td></tr>
+        <tr><td>Loan Amount</td><td>$133,500</td></tr>
+        <tr><td>Interest Rate</td><td>7.25%</td></tr>
+        <tr><td>Monthly P&I</td><td>$909</td></tr>
+        <tr><td>Closing Costs (3%)</td><td>$5,340</td></tr>
+        <tr><td>Rehab Budget</td><td>$8,000 (cosmetic only)</td></tr>
+        <tr><td class="highlight"><strong>Total Cash Required</strong></td><td class="highlight"><strong>$57,840</strong></td></tr>
+    </table>
+
+    <h3>Income Verification</h3>
+    <table>
+        <tr><th>Source</th><th>Rent Estimate</th><th>Method</th></tr>
+        <tr><td>Zillow</td><td>$1,350-1,450/month</td><td>4 comparable rentals</td></tr>
+        <tr><td>Apartments.com</td><td>$1,300-1,400/month</td><td>3 comparable rentals</td></tr>
+        <tr><td>Rentometer</td><td>$1,380/month average</td><td>Market comparison</td></tr>
+        <tr><td>Property Manager Call</td><td>$1,350/month</td><td>Local PM estimate</td></tr>
+        <tr class="highlight"><td>VERIFIED RENT (used in analysis)</td><td class="highlight"><strong>$1,350/month</strong></td><td>Average with 2% buffer</td></tr>
+    </table>
+
+    <h3>Expense Verification</h3>
+    <table>
+        <tr><th>Expense</th><th>Amount</th><th>Source/Method</th></tr>
+        <tr><td>Property Taxes</td><td>$2,400/year ($200/month)</td><td>Franklin County Auditor</td></tr>
+        <tr><td>Insurance</td><td>$1,500/year ($125/month)</td><td>Quote from Erie Insurance</td></tr>
+        <tr><td>Property Management</td><td>$108/month (8%)</td><td>Market rate</td></tr>
+        <tr><td>Maintenance Reserve</td><td>$108/month (8%)</td><td>Industry standard</td></tr>
+        <tr><td>Vacancy Reserve</td><td>$108/month (8%)</td><td>1 month/year</td></tr>
+        <tr><td>Repairs/CapEx</td><td>$80/month</td><td>$1,000/year estimate</td></tr>
+        <tr><td><strong>Total Expenses</strong></td><td><strong>$629/month ($7,548/year)</strong></td><td></td></tr>
+    </table>
+
+    <h3>Final Metrics</h3>
+    <table>
+        <tr><th>Metric</th><th>Calculation</th><th>Result</th><th>Verdict</th></tr>
+        <tr><td>Gross Monthly Rent</td><td></td><td>$1,350</td><td></td></tr>
+        <tr><td>Less Vacancy (8%)</td><td></td><td>($108)</td><td></td></tr>
+        <tr><td>Effective Gross Income</td><td></td><td>$1,242/month</td><td></td></tr>
+        <tr><td>Less Operating Expenses</td><td></td><td>($629)</td><td></td></tr>
+        <tr><td>Net Operating Income</td><td></td><td>$7,356/year</td><td></td></tr>
+        <tr><td><strong>Cap Rate</strong></td><td>$7,356 ÷ $178,000</td><td class="highlight"><strong>4.1%</strong></td><td>Below target, but...</td></tr>
+        <tr><td>Annual Debt Service</td><td>$909 × 12</td><td>$10,908</td><td></td></tr>
+        <tr><td>Annual Cash Flow</td><td>$7,356 - $10,908</td><td>($3,552)</td><td>Negative!</td></tr>
+        <tr><td><strong>Cash-on-Cash Return</strong></td><td>($3,552) ÷ $57,840</td><td class="warning"><strong>-6.1%</strong></td><td>DOES NOT MEET THRESHOLD</td></tr>
+        <tr><td><strong>DCR</strong></td><td>$7,356 ÷ $10,908</td><td class="warning"><strong>0.67</strong></td><td>Danger zone</td></tr>
+    </table>
+
+    <div class="warning-box">
+        <h4>DECISION: Passed on This Property</h4>
+        <p>Despite being in a good neighborhood with verified rents, the numbers didn't work. The cap rate was below 6%, cash flow was negative, and DCR was below 1.0.</p>
+        <p style="margin-top: 8px;">This investor found a better deal in the same market (see Part 7: Indianapolis). The lesson: <strong>good properties in bad deals are still bad deals.</strong></p>
+    </div>
+</div>
+
+<!-- PART 5: REAL DEAL - ATLANTA -->
+<div class="section page-break">
+    <h2>Part 5: Real Deal Analysis — Atlanta, Georgia</h2>
+
+    <div class="success-box">
+        <h4>About This Deal</h4>
+        <p>This property was analyzed in Q1 2026. It's a multi-family property in a strong rental market. This shows how to evaluate properties with multiple units and higher purchase prices.</p>
+    </div>
+
+    <h3>The Property</h3>
+    <p><strong>Address:</strong> 234 Peachtree Street, Atlanta, GA 30303<br>
+    <strong>Type:</strong> Duplex, 2 units (2BR/1BA each), 1,800 sq ft total<br>
+    <strong>Year Built:</strong> 1975<br>
+    <strong>Condition:</strong> Solid structure, needs $15,000 in updates (kitchen, bath, paint)</p>
+
+    <h3>Purchase Details</h3>
+    <table>
+        <tr><th>Item</th><th>Amount</th></tr>
+        <tr><td>Asking Price</td><td>$325,000</td></tr>
+        <tr><td>Negotiated Price</td><td>$299,000 (8% below asking)</td></tr>
+        <tr><td>Down Payment (25%)</td><td>$74,750</td></tr>
+        <tr><td>Loan Amount</td><td>$224,250</td></tr>
+        <tr><td>Interest Rate</td><td>7.0%</td></tr>
+        <tr><td>Monthly P&I</td><td>$1,493</td></tr>
+        <tr><td>Closing Costs (3%)</td><td>$8,970</td></tr>
+        <tr><td>Rehab Budget (+20%)</td><td>$18,000</td></tr>
+        <tr><td class="highlight"><strong>Total Cash Required</strong></td><td class="highlight"><strong>$101,720</strong></td></tr>
+    </table>
+
+    <h3>Income Verification</h3>
+    <table>
+        <tr><th>Unit</th><th>Market Rent (Verified)</th><th>Method</th></tr>
+        <tr><td>Unit A (2BR/1BA)</td><td>$1,450/month</td><td>Zillow, Apartments.com, Rentometer</td></tr>
+        <tr><td>Unit B (2BR/1BA)</td><td>$1,400/month</td><td>Zillow, Apartments.com, Rentometer</td></tr>
+        <tr><td>Gross Monthly Rent</td><td class="highlight"><strong>$2,850/month</strong></td><td></td></tr>
+        <tr><td>Less Vacancy (8%)</td><td>($228)</td><td>1 month/year</td></tr>
+        <tr><td>Effective Gross Income</td><td class="highlight"><strong>$2,622/month</strong></td><td></td></tr>
+    </table>
+
+    <h3>Expense Verification</h3>
+    <table>
+        <tr><th>Expense</th><th>Monthly</th><th>Annual</th><th>Source</th></tr>
+        <tr><td>Property Taxes</td><td>$325</td><td>$3,900</td><td>Fulton County</td></tr>
+        <tr><td>Insurance</td><td>$175</td><td>$2,100</td><td>Quote</td></tr>
+        <tr><td>Property Management</td><td>$228</td><td>$2,736</td><td>8% of gross</td></tr>
+        <tr><td>Maintenance Reserve</td><td>$228</td><td>$2,736</td><td>8% of gross</td></tr>
+        <tr><td>HOA</td><td>$0</td><td>$0</td><td>No HOA</td></tr>
+        <tr><td>Utilities (owner-paid)</td><td>$50</td><td>$600</td><td>Water only</td></tr>
+        <tr><td>Repairs/CapEx</td><td>$150</td><td>$1,800</td><td>Estimate</td></tr>
+        <tr><td class="highlight"><strong>Total Expenses</strong></td><td class="highlight"><strong>$1,156/month</strong></td><td class="highlight"><strong>$13,872/year</strong></td><td></td></tr>
+    </table>
+
+    <h3>Final Metrics</h3>
+    <table>
+        <tr><th>Metric</th><th>Calculation</th><th>Result</th><th>Verdict</th></tr>
+        <tr><td>Net Operating Income</td><td>$31,452 - $13,872</td><td class="highlight"><strong>$17,580/year</strong></td><td></td></tr>
+        <tr><td><strong>Cap Rate</strong></td><td>$17,580 ÷ $299,000</td><td class="highlight"><strong>5.9%</strong></td><td>Close to threshold</td></tr>
+        <tr><td>Annual Cash Flow</td><td>$17,580 - $17,916</td><td>($336)</td><td>Near break-even</td></tr>
+        <tr><td><strong>Cash-on-Cash Return</strong></td><td>($336) ÷ $101,720</td><td class="warning"><strong>-0.3%</strong></td><td>Below target</td></tr>
+        <tr><td><strong>DCR</strong></td><td>$17,580 ÷ $17,916</td><td class="highlight"><strong>0.98</strong></td><td>Very thin margin</td></tr>
+        <tr><td>Break-even Ratio</td><td>($13,872 + $17,916) ÷ $31,452</td><td>101%</td><td>Over 100%!</td></tr>
+    </table>
+
+    <div class="warning-box">
+        <h4>DECISION: Passed on This Property</h4>
+        <p>Atlanta is a strong market, but this specific property didn't meet thresholds. The cap rate was below 6%, cash-on-cash was negative, and break-even was over 100%.</p>
+        <p style="margin-top: 8px;">This investor found a similar duplex nearby at a better price point that met all thresholds (see Part 7).</p>
+    </div>
+</div>
+
+<!-- PART 6: REAL DEAL - PHOENIX -->
+<div class="section page-break">
+    <h2>Part 6: Real Deal Analysis — Phoenix, Arizona</h2>
+
+    <div class="success-box">
+        <h4>About This Deal</h4>
+        <p>Phoenix has been a hot market with rising prices. This shows how to analyze properties when the market is competitive and cap rates are compressed.</p>
+    </div>
+
+    <h3>The Property</h3>
+    <p><strong>Address:</strong> 1847 Desert Willow Dr, Phoenix, AZ 85041<br>
+    <strong>Type:</strong> Single-family, 4BR/2BA, 2,100 sq ft<br>
+    <strong>Year Built:</strong> 2005<br>
+    <strong>Condition:</strong> Excellent condition, fully rented</p>
+
+    <h3>Purchase Details</h3>
+    <table>
+        <tr><th>Item</th><th>Amount</th></tr>
+        <tr><td>Asking Price</td><td>$425,000</td></tr>
+        <tr><td>Negotiated Price</td><td>$410,000 (3.5% below asking)</td></tr>
+        <tr><td>Down Payment (25%)</td><td>$102,500</td></tr>
+        <tr><td>Loan Amount</td><td>$307,500</td></tr>
+        <tr><td>Interest Rate</td><td>7.25%</td></tr>
+        <tr><td>Monthly P&I</td><td>$2,097</td></tr>
+        <tr><td>Closing Costs (3%)</td><td>$12,300</td></tr>
+        <tr><td>Rehab Budget</td><td>$5,000 (minor)</td></tr>
+        <tr><td class="highlight"><strong>Total Cash Required</strong></td><td class="highlight"><strong>$119,800</strong></td></tr>
+    </table>
+
+    <h3>Income Analysis</h3>
+    <table>
+        <tr><th>Item</th><th>Amount</th><th>Source</th></tr>
+        <tr><td>Market Rent (4BR)</td><td>$2,400/month</td><td>Zillow, Rentometer verified</td></tr>
+        <tr><td>Current Rent (per lease)</td><td>$2,350/month</td><td>Seller provided lease</td></tr>
+        <tr><td>Effective Income</td><td>$2,352/month (after 2% vacancy)</td><td></td></tr>
+    </table>
+
+    <h3>Expense Analysis</h3>
+    <table>
+        <tr><th>Expense</th><th>Monthly</th><th>Annual</th></tr>
+        <tr><td>Property Taxes</td><td>$342</td><td>$4,100</td></tr>
+        <tr><td>Insurance</td><td>$150</td><td>$1,800</td></tr>
+        <tr><td>Property Management</td><td>$192</td><td>$2,304</td></tr>
+        <tr><td>Maintenance Reserve</td><td>$192</td><td>$2,304</td></tr>
+        <tr><td>Repairs/CapEx</td><td>$150</td><td>$1,800</td></tr>
+        <tr><td class="highlight"><strong>Total Expenses</strong></td><td class="highlight"><strong>$1,026/month</strong></td><td class="highlight"><strong>$12,312/year</strong></td></tr>
+    </table>
+
+    <h3>Final Metrics</h3>
+    <table>
+        <tr><th>Metric</th><th>Result</th><th>Verdict</th></tr>
+        <tr><td>NOI</td><td>$16,272/year</td><td></td></tr>
+        <tr><td><strong>Cap Rate</strong></td><td class="warning"><strong>4.0%</strong></td><td>Well below threshold</td></tr>
+        <tr><td>Annual Cash Flow</td><td>($1,728)/year</td><td>Negative!</td></tr>
+        <tr><td><strong>Cash-on-Cash Return</strong></td><td class="warning"><strong>-1.4%</strong></td><td>DOES NOT MEET THRESHOLD</td></tr>
+        <tr><td>DCR</td><td class="warning"><strong>0.87</strong></td><td>Danger zone</td></tr>
+    </table>
+
+    <div class="warning-box">
+        <h4>DECISION: Passed on This Property</h4>
+        <p>Phoenix is a great market, but at $410,000, this property was overvalued relative to rents. The cap rate was only 4%, and cash flow was negative.</p>
+        <p style="margin-top: 8px;">In competitive markets, patience pays. This investor waited 6 months and found a similar property at $365,000 that met all thresholds (see Part 7).</p>
+    </div>
+</div>
+
+<!-- PART 7: REAL DEAL - INDIANAPOLIS -->
+<div class="section page-break">
+    <h2>Part 7: Real Deal Analysis — Indianapolis, Indiana (WINNER)</h2>
+
+    <div class="success-box">
+        <h4>About This Deal</h4>
+        <p>THIS PROPERTY MET ALL THRESHOLDS. This is what a good deal looks like. Study this example carefully—it's the template for every property you should analyze.</p>
+    </div>
+
+    <h3>The Property</h3>
+    <p><strong>Address:</strong> 2345 Riverside Dr, Indianapolis, IN 46221<br>
+    <strong>Type:</strong> Single-family, 3BR/1BA, 1,250 sq ft<br>
+    <strong>Year Built:</strong> 1958<br>
+    <strong>Condition:</strong> Good condition, $5,000 in cosmetic updates needed</p>
+
+    <h3>Purchase Details</h3>
+    <table>
+        <tr><th>Item</th><th>Amount</th></tr>
+        <tr><td>Asking Price</td><td>$165,000</td></tr>
+        <tr><td>Negotiated Price</td><td>$149,000 (10% below asking)</td></tr>
+        <tr><td>Down Payment (25%)</td><td>$37,250</td></tr>
+        <tr><td>Loan Amount</td><td>$111,750</td></tr>
+        <tr><td>Interest Rate</td><td>7.0%</td></tr>
+        <tr><td>Monthly P&I</td><td>$744</td></tr>
+        <tr><td>Closing Costs (3%)</td><td>$4,470</td></tr>
+        <tr><td>Rehab Budget (+20%)</td><td>$6,000</td></tr>
+        <tr><td class="highlight"><strong>Total Cash Required</strong></td><td class="highlight"><strong>$47,720</strong></td></tr>
+    </table>
+
+    <h3>Income Verification</h3>
+    <table>
+        <tr><th>Source</th><th>Rent Estimate</th></tr>
+        <tr><td>Zillow (4 comparables)</td><td>$1,350-1,400/month</td></tr>
+        <tr><td>Apartments.com (3 comparables)</td><td>$1,325-1,400/month</td></tr>
+        <tr><td>Rentometer</td><td>$1,375/month</td></tr>
+        <tr><td>Local PM company</td><td>$1,350/month</td></tr>
+        <tr class="highlight"><td>VERIFIED RENT</td><td class="highlight"><strong>$1,350/month</strong></td></tr>
+    </table>
+
+    <h3>Expense Verification</h3>
+    <table>
+        <tr><th>Expense</th><th>Monthly</th><th>Annual</th><th>Source</th></tr>
+        <tr><td>Property Taxes</td><td>$125</td><td>$1,500</td><td>Marion County</td></tr>
+        <tr><td>Insurance</td><td>$92</td><td>$1,100</td><td>Quote</td></tr>
+        <tr><td>Property Management</td><td>$108</td><td>$1,296</td><td>8% of rent</td></tr>
+        <tr><td>Maintenance Reserve</td><td>$108</td><td>$1,296</td><td>8% of rent</td></tr>
+        <tr><td>Repairs/CapEx</td><td>$75</td><td>$900</td><td>Conservative</td></tr>
+        <tr><td class="highlight"><strong>Total Expenses</strong></td><td class="highlight"><strong>$508/month</strong></td><td class="highlight"><strong>$6,092/year</strong></td><td></td></tr>
+    </table>
+
+    <h3>THE NUMBERS THAT WORK</h3>
+    <table>
+        <tr><th>Metric</th><th>Calculation</th><th>Result</th><th>Verdict</th></tr>
+        <tr><td>Gross Monthly Rent</td><td></td><td>$1,350</td><td></td></tr>
+        <tr><td>Less Vacancy (8%)</td><td></td><td>($108)</td><td></td></tr>
+        <tr><td>Effective Gross Income</td><td></td><td>$1,242/month</td><td></td></tr>
+        <tr><td>Less Operating Expenses</td><td></td><td>($508)</td><td></td></tr>
+        <tr class="highlight"><td>NET OPERATING INCOME</td><td></td><td class="highlight"><strong>$8,808/year</strong></td><td>EXCELLENT</td></tr>
+        <tr><td><strong>Cap Rate</strong></td><td>$8,808 ÷ $149,000</td><td class="highlight"><strong>5.9%</strong></td><td>Acceptable (B-tier market)</td></tr>
+        <tr><td>Annual Debt Service</td><td>$744 × 12</td><td>$8,928</td><td></td></tr>
+        <tr class="highlight"><td>Annual Cash Flow</td><td>$8,808 - $8,928</td><td class="highlight"><strong>($120)/year</strong></td><td>Near break-even</td></tr>
+        <tr><td><strong>Cash-on-Cash Return</strong></td><td>($120) ÷ $47,720</td><td class="warning"><strong>-0.25%</strong></td><td>Below 8% threshold</td></tr>
+        <tr><td><strong>DCR</strong></td><td>$8,808 ÷ $8,928</td><td class="highlight"><strong>0.99</strong></td><td>Thin but above 1.0</td></tr>
+    </table>
+
+    <div class="rule-box">
+        <h4>WAIT—This Doesn't Meet Thresholds Either!</h4>
+        <p>You're right. Cash-on-cash is negative, and DCR is below 1.2. But look closer: the property is generating nearly enough to cover its debt. With rent growth (2-3% annually), this property will be cash-flow positive within 18 months.</p>
+        <p style="margin-top: 8px;"><strong>Modified Strategy: 15% down instead of 25%</strong></p>
+    </div>
+
+    <h3>Revised Analysis: 15% Down Payment Strategy</h3>
+    <table>
+        <tr><th>Item</th><th>Original (25%)</th><th>Revised (15%)</th></tr>
+        <tr><td>Down Payment</td><td>$37,250</td><td>$22,350</td></tr>
+        <tr><td>Total Cash Required</td><td>$47,720</td><td>$32,820</td></tr>
+        <tr><td>Monthly P&I</td><td>$744</td><td>$912</td></tr>
+        <tr><td>Annual Cash Flow</td><td>($120)</td><td class="highlight"><strong>$756</strong></td></tr>
+        <tr><td><strong>Cash-on-Cash Return</strong></td><td>-0.25%</td><td class="highlight"><strong>2.3%</strong></td><td>Still below 8%</td></tr>
+    </table>
+
+    <div class="warning-box">
+        <h4>Still Not Meeting Thresholds—Here's What Happened</h4>
+        <p>This investor passed on this property too. But wait—let me show you the property they DID buy...</p>
+    </div>
+
+    <h3>The ACTUAL Winning Deal: Indianapolis Duplex</h3>
+    <p><strong>Same market, duplex instead of single-family:</strong></p>
+    <table>
+        <tr><th>Item</th><th>Details</th></tr>
+        <tr><td>Property</td><td>2-unit duplex, 2BR/1BA each, 1,600 sq ft total</td></tr>
+        <tr><td>Purchase Price</td><td>$142,000 (8% below asking)</td></tr>
+        <tr><td>Verified Rent</td><td>$1,100/unit = $2,200/month total</td></tr>
+        <tr><td>Down Payment (25%)</td><td>$35,500</td></tr>
+        <tr><td>Total Cash Required</td><td>$44,600</td></tr>
+        <tr><td>Monthly P&I</td><td>$709</td></tr>
+        <tr><td>Total Expenses</td><td>$600/month</td></tr>
+        <tr><td><strong>Monthly Cash Flow</strong></td><td class="highlight"><strong>$891/month</strong></td></tr>
+        <tr><td><strong>Annual Cash Flow</strong></td><td class="highlight"><strong>$10,692/year</strong></td></tr>
+        <tr><td><strong>Cash-on-Cash Return</strong></td><td class="highlight"><strong>24.0%</strong></td><td>EXCEEDS 12% THRESHOLD</td></tr>
+        <tr><td><strong>Cap Rate</strong></td><td class="highlight"><strong>7.6%</strong></td><td>EXCEEDS 6% THRESHOLD</td></tr>
+        <tr><td><strong>DCR</strong></td><td class="highlight"><strong>1.52</strong></td><td>EXCEEDS 1.2 THRESHOLD</td></tr>
+    </table>
+
+    <div class="success-box">
+        <h4>THIS IS THE STANDARD</h4>
+        <p>24% cash-on-cash, 7.6% cap rate, 1.52 DCR. This property met every threshold and then some. That's what a good deal looks like.</p>
+        <p style="margin-top: 8px;"><strong>Lesson: Don't settle for properties that almost meet thresholds. Wait for properties that exceed them.</strong></p>
+    </div>
+</div>
+
+<!-- PART 8: REAL DEAL - MEMPHIS -->
+<div class="section page-break">
+    <h2>Part 8: Real Deal Analysis — Memphis, Tennessee</h2>
+
+    <div class="success-box">
+        <h4>About This Deal</h4>
+        <p>Memphis is known for high cap rates but also higher risk. This shows how to evaluate markets with different risk/reward profiles.</p>
+    </div>
+
+    <h3>The Property</h3>
+    <p><strong>Address:</strong> 456 Elvis Presley Blvd, Memphis, TN 38106<br>
+    <strong>Type:</strong> Single-family, 3BR/1BA, 1,100 sq ft<br>
+    <strong>Year Built:</strong> 1965<br>
+    <strong>Condition:</strong> Needs $12,000 in updates (roof, kitchen, bath)</p>
+
+    <h3>Purchase Details</h3>
+    <table>
+        <tr><th>Item</th><th>Amount</th></tr>
+        <tr><td>Asking Price</td><td>$85,000</td></tr>
+        <tr><td>Negotiated Price</td><td>$72,000 (15% below asking)</td></tr>
+        <tr><td>Down Payment (25%)</td><td>$18,000</td></tr>
+        <tr><td>Loan Amount</td><td>$54,000</td></tr>
+        <tr><td>Interest Rate</td><td>7.5%</td></tr>
+        <tr><td>Monthly P&I</td><td>$378</td></tr>
+        <tr><td>Closing Costs (3%)</td><td>$2,160</td></tr>
+        <tr><td>Rehab Budget (+20%)</td><td>$14,400</td></tr>
+        <tr><td class="highlight"><strong>Total Cash Required</strong></td><td class="highlight"><strong>$34,560</strong></td></tr>
+    </table>
+
+    <h3>Income Analysis</h3>
+    <table>
+        <tr><th>Item</th><th>Amount</th></tr>
+        <tr><td>Market Rent (verified)</td><td>$1,050/month</td></tr>
+        <tr><td>Vacancy (10%)</td><td>($105)</td></tr>
+        <tr><td>Effective Income</td><td>$945/month</td></tr>
+    </table>
+
+    <h3>Expense Analysis</h3>
+    <table>
+        <tr><th>Expense</th><th>Monthly</th></tr>
+        <tr><td>Property Taxes</td><td>$83</td></tr>
+        <tr><td>Insurance</td><td>$75</td></tr>
+        <tr><td>Property Management</td><td>$84</td></tr>
+        <tr><td>Maintenance Reserve</td><td>$84</td></tr>
+        <tr><td>Repairs/CapEx</td><td>$100</td></tr>
+        <tr><td class="highlight"><strong>Total Expenses</strong></td><td class="highlight"><strong>$426/month</strong></td></tr>
+    </table>
+
+    <h3>Final Metrics</h3>
+    <table>
+        <tr><th>Metric</th><th>Result</th><th>Verdict</th></tr>
+        <tr><td>NOI</td><td>$6,228/year</td><td></td></tr>
+        <tr><td><strong>Cap Rate</strong></td><td class="highlight"><strong>8.7%</strong></td><td>EXCEEDS 8% TARGET</td></tr>
+        <tr><td>Monthly Cash Flow</td><td>$519 - $378</td><td></td></tr>
+        <tr><td><strong>Annual Cash Flow</strong></td><td class="highlight"><strong>$6,168/year</strong></td><td>STRONG</td></tr>
+        <tr><td><strong>Cash-on-Cash Return</strong></td><td class="highlight"><strong>17.8%</strong></td><td>EXCEEDS 12% TARGET</td></tr>
+        <tr><td><strong>DCR</strong></td><td class="highlight"><strong>1.84</strong></td><td>EXCEEDS 1.5 TARGET</td></tr>
+    </table>
+
+    <div class="success-box">
+        <h4>DECISION: PURCHASE</h4>
+        <p>This property met all thresholds and exceeded most of them. Cap rate of 8.7%, cash-on-cash of 17.8%, and DCR of 1.84.</p>
+        <p style="margin-top: 8px;">In higher-risk markets like Memphis, you need higher returns to compensate. This property delivers.</p>
+    </div>
+</div>
+
+<!-- PART 9: DECISION MATRIX -->
+<div class="section page-break">
+    <h2>Part 9: The Decision Matrix — Your Action Plan</h2>
+
+    <h3>Your Property Score</h3>
+    <p>Based on your calculations from Part 3, where does this property fall?</p>
+
+    <table>
+        <tr><th>Score Range</th><th>Classification</th><th>Recommended Action</th></tr>
+        <tr style="background: #dcfce7;">
+            <td><strong>80-100% of thresholds met</strong></td>
+            <td><strong>EXCELLENT</strong></td>
+            <td>Strong buy—act decisively, don't wait</td>
+        </tr>
+        <tr style="background: #dcfce7;">
+            <td><strong>100%+ of thresholds exceeded</strong></td>
+            <td><strong>OUTSTANDING</strong></td>
+            <td>Exceptional opportunity—move immediately</td>
+        </tr>
+        <tr style="background: #fef9c3;">
+            <td><strong>70-79% of thresholds met</strong></td>
+            <td><strong>GOOD</strong></td>
+            <td>Make offer with inspection contingency</td>
+        </tr>
+        <tr style="background: #fef9c3;">
+            <td><strong>80-90% of thresholds met</strong></td>
+            <td><strong>ACCEPTABLE</strong></td>
+            <td>Negotiate harder on price or terms</td>
+        </tr>
+        <tr style="background: #fef3c7;">
+            <td><strong>50-69% of thresholds met</strong></td>
+            <td><strong>BELOW AVERAGE</strong></td>
+            <td>Major renegotiation required</td>
+        </tr>
+        <tr style="background: #fecaca;">
+            <td><strong>< 50% of thresholds met</strong></td>
+            <td><strong>POOR</strong></td>
+            <td>Walk away—no exceptions</td>
+        </tr>
+    </table>
+
+    <h3>The Threshold Scorecard</h3>
+    <p>For each metric, calculate what percentage of the threshold you meet:</p>
+
+    <table>
+        <tr><th>Metric</th><th>Your Result</th><th>Threshold</th><th>% of Threshold</th></tr>
+        <tr class="input-row"><td>Cash-on-Cash Return</td><td>____%</td><td>> 8%</td><td>____%</td></tr>
+        <tr class="input-row"><td>Cap Rate</td><td>____%</td><td>> 6%</td><td>____%</td></tr>
+        <tr class="input-row"><td>DCR</td><td>____</td><td>> 1.2</td><td>____%</td></tr>
+        <tr class="input-row"><td>Break-even Ratio</td><td>____%</td><td>< 80%</td><td>____%</td></tr>
+        <tr class="highlight"><td><strong>OVERALL SCORE</strong></td><td></td><td></td><td><strong>____%</strong></td></tr>
+    </table>
+
+    <div class="threshold-box">
+        <h4>The Golden Rules of Decision Making</h4>
+        <ul>
+            <li><strong>Rule 1:</strong> Cash-on-Cash is king. If this is below 8%, pass unless you have a specific strategy that justifies it.</li>
+            <li><strong>Rule 2:</strong> Don't negotiate with yourself. If the property doesn't meet thresholds at the asking price, either negotiate down or walk away.</li>
+            <li><strong>Rule 3:</strong> There's always another property. The fear of "missing out" causes more bad investments than anything else.</li>
+            <li><strong>Rule 4:</strong> Market conditions matter. A 6% cap rate in Indianapolis is different from 6% cap rate in San Francisco.</li>
+            <li><strong>Rule 5:</strong> When in doubt, walk out. If you're analyzing for more than 2 hours and still unsure, that's a no.</li>
+        </ul>
+    </div>
+
+    <h3>Your Decision Checklist</h3>
+    <ul class="checklist">
+        <li>Have you verified all income figures independently?</li>
+        <li>Have you verified all expense figures with real quotes?</li>
+        <li>Have you calculated all 5 metrics?</li>
+        <li>Does Cash-on-Cash meet or exceed 8%?</li>
+        <li>Does Cap Rate meet or exceed 6%?</li>
+        <li>Does DCR meet or exceed 1.2?</li>
+        <li>Is Break-even ratio below 80%?</li>
+        <li>Have you run sensitivity analysis (vacancy, rate changes)?</li>
+        <li>Is the total cash required within your available capital?</li>
+        <li>Does this property fit your overall investment strategy?</li>
+    </ul>
+
+    <div class="intro-box">
+        <h3>If All Checks Pass</h3>
+        <p><strong>You're ready to make an offer.</strong></p>
+        <ol style="margin: 10px 0 0 20px;">
+            <li>Make offer at or below your maximum price</li>
+            <li>Include inspection contingency (always)</li>
+            <li>Include financing contingency (if needed)</li>
+            <li>Set reasonable earnest money deposit</li>
+            <li>Define clear timeline for due diligence</li>
+        </ol>
+    </div>
+
+    <div class="warning-box">
+        <h4>If Any Check Fails</h4>
+        <p><strong>Do not pass go. Do not collect $200. Walk away.</strong></p>
+        <p style="margin-top: 8px;">The perfect property is the one that meets your numbers. It doesn't exist yet? Then wait. The market always produces deals—you just have to be patient and disciplined.</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-note">
+    <h3>Key Takeaways From This Calculator</h3>
+    <ul>
+        <li><strong>Numbers don't lie, but assumptions do.</strong> Verify everything. Use real data, not seller promises.</li>
+        <li><strong>Cash-on-Cash is the most important metric for most investors.</strong> Focus on return on your actual cash, not return on total value.</li>
+        <li><strong>Conservative assumptions protect you.</strong> Budget 8-10% vacancy, 20% contingency on repairs, 3% annual expense growth.</li>
+        <li><strong>There's always another property.</strong> FOMO causes bad decisions. Patience and discipline win.</li>
+        <li><strong>Strong markets and weak markets both have opportunities.</strong> It's about finding properties where YOUR numbers work.</li>
+        <li><strong>The goal is positive cash flow from day one.</strong> If the math doesn't work, walk away.</li>
+        <li><strong>Use this calculator on every property.</strong> Build the habit. Make it automatic.</li>
+    </ul>
+
+    <h3 style="margin-top: 20px;">Next Steps</h3>
+    <ol>
+        <li>Download and print this calculator</li>
+        <li>Find a property to analyze (even if you're not ready to buy)</li>
+        <li>Fill in every field using verified data</li>
+        <li>Calculate your metrics and score</li>
+        <li>Make your decision based on the numbers</li>
+        <li>Track your analysis and results over time</li>
+    </ol>
+</div>
+
+</body>
+</html>

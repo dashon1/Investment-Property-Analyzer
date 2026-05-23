@@ -1,0 +1,241 @@
+{
+  "meta": {
+    "title": "Real Estate Investment Terms Glossary",
+    "subtitle": "Investment Property Financial Analysis Toolkit",
+    "author": "MiniMax Agent",
+    "date": "2026-05-19",
+    "locale": "en-US",
+    "page_format": "Letter",
+    "style": "glossary"
+  },
+  "theme": {
+    "accent": "#dc2626",
+    "ink": "#1c1917",
+    "muted": "#57534e",
+    "paper": "#ffffff"
+  },
+  "sections": [
+    {
+      "id": "letter-a",
+      "title": "A",
+      "lead": "Key investment terms starting with the letter A.",
+      "terms": [
+        {"term": "Absorption Rate", "definition": "The rate at which available properties are sold or rented in a given market during a specific time period. Calculated by dividing the number of properties sold by the total number of available properties."},
+        {"term": "Ad Valorem Tax", "definition": "Property tax based on the assessed value of real estate. The term is Latin for 'according to value.'"},
+        {"term": "Amortization", "definition": "The process of spreading payments over time, typically used to describe how loan payments are structured with both principal and interest over the loan term."},
+        {"term": "Annual Percentage Rate (APR)", "definition": "The yearly cost of borrowing money, expressed as a percentage. Includes interest and fees, providing a more accurate picture of the true cost of a loan."},
+        {"term": "Appreciation", "definition": "An increase in the value of a property over time, due to factors such as market conditions, improvements, or inflation."},
+        {"term": "Asset", "definition": "Any property or item of value that can be converted into cash. Real estate is considered a tangible asset."},
+        {"term": "Assignment", "definition": "The transfer of rights or obligations under a contract to another party. In real estate, this often refers to assigning a purchase contract to another buyer."}
+      ]
+    },
+    {
+      "id": "letter-b",
+      "title": "B",
+      "lead": "Key investment terms starting with the letter B.",
+      "terms": [
+        {"term": "Balloon Payment", "definition": "A large payment due at the end of a loan term, typically after smaller periodic payments. Often associated with balloon mortgages."},
+        {"term": "Basis (Cost Basis)", "definition": "The original value of an asset for tax purposes, used to determine capital gains or losses when the property is sold."},
+        {"term": "Book Value", "definition": "The value of an asset as shown on a balance sheet, typically the original cost minus depreciation."},
+        {"term": "Breakeven Ratio", "definition": "The ratio at which total operating expenses plus debt service equals gross income. A lower ratio indicates a healthier investment."},
+        {"term": "Bridge Loan", "definition": "A short-term loan used to 'bridge' the gap between purchasing a property and securing permanent financing or selling another property."},
+        {"term": "Buy-and-Hold", "definition": "An investment strategy where an investor purchases a property and holds it for an extended period, generating rental income and building equity."}
+      ]
+    },
+    {
+      "id": "letter-c",
+      "title": "C",
+      "lead": "Key investment terms starting with the letter C.",
+      "terms": [
+        {"term": "Cap Rate (Capitalization Rate)", "definition": "The ratio of Net Operating Income to property value. Used to evaluate the return on investment for a property. Formula: Cap Rate = NOI / Property Value."},
+        {"term": "Capital Expenditure (CapEx)", "definition": "Funds used to acquire, upgrade, or maintain physical assets such as property or equipment. Major improvements that extend the useful life of a property."},
+        {"term": "Cash Flow", "definition": "The net amount of cash moving into and out of a property. Positive cash flow means more money coming in than going out; negative cash flow is the opposite."},
+        {"term": "Cash-on-Cash Return", "definition": "The ratio of annual cash flow to the total cash invested. A measure of the return on your actual cash investment. Formula: Cash Flow / Total Cash Invested."},
+        {"term": "Closing Costs", "definition": "Fees and expenses paid at the closing of a real estate transaction, including lender fees, title insurance, appraisal, and other charges."},
+        {"term": "Comparative Market Analysis (CMA)", "definition": "An evaluation of comparable properties that have recently sold, are currently listed, or were cancelled to determine the market value of a property."},
+        {"term": "Contingency", "definition": "A condition in a purchase contract that must be met for the transaction to proceed. Common contingencies include financing, inspection, and appraisal."},
+        {"term": "Co-Op (Cooperative)", "definition": "A form of property ownership where the building is owned by a corporation and residents own shares in that corporation."}
+      ]
+    },
+    {
+      "id": "letter-d",
+      "title": "D",
+      "lead": "Key investment terms starting with the letter D.",
+      "terms": [
+        {"term": "Debt Coverage Ratio (DCR)", "definition": "The ratio of Net Operating Income to annual debt service. Lenders typically require a DCR of at least 1.2. Formula: NOI / Annual Debt Service."},
+        {"term": "Debt Service", "definition": "The total amount of principal and interest payments made on a loan over a specific period, usually annually or monthly."},
+        {"term": "Depreciation", "definition": "The decrease in property value over time due to wear and tear, age, or obsolescence. For tax purposes, real estate can be depreciated over 27.5 years (residential) or 39 years (commercial)."},
+        {"term": "Due Diligence", "definition": "The investigation and verification of all facts and documents related to a property purchase before closing."},
+        {"term": "Dwell Time", "definition": "The average length of time a property remains on the market before being sold or rented."}
+      ]
+    },
+    {
+      "id": "letter-e",
+      "title": "E",
+      "lead": "Key investment terms starting with the letter E.",
+      "terms": [
+        {"term": "Effective Gross Income (EGI)", "definition": "The total gross income minus vacancy and collection losses. Represents the income actually expected to be received. Formula: Gross Income - Vacancy - Collection Losses."},
+        {"term": "Equity", "definition": "The difference between the current market value of a property and the amount owed on any mortgages or liens. Represents the owner's stake in the property."},
+        {"term": "Equity Multiple", "definition": "The total return from an investment, including both cash flow and appreciation, divided by the total capital invested. A measure of total profit."},
+        {"term": "Escrow", "definition": "A neutral third party holds funds or documents during a transaction, releasing them when specified conditions are met. Common in real estate closings."},
+        {"term": "Expense Ratio", "definition": "The ratio of total operating expenses to gross income. Used to evaluate the efficiency of property operations."}
+      ]
+    },
+    {
+      "id": "letter-f",
+      "title": "F",
+      "lead": "Key investment terms starting with the letter F.",
+      "terms": [
+        {"term": "Fair Market Value (FMV)", "definition": "The price a willing buyer and willing seller would agree to under normal market conditions, without duress."},
+        {"term": "Fixed-Rate Mortgage", "definition": "A mortgage loan with an interest rate that remains constant for the entire loan term, providing predictable monthly payments."},
+        {"term": "Floor Plan", "definition": "A scaled diagram showing the arrangement of rooms and spaces in a property, including walls, doors, windows, and dimensions."},
+        {"term": "Foreclosure", "definition": "The legal process by which a lender takes possession of a property when the borrower fails to make mortgage payments."},
+        {"term": "FSBO (For Sale By Owner)", "definition": "A property sale where the owner attempts to sell without using a real estate agent, hoping to save on commission costs."}
+      ]
+    },
+    {
+      "id": "letter-g",
+      "title": "G",
+      "lead": "Key investment terms starting with the letter G.",
+      "terms": [
+        {"term": "Gross Income", "definition": "The total income from a property before any expenses are deducted. Includes all rental income and other revenue sources."},
+        {"term": "Gross Rent Multiplier (GRM)", "definition": "The ratio of property price to gross annual rental income. Used to compare properties quickly. Formula: Purchase Price / Annual Gross Rent."},
+        {"term": "Ground Lease", "definition": "A lease agreement where the tenant rents the land but owns any improvements on it. Common in commercial real estate."}
+      ]
+    },
+    {
+      "id": "letter-h",
+      "title": "H",
+      "lead": "Key investment terms starting with the letter H.",
+      "terms": [
+        {"term": "Hard Money Loan", "definition": "A loan based on the value of the property rather than the borrower's creditworthiness. Typically from private investors with higher interest rates and fees."},
+        {"term": "Home Equity Line of Credit (HELOC)", "definition": "A revolving credit line secured by the equity in a home, allowing homeowners to borrow against their equity as needed."},
+        {"term": "HOA (Homeowners Association)", "definition": "An organization in a planned community or condo building that enforces rules and manages common area maintenance, funded by member fees."},
+        {"term": "Hold Period", "definition": "The length of time an investor plans to own a property before selling, used in calculating investment returns and tax implications."}
+      ]
+    },
+    {
+      "id": "letter-i",
+      "title": "I",
+      "lead": "Key investment terms starting with the letter I.",
+      "terms": [
+        {"term": "IRR (Internal Rate of Return)", "definition": "The discount rate that makes the net present value of all cash flows from an investment equal to zero. Used to evaluate the profitability of an investment."},
+        {"term": "Inspection Contingency", "definition": "A contract clause allowing the buyer to have the property inspected and negotiate repairs or terminate the contract based on findings."},
+        {"term": "Interest Rate", "definition": "The percentage of principal charged by a lender for the use of borrowed money, expressed annually."},
+        {"term": "Investment Property", "definition": "Real estate purchased with the intention of generating income through rental, resale, or other financial gains."}
+      ]
+    },
+    {
+      "id": "letter-l",
+      "title": "L",
+      "lead": "Key investment terms starting with the letter L.",
+      "terms": [
+        {"term": "LTV (Loan-to-Value Ratio)", "definition": "The ratio of the loan amount to the appraised value or purchase price of the property. Formula: Loan Amount / Property Value."},
+        {"term": "Leverage", "definition": "The use of borrowed funds to increase the potential return on an investment. Real estate commonly uses leverage through mortgages."},
+        {"term": "Liquidity", "definition": "The ease with which an asset can be converted to cash without significantly affecting its price. Real estate is generally considered illiquid."},
+        {"term": "Listing Agent", "definition": "The real estate agent representing the seller in a transaction."},
+        {"term": "Loan Term", "definition": "The length of time over which a loan is scheduled to be repaid, such as 15, 20, or 30 years for mortgages."}
+      ]
+    },
+    {
+      "id": "letter-m",
+      "title": "M",
+      "lead": "Key investment terms starting with the letter M.",
+      "terms": [
+        {"term": "Market Value", "definition": "The estimated price a property would sell for in the current market, based on comparable sales and market conditions."},
+        {"term": "MLS (Multiple Listing Service)", "definition": "A database used by real estate agents to share information about properties for sale, allowing agents to search and share listings."},
+        {"term": "Mortgage Insurance", "definition": "Insurance that protects the lender if the borrower defaults, typically required when the down payment is less than 20%."},
+        {"term": "Multi-Family Property", "definition": "A residential property containing multiple separate living units, such as duplexes, triplexes, and apartment buildings."}
+      ]
+    },
+    {
+      "id": "letter-n",
+      "title": "N",
+      "lead": "Key investment terms starting with the letter N.",
+      "terms": [
+        {"term": "Net Operating Income (NOI)", "definition": "The income remaining after all operating expenses are deducted from gross income, but before debt service and capital expenditures. Formula: Effective Gross Income - Operating Expenses."},
+        {"term": "NPV (Net Present Value)", "definition": "The difference between the present value of cash inflows and outflows over a period of time, used to evaluate investment profitability."},
+        {"term": "Notice of Default", "definition": "A public notice filed when a property owner fails to make mortgage payments, typically the first step in the foreclosure process."}
+      ]
+    },
+    {
+      "id": "letter-o",
+      "title": "O",
+      "lead": "Key investment terms starting with the letter O.",
+      "terms": [
+        {"term": "Operating Expenses", "definition": "The ongoing costs required to maintain and operate a property, including taxes, insurance, utilities, maintenance, and management fees."},
+        {"term": "Operating Expense Ratio", "definition": "The ratio of operating expenses to effective gross income. Used to compare the efficiency of different properties."},
+        {"term": "Owner-Occupied", "definition": "A property where the owner lives in one of the units, as opposed to a purely investment property."}
+      ]
+    },
+    {
+      "id": "letter-p",
+      "title": "P",
+      "lead": "Key investment terms starting with the letter P.",
+      "terms": [
+        {"term": "P&I (Principal & Interest)", "definition": "The two components of a mortgage payment. Principal reduces the loan balance; interest is the cost of borrowing."},
+        {"term": "PMI (Private Mortgage Insurance)", "definition": "Insurance required by lenders when the borrower makes a down payment of less than 20%, protecting the lender against default."},
+        {"term": "Pre-Approval", "definition": "A lender's conditional commitment to lend a specific amount based on verification of the borrower's financial information."},
+        {"term": "Pre-Qualification", "definition": "A preliminary assessment of a borrower's financial situation to estimate how much they may be able to borrow."},
+        {"term": "Principal", "definition": "The original amount of money borrowed, not including interest. Also refers to one of the parties in a transaction."},
+        {"term": "Property Management", "definition": "The operation, maintenance, and administration of real estate, including tenant relations, rent collection, and maintenance."}
+      ]
+    },
+    {
+      "id": "letter-r",
+      "title": "R",
+      "lead": "Key investment terms starting with the letter R.",
+      "terms": [
+        {"term": "REIT (Real Estate Investment Trust)", "definition": "A company that owns and typically operates income-producing real estate, offering shares that trade like stocks."},
+        {"term": "Rehabilitation (Rehab)", "definition": "The process of repairing and improving a property, often to increase its value or make it habitable."},
+        {"term": "Rent Roll", "definition": "A document listing all rental units, their current rent, lease terms, and occupancy status."},
+        {"term": "Reserve Fund", "definition": "Money set aside for future repairs, replacements, or unexpected expenses related to the property."},
+        {"term": "ROI (Return on Investment)", "definition": "A measure of the profitability of an investment, calculated as the gain divided by the cost of the investment."},
+        {"term": "Rural Development (RD) Loan", "definition": "A loan program backed by the USDA for properties in eligible rural areas, often with low or no down payment requirements."}
+      ]
+    },
+    {
+      "id": "letter-s",
+      "title": "S",
+      "lead": "Key investment terms starting with the letter S.",
+      "terms": [
+        {"term": "Sale-Leaseback", "definition": "A transaction where the property owner sells the property to an investor and then leases it back to continue operating the business."},
+        {"term": "Sweat Equity", "definition": "The value of work contributed by the property owner, often in the form of repairs or renovations, rather than cash."},
+        {"term": "Section 8", "definition": "A government program that provides rental assistance to low-income tenants, with the government paying a portion of the rent directly to the landlord."}
+      ]
+    },
+    {
+      "id": "letter-t",
+      "title": "T",
+      "lead": "Key investment terms starting with the letter T.",
+      "terms": [
+        {"term": "Tax Lien", "definition": "A claim placed on a property by a government entity for unpaid property taxes, which can lead to foreclosure if not resolved."},
+        {"term": "Title Insurance", "definition": "Insurance that protects against losses arising from problems with the title to a property, such as liens, encumbrances, or ownership disputes."},
+        {"term": "Turnover", "definition": "The rate at which tenants move out of a property, often measured annually. High turnover increases costs for marketing and repairs."}
+      ]
+    },
+    {
+      "id": "letter-v",
+      "title": "V",
+      "lead": "Key investment terms starting with the letter V.",
+      "terms": [
+        {"term": "Vacancy Rate", "definition": "The percentage of rental units that are unoccupied at a given time, used to assess rental market health and property performance."},
+        {"term": "Vacancy Reserve", "definition": "Funds set aside to account for periods when a rental property is unoccupied, typically 5-10% of gross income."},
+        {"term": "Variable Rate Mortgage", "definition": "A mortgage with an interest rate that can change over time, based on market conditions or a reference rate."}
+      ]
+    },
+    {
+      "id": "letter-z",
+      "title": "Z",
+      "lead": "Key investment terms starting with the letter Z.",
+      "terms": [
+        {"term": "Zoning", "definition": "Government regulations that divide land into zones based on permitted uses, such as residential, commercial, or industrial."}
+      ]
+    }
+  ],
+  "footnotes": [
+    "This glossary covers essential real estate investment terminology for both residential and commercial properties.",
+    "Consult with financial advisors or real estate professionals for personalized investment advice.",
+    "Terminology may vary by region and property type. Always verify definitions with local professionals."
+  ]
+}

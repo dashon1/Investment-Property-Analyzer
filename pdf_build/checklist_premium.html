@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Property Due Diligence Checklist - Premium</title>
+<style>
+:root {
+    --accent: #0c8a5d;
+    --ink: #1a1a2e;
+    --muted: #6b7280;
+    --paper: #ffffff;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+@page { size: Letter portrait; margin: 10mm 8mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); margin: 0; padding: 0; font-size: 10pt; line-height: 1.5; }
+.cover { page-break-after: always; min-height: 260mm; padding: 25mm 15mm; background: linear-gradient(135deg, #0c8a5d 0%, #1a1a2e 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+.cover .tag { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 20mm; }
+.cover h1 { font-size: 30pt; font-weight: 700; margin: 0 0 10mm 0; line-height: 1.1; }
+.cover .subtitle { font-size: 13pt; opacity: 0.9; margin: 0 0 40mm 0; }
+.cover-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-info { text-align: right; font-size: 9pt; opacity: 0.8; line-height: 1.8; }
+.page { page-break-after: always; padding: 12mm 0; }
+.page:last-child { page-break-after: auto; }
+.section-num { display: block; font-size: 8pt; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 4mm; text-transform: uppercase; }
+h2 { font-size: 14pt; font-weight: 700; color: var(--ink); margin: 0 0 6mm 0; border-bottom: 2px solid var(--accent); padding-bottom: 3mm; }
+h3 { font-size: 11pt; font-weight: 700; color: var(--accent); margin: 5mm 0 3mm 0; }
+.lead { font-size: 10pt; color: var(--muted); margin: 0 0 5mm 0; font-style: italic; }
+.checklist { margin: 3mm 0; }
+.checklist li { margin: 2mm 0; padding-left: 8mm; position: relative; line-height: 1.4; }
+.checklist li::before { content: "☐"; position: absolute; left: 0; color: var(--accent); font-size: 11pt; }
+.checklist li.checked::before { content: "☑"; color: var(--success); }
+.checklist li.important::after { content: " ⚠️"; color: var(--warning); }
+.section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6mm; margin: 6mm 0; page-break-inside: avoid; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4mm; }
+.section-title { font-size: 12pt; font-weight: 700; color: var(--ink); }
+.section-status { font-size: 9pt; padding: 2mm 4mm; background: #e0f2fe; border-radius: 4px; }
+.warning-box { background: #fef3c7; border-left: 4px solid var(--warning); padding: 4mm; margin: 5mm 0; }
+.danger-box { background: #fee2e2; border-left: 4px solid var(--danger); padding: 4mm; margin: 5mm 0; }
+.success-box { background: #dcfce7; border-left: 4px solid var(--success); padding: 4mm; margin: 5mm 0; }
+.info-box { background: #e0f2fe; border-left: 4px solid #3b82f6; padding: 4mm; margin: 5mm 0; }
+.notes-field { background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 4px; padding: 3mm; margin: 2mm 0; min-height: 8mm; font-size: 9pt; color: var(--muted); }
+.timeline { border-left: 2px solid var(--accent); padding-left: 6mm; margin: 6mm 0; }
+.timeline-item { margin: 4mm 0; position: relative; }
+.timeline-item::before { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; position: absolute; left: -14mm; top: 2mm; }
+.timeline-date { font-size: 9pt; color: var(--accent); font-weight: 600; }
+.timeline-content { font-size: 10pt; }
+.signature-line { border-bottom: 1px solid #1a1a2e; width: 60mm; margin: 4mm 0; }
+.priority-tag { display: inline-block; font-size: 8pt; padding: 1mm 3mm; border-radius: 3px; margin-left: 2mm; }
+.priority-high { background: #fee2e2; color: #991b1b; }
+.priority-med { background: #fef3c7; color: #92400e; }
+.priority-low { background: #dcfce7; color: #166534; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="tag">Investment Property Analyzer</div>
+  <h1>Due Diligence Checklist</h1>
+  <p class="subtitle">Complete pre-purchase verification system with timeline, red flags, and sign-off requirements</p>
+  <div class="cover-meta">
+    <div class="cover-info">PREMIUM TOOLKIT<br/>Version 2.0 | May 2026<br/>Don't Close Until Complete</div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Introduction</span>
+  <h2>How to Use This Checklist</h2>
+  <p class="lead">Due diligence is where deals are won or disasters are prevented. Complete every section before closing.</p>
+
+  <div class="warning-box">
+    <strong>⚠️ The #1 Mistake New Investors Make:</strong>
+    <p>Skipping due diligence items to "save time" or because the seller is pressuring them. Every item you skip is a risk you're taking blindly.</p>
+    <p style="margin-top: 3mm;"><strong>Reality:</strong> 2 weeks of due diligence beats years of dealing with a bad property.</p>
+  </div>
+
+  <h3>Checklist Structure</h3>
+  <ul class="checklist">
+    <li><strong>Phase 1: Initial Review</strong> - Before making an offer or during negotiation</li>
+    <li><strong>Phase 2: Property Inspection</strong> - Physical property evaluation</li>
+    <li><strong>Phase 3: Financial Verification</strong> - Numbers confirmation</li>
+    <li><strong>Phase 4: Legal/Title Review</strong> - Ownership and legal standing</li>
+    <li><strong>Phase 5: Final Walk-Through</strong> - Before closing</li>
+    <li><strong>Phase 6: Post-Purchase</strong> - First 30 days actions</li>
+  </ul>
+
+  <div class="info-box">
+    <strong>Checklist Key:</strong>
+    <ul style="margin: 3mm 0 0 0; padding-left: 6mm;">
+      <li>☐ = Not completed</li>
+      <li>☑ = Completed and verified</li>
+      <li>N/A = Not applicable to this property</li>
+      <li>⚠️ = Red flag - requires resolution before proceeding</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Phase 1</span>
+  <h2>Initial Review (Before Offer)</h2>
+  <p class="lead">Evaluate the deal before you commit time and money. These items should be completed during property identification or initial viewing.</p>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">1.1 Property Documentation</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Obtained and reviewed property listing (MLS/real estate site)</li>
+      <li>Requested and received seller disclosure package</li>
+      <li>Requested 12 months of utility bills (electric, gas, water)</li>
+      <li>Requested property tax statements (confirm current rate)</li>
+      <li>Requested HOA documents (if applicable): CC&Rs, fees, rules</li>
+      <li>Obtained rent roll: current tenant names, lease terms, rents</li>
+      <li>Reviewed any existing leases or tenancy agreements</li>
+      <li>Verified property is not in foreclosure or pre-foreclosure</li>
+      <li>Confirmed property type allows intended use (rental)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">1.2 Market Research</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Pulled 3 comparable sales in last 6 months (same property type)</li>
+      <li>Pulled 5 active comparable listings (competition)</li>
+      <li>Researched average days on market for area</li>
+      <li>Verified rental rates on Zillow, Apartments.com, Rentometer</li>
+      <li>Checked rent trends: up, stable, or down over 2 years?</li>
+      <li>Researched major employers within 10 miles</li>
+      <li>Checked crime statistics for neighborhood</li>
+      <li>Verified school district ratings (affects long-term value)</li>
+      <li>Researched planned developments that may affect area</li>
+      <li>Checked flood zone status (FEMA maps)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">1.3 Financial Basics</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Verified asking price against comparable sales (ARV)</li>
+      <li>Calculated rough estimate: Repairs needed vs. ARV</li>
+      <li>Confirmed down payment funds are liquid and available</li>
+      <li>Pre-qualification letter from lender (for financing)</li>
+      <li>Verified loan options: Conventional, FHA, portfolio, hard money</li>
+      <li>Estimated closing costs based on loan type</li>
+      <li>Calculated rough monthly payment (PITI + insurance + taxes)</li>
+      <li>Contacted 3 insurance companies for quote on property</li>
+    </ul>
+  </div>
+
+  <div class="notes-field">
+    <strong>Notes:</strong>
+    <p style="min-height: 15mm;"></p>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Phase 2</span>
+  <h2>Property Inspection</h2>
+  <p class="lead">Physical inspection is non-negotiable. Every property has issues - your job is to find them before closing.</p>
+
+  <div class="danger-box">
+    <strong>🚫 Never Skip the Inspection</strong>
+    <p>Even for "great" deals, new construction, or "just updated" properties. Sellers hide problems. Inspectors find them.</p>
+    <p style="margin-top: 2mm;">Minimum: General home inspection + specific trade inspections for age-related concerns.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">2.1 General Inspection <span class="priority-tag priority-high">REQUIRED</span></span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Hired licensed home inspector (3+ years experience)</li>
+      <li>Inspector provided sample report (reviewed quality)</li>
+      <li>Attended inspection in person (don't delegate this)</li>
+      <li>Inspector checked: Foundation, structure, roof, HVAC, plumbing, electrical</li>
+      <li>Received and reviewed written inspection report</li>
+      <li>Received inspector's estimate for all repairs identified</li>
+      <li>Negotiated repair credits or price reduction based on findings</li>
+      <li>Verified seller's response to inspection items</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">2.2 Specialized Inspections</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Roof inspection by licensed roofing contractor (if roof > 10 years)</li>
+      <li>HVAC inspection: test all units, check age of equipment</li>
+      <li>Plumbing inspection: test water pressure, check for leaks, check water heater age</li>
+      <li>Electrical inspection: panel age, capacity, code compliance</li>
+      <li>Pest inspection: termites, carpenter ants, rodents</li>
+      <li>Mold inspection: check basements, bathrooms, around windows</li>
+      <li>Radon testing (basement properties or high-radon areas)</li>
+      <li>Well water testing (rural properties)</li>
+      <li>Septic inspection (properties not on city sewer)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">2.3 Property Walk-Through Checklist</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li class="important">Foundation: Check for cracks, settling, water damage</li>
+      <li class="important">Roof: Check for missing shingles, sagging, daylight through boards</li>
+      <li>Gutters and downspouts: Present and functional?</li>
+      <li>Exterior: Siding condition, paint, trim</li>
+      <li>Windows: All present, no broken glass, functional locks</li>
+      <li>Doors: All functional, good locks</li>
+      <li>HVAC: Test heat and AC, note any strange noises</li>
+      <li>Water heater: Check age (sticker on side), condition</li>
+      <li>Plumbing: Run all faucets, check drainage, look for leaks under sinks</li>
+      <li>Electrical: Check all outlets, note any flickering or warm plates</li>
+      <li>Kitchen: All appliances work, cabinets intact, counters clean</li>
+      <li>Bathrooms: Toilet flushes, shower drains, no mold</li>
+      <li>Basement: Dry, no mold, good ventilation</li>
+      <li>Attic: Check insulation, vented, no signs of animals</li>
+      <li>Yard: Grading away from house, drainage good, trees trimmed</li>
+      <li>Driveway/Sidewalks: Check for large cracks, trip hazards</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Phase 2 (continued)</span>
+  <h2>Property Inspection - Unit-by-Unit</h2>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">2.4 Multi-Unit Inspection (Each Unit)</span>
+      <span class="section-status">Units: ______</span>
+    </div>
+    <p style="margin-bottom: 4mm; font-style: italic;">Complete for EACH unit in the property. Do not skip units.</p>
+    <ul class="checklist">
+      <li>Unit number/identification confirmed</li>
+      <li>Current tenant name and lease status recorded</li>
+      <li>Current rent amount verified against lease</li>
+      <li>Lease term: Start date, end date, any renewal options</li>
+      <li>Security deposit amount and where it's held</li>
+      <li>Tenant pays utilities? (verify which utilities landlord pays)</li>
+      <li>Appliances included? (list all)</li>
+      <li>Condition of unit: Walls, floors, ceilings</li>
+      <li>Kitchen: Stove works, fridge works, sink drains</li>
+      <li>Bathroom: Toilet works, shower/tub works, vent fan works</li>
+      <li>Any tenant complaints or maintenance requests pending?</li>
+      <li>Any lease violations or late payments?</li>
+      <li>Any section 8 or government program involvement?</li>
+    </ul>
+  </div>
+
+  <div class="notes-field">
+    <strong>Unit-by-Unit Notes:</strong>
+    <p style="min-height: 40mm;"></p>
+  </div>
+
+  <div class="warning-box">
+    <strong>⚠️ Tenant Issues to Investigate</strong>
+    <ul style="margin: 3mm 0 0 0; padding-left: 6mm;">
+      <li>Late payments: How often? Reason?</li>
+      <li>Noise complaints: Any from neighbors or other tenants?</li>
+      <li>Code violations: Any from housing authority?</li>
+      <li>Lease violations: Unauthorized pets, roommates, subletting?</li>
+      <li>Eviction history: Any past evictions at this property?</li>
+      <li>Owner-occupancy claims: Is tenant claiming to be owner? (fraud check)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Phase 3</span>
+  <h2>Financial Verification</h2>
+  <p class="lead">Verify every number. Sellers overestimate income and underestimate expenses. Your analysis must use real, verified figures.</p>
+
+  <div class="success-box">
+    <strong>✓ Real Example: Atlanta Duplex</strong>
+    <p>Seller claimed: $2,800/month income<br/>
+    Verification found: One unit vacant for 3 months, other tenant pays $900 (not $1,400)<br/>
+    Realistic income: $900 + ($1,400 × 0.92) = $2,188/month<br/>
+    Difference: $612/month = $7,344/year over 5 years</p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">3.1 Income Verification <span class="priority-tag priority-high">REQUIRED</span></span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Obtained copies of all current leases (verify rents)</li>
+      <li>Confirmed rent amounts by direct communication with tenants</li>
+      <li>Verified market rents with 3+ comparable properties</li>
+      <li>Checked Zillow, Apartments.com, Rentometer for market rates</li>
+      <li>Confirmed no below-market rent agreements (family, friends)</li>
+      <li>Verified no lease concessions or free rent periods</li>
+      <li>Checked for late payments: Ask for last 6 months bank statements</li>
+      <li>Confirmed no unpaid rent or balances owed by tenants</li>
+      <li>Verified rent includes all utilities or tenant pays separately</li>
+      <li>Researched typical vacancy for this property type/area (ask PM companies)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">3.2 Expense Verification</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Obtained property tax bill (confirm current amount)</li>
+      <li>Researched if property is reassessed for purchase</li>
+      <li>Obtained insurance quote (actual cost, not estimate)</li>
+      <li>Contacted HOA for confirmed monthly/annual fees</li>
+      <li>Verified property management fee if using PM company</li>
+      <li>Researched average maintenance costs for property type/age</li>
+      <li>Checked last 12 months of repair history (ask seller)</li>
+      <li>Researched typical capex reserves for this property type</li>
+      <li>Verified all utility costs (request last 12 months bills)</li>
+      <li>Researched trash, water, sewer costs for area</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">3.3 Loan/Financing Verification</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Pre-approval letter in hand (not just pre-qualification)</li>
+      <li>Confirmed loan program details: Rate, term, points, fees</li>
+      <li>Verified down payment amount and source of funds</li>
+      <li>Confirmed closing costs estimate (itemized)</li>
+      <li>Discussed: Will property meet lender's appraisal requirements?</li>
+      <li>Discussed: Any property condition issues that affect financing?</li>
+      <li>Confirmed: Is seller willing to contribute to closing costs?</li>
+      <li>Discussed: Loan assumption or seller financing options?</li>
+    </ul>
+  </div>
+
+  <div class="notes-field">
+    <strong>Financial Notes:</strong>
+    <p style="min-height: 20mm;"></p>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Phase 4</span>
+  <h2>Legal and Title Review</h2>
+  <p class="lead">Legal issues can kill a deal or create massive liability. Never skip title review.</p>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">4.1 Title and Ownership</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Title search completed (through title company or attorney)</li>
+      <li>Preliminary title report received and reviewed</li>
+      <li>No outstanding liens on property (tax liens, mechanic's liens)</li>
+      <li>No judgments against seller that attach to property</li>
+      <li>No easements that restrict use (verify with survey)</li>
+      <li>No encroachments from or onto neighboring properties</li>
+      <li>Verify: Is property in a trust or LLC? (requires specific handling)</li>
+      <li>Confirm: All owners on title will sign at closing</li>
+      <li>Research: Any pending lawsuits involving property or seller</li>
+      <li>Verify: Property is not in probate or bankruptcy</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">4.2 Zoning and Code Compliance</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Verified zoning allows intended use (rental, number of units)</li>
+      <li>Researched any planned zoning changes in area</li>
+      <li>Confirmed: No zoning violations on current use</li>
+      <li>Researched: Short-term rental legality in area (if applicable)</li>
+      <li>Verified: Property meets rental licensing requirements</li>
+      <li>Confirmed: No historic preservation restrictions</li>
+      <li>Researched: Any environmental restrictions (wetlands, etc.)</li>
+      <li>Verified: Flood zone status and flood insurance requirements</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">4.3 HOA and Community Documents</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Obtained HOA rules and regulations (read them)</li>
+      <li>Reviewed: Can you rent the property? Any restrictions?</li>
+      <li>Reviewed: Pet restrictions (affects tenant pool)</li>
+      <li>Reviewed: Rental cap or approval requirements</li>
+      <li>Confirmed: HOA fees and special assessments</li>
+      <li>Researched: Any pending lawsuits against HOA</li>
+      <li>Reviewed: Reserve fund status (underfunded HOA = special assessments)</li>
+      <li>Reviewed: Insurance requirements (HOA may require specific coverage)</li>
+    </ul>
+  </div>
+
+  <div class="warning-box">
+    <strong>⚠️ HOA Red Flags</strong>
+    <ul style="margin: 3mm 0 0 0; padding-left: 6mm;">
+      <li>Special assessments pending or voted</li>
+      <li>Underfunded reserves (< 50% funded is warning sign)</li>
+      <li>Rental restrictions that limit your exit strategy</li>
+      <li>Active litigation against HOA</li>
+      <li>High concentration of rentals (affects lender requirements)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Phase 5</span>
+  <h2>Final Walk-Through and Pre-Closing</h2>
+  <p class="lead">Final verification before you sign. Property must be delivered in agreed condition.</p>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">5.1 Final Walk-Through <span class="priority-tag priority-high">REQUIRED</span></span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Schedule final walk-through: Morning of or day before closing</li>
+      <li>Verify: All agreed repairs have been completed</li>
+      <li>Verify: Property is clean and all debris removed</li>
+      <li>Verify: All personal property removed (unless included in sale)</li>
+      <li>Verify: All appliances are in working order (test them)</li>
+      <li>Verify: All keys, garage remotes, entry codes provided</li>
+      <li>Verify: No new damage since inspection</li>
+      <li>Verify: All utilities are on (can test outlets, water, etc.)</li>
+      <li>Verify: No signs of recent water damage or flooding</li>
+      <li>Verify: All fixtures (ceiling fans, light fixtures) included</li>
+      <li>Verify: No new construction or changes since last visit</li>
+      <li>Take photos of final condition (your documentation)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">5.2 Closing Document Review</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Received and reviewed Closing Disclosure (3 days before closing)</li>
+      <li>Verified: Loan terms match what was agreed</li>
+      <li>Verified: Interest rate matches rate lock (if applicable)</li>
+      <li>Verified: All fees match Good Faith Estimate</li>
+      <li>Verified: Down payment amount correct</li>
+      <li>Verified: Seller concessions applied correctly</li>
+      <li>Reviewed: Title commitment and exceptions</li>
+      <li>Reviewed: HOA certification fees (if applicable)</li>
+      <li>Reviewed: Property taxes prorated correctly</li>
+      <li>Reviewed: Flood insurance (if required) setup</li>
+    </ul>
+  </div>
+
+  <div class="timeline">
+    <h3>Closing Timeline</h3>
+    <div class="timeline-item">
+      <div class="timeline-date">30 Days Before Closing</div>
+      <div class="timeline-content">Loan application, appraisal ordered, inspection negotiation complete</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">21 Days Before Closing</div>
+      <div class="timeline-content">Title search ordered, HOA documents requested, insurance bound</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">14 Days Before Closing</div>
+      <div class="timeline-content">Title commitment received, survey ordered, lender documents submitted</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">7 Days Before Closing</div>
+      <div class="timeline-content">Closing Disclosure received, review and compare to GFE</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Day Before Closing</div>
+      <div class="timeline-content">Final walk-through, wire transfer instructions received</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">CLOSING DAY</div>
+      <div class="timeline-content">Bring ID, cashier's check (if needed), review all documents before signing</div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Phase 6</span>
+  <h2>Post-Purchase Checklist (First 30 Days)</h2>
+  <p class="lead">Congratulations! Now execute these items to set yourself up for success.</p>
+
+  <div class="success-box">
+    <strong>✓ Congratulations!</strong>
+    <p>If you've completed all previous phases and made it here, you've done your due diligence. Now focus on smooth transition.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">6.1 Immediate Post-Closing</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Keys obtained and distributed (or confirmed if managed property)</li>
+      <li>Change all locks (security first!)</li>
+      <li>Update insurance: Add coverage for property, set up auto-pay</li>
+      <li>Set up property tax escrow with lender</li>
+      <li>Verify: Utility accounts transferred to your name</li>
+      <li>Register property for rental license (if required)</li>
+      <li>Set up landlord insurance policy (if not already done)</li>
+      <li>Create property management account (if self-managing)</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">6.2 Tenant Management (First 30 Days)</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Collect security deposits from existing tenants (if not done at sale)</li>
+      <li>Send welcome letter to all tenants with contact information</li>
+      <li>Collect updated tenant information (emergency contacts, etc.)</li>
+      <li>Schedule property inspection with tenants (move-in inspection)</li>
+      <li>Document condition of each unit with photos</li>
+      <li>Set up rent collection system (if not already established)</li>
+      <li>Establish maintenance request process</li>
+      <li>Set up tenant communication channel (email, text, app)</li>
+      <li>Review all leases - note renewal dates and terms</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">6.3 Financial Setup</span>
+      <span class="section-status">Date: __________</span>
+    </div>
+    <ul class="checklist">
+      <li>Set up separate bank account for property (or property account)</li>
+      <li>Connect to rent payment platform (if applicable)</li>
+      <li>Set up accounting system (spreadsheet or software)</li>
+      <li>Schedule property tax payments (if not escrowed)</li>
+      <li>Schedule insurance payments (if not escrowed)</li>
+      <li>Set aside reserves for repairs and vacancy</li>
+      <li>Establish loan payment schedule</li>
+      <li>Create first year cash flow projection</li>
+    </ul>
+  </div>
+
+  <div class="notes-field">
+    <strong>Post-Purchase Notes:</strong>
+    <p style="min-height: 20mm;"></p>
+  </div>
+</section>
+
+<section class="page">
+  <span class="section-num">Sign-Off</span>
+  <h2>Due Diligence Completion</h2>
+  <p class="lead">This checklist must be signed off before proceeding to closing. No exceptions.</p>
+
+  <div class="section" style="background: #f0fdf4; border: 2px solid #10b981;">
+    <h3>Verification Summary</h3>
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr>
+        <td style="padding: 4mm; border: 1px solid #ddd;"><strong>Phase 1: Initial Review</strong></td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">☐ Complete ☐ Incomplete ☐ N/A</td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">Date: __________</td>
+      </tr>
+      <tr>
+        <td style="padding: 4mm; border: 1px solid #ddd;"><strong>Phase 2: Property Inspection</strong></td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">☐ Complete ☐ Incomplete ☐ N/A</td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">Date: __________</td>
+      </tr>
+      <tr>
+        <td style="padding: 4mm; border: 1px solid #ddd;"><strong>Phase 3: Financial Verification</strong></td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">☐ Complete ☐ Incomplete ☐ N/A</td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">Date: __________</td>
+      </tr>
+      <tr>
+        <td style="padding: 4mm; border: 1px solid #ddd;"><strong>Phase 4: Legal/Title Review</strong></td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">☐ Complete ☐ Incomplete ☐ N/A</td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">Date: __________</td>
+      </tr>
+      <tr>
+        <td style="padding: 4mm; border: 1px solid #ddd;"><strong>Phase 5: Final Walk-Through</strong></td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">☐ Complete ☐ Incomplete ☐ N/A</td>
+        <td style="padding: 4mm; border: 1px solid #ddd;">Date: __________</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="warning-box">
+    <strong>⚠️ Proceed or Cancel Decision</strong>
+    <p>Based on due diligence findings:</p>
+    <p style="margin: 4mm 0;"><strong>☐ PROCEED TO CLOSING</strong> - All issues resolved or acceptable</p>
+    <p style="margin: 4mm 0;"><strong>☐ NEGOTIATE NEW TERMS</strong> - Need price reduction or credits</p>
+    <p style="margin: 4mm 0;"><strong>☐ CANCEL TRANSACTION</strong> - Unacceptable findings</p>
+  </div>
+
+  <h3>Signature</h3>
+  <p>By signing below, I confirm that I have completed due diligence and understand the findings.</p>
+  <div class="signature-line"></div>
+  <p>Signature: ______________________ Date: __________</p>
+  <p style="margin-top: 6mm;">Print Name: ______________________</p>
+  <p>Property Address: _____________________________________________</p>
+  <p>Purchase Price: $_______________</p>
+</section>
+
+</body>
+</html>

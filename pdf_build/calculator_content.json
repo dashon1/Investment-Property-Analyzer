@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "title": "Property Analysis Calculator",
+    "subtitle": "Investment Property Financial Analysis Toolkit",
+    "author": "MiniMax Agent",
+    "date": "2026-05-19",
+    "locale": "en-US",
+    "page_format": "Letter",
+    "style": "financial"
+  },
+  "theme": {
+    "accent": "#0c8a5d",
+    "ink": "#1a1a2e",
+    "muted": "#6b7280",
+    "paper": "#ffffff",
+    "success": "#10b981",
+    "warning": "#f59e0b"
+  },
+  "kpis": [
+    {"label": "Cap Rate", "value": "Formula", "delta": "Net Operating Income / Property Value", "tone": "neutral"},
+    {"label": "Cash-on-Cash", "value": "Return", "delta": "Annual Cash Flow / Total Cash Invested", "tone": "good"},
+    {"label": "IRR", "value": "Internal Rate", "delta": "Time-weighted return analysis", "tone": "neutral"}
+  ],
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "How to Use This Calculator",
+      "lead": "A step-by-step guide to analyzing any investment property with confidence.",
+      "content": [
+        "Property Analysis Calculator is your systematic approach to evaluating investment properties. This guide will help you make data-driven decisions instead of emotional ones.",
+        "Step 1: Gather Property Data - Collect all financial documents from the seller or listing agent. Don't rely on verbal information - always verify.",
+        "Step 2: Input Purchase Details - Enter the purchase price, down payment, loan terms, and closing costs. Be conservative with your estimates.",
+        "Step 3: Project Income - Use actual rent comparables from the area. Don't trust the seller's rent projections without verification.",
+        "Step 4: Estimate Expenses - Use the guidelines in this document. Budget for surprises - they always happen.",
+        "Step 5: Calculate Metrics - Use the formulas below to determine if the property meets your investment criteria.",
+        "Step 6: Run Sensitivity Analysis - Test different scenarios. What happens if vacancy increases? What if interest rates rise?"
+      ]
+    },
+    {
+      "id": "purchase-details",
+      "title": "Section 1: Purchase Details",
+      "lead": "Enter the basic purchase information for your investment property.",
+      "tables": [
+        {
+          "caption": "Purchase Information",
+          "columns": ["Field", "Value", "Your Input"],
+          "rows": [
+            ["Purchase Price", "$", ""],
+            ["Down Payment ($)", "$", ""],
+            ["Down Payment (%)", "%", ""],
+            ["Loan Amount", "$", ""],
+            ["Interest Rate", "%", ""],
+            ["Loan Term (years)", "", ""],
+            ["Closing Costs", "$", ""],
+            ["Rehabilitation Costs", "$", ""],
+            ["Total Cash Required", "$", ""]
+          ],
+          "source": ""
+        }
+      ],
+      "tips": [
+        "Down Payment: Most conventional loans require 20-25% for investment properties.",
+        "Closing Costs: Budget 2-5% of purchase price for closing costs.",
+        "Rehab Costs: Always overestimate. Add 20% contingency to your estimates."
+      ]
+    },
+    {
+      "id": "rental-income",
+      "title": "Section 2: Rental Income",
+      "lead": "Document all expected rental income sources with verifiable data.",
+      "tables": [
+        {
+          "caption": "Monthly Rental Income",
+          "columns": ["Income Source", "Amount", "Notes"],
+          "rows": [
+            ["Gross Monthly Rent", "$", ""],
+            ["Laundry Income", "$", ""],
+            ["Parking Income", "$", ""],
+            ["Storage Income", "$", ""],
+            ["Other Income", "$", ""],
+            ["Total Monthly Income", "$", ""]
+          ],
+          "source": ""
+        }
+      ],
+      "case_study": {
+        "title": "Case Study: How to Verify Rent Estimates",
+        "content": "Sarah found a duplex listed at $285,000 with '$2,400/month rental income.' Instead of accepting this, she:\n\n1. Checked 5 comparable properties on Zillow and Apartments.com\n2. Found similar units renting for $1,100-1,200/month each\n3. Calculated realistic income: 2 × $1,150 = $2,300/month\n4. Subtracted 8% vacancy: $2,300 × 0.92 = $2,116 effective income\n\nThe 'seller's numbers' were inflated by $1,100/month. This single verification step saved her from a negative cash flow property."
+      }
+    },
+    {
+      "id": "operating-expenses",
+      "title": "Section 3: Operating Expenses",
+      "lead": "Calculate your monthly and annual operating costs using industry benchmarks.",
+      "tables": [
+        {
+          "caption": "Monthly Operating Expenses (Industry Benchmarks)",
+          "columns": ["Expense Category", "Monthly Cost", "Annual Cost", "Benchmark"],
+          "rows": [
+            ["Property Taxes", "$", "$", "1-1.5% of value/year"],
+            ["Insurance", "$", "$", "$100-200/unit/year"],
+            ["HOA Fees", "$", "$", "Varies - verify with HOA"],
+            ["Property Management", "$", "$", "8-10% of rent"],
+            ["Maintenance Reserve", "$", "$", "5-10% of rent"],
+            ["Vacancy Reserve", "$", "$", "5-10% of rent"],
+            ["Repairs (beyond reserve)", "$", "$", "Budget for surprises"],
+            ["Utilities (if landlord pays)", "$", "$", "Usually tenant-paid"],
+            ["Landscaping/Snow Removal", "$", "$", "$50-150/month"],
+            ["Accounting/Legal", "$", "$", "$50-100/month"],
+            ["Capital Expenditures", "$", "$", "Roof, HVAC replacements"],
+            ["Other Expenses", "$", "$", ""],
+            ["TOTAL EXPENSES", "$", "$", ""]
+          ],
+          "source": ""
+        }
+      ],
+      "transformation_steps": [
+        "Rule 1: Never use seller's expense estimates. They almost always underestimate.",
+        "Rule 2: Always add a 20% contingency to repairs and capital expenditures.",
+        "Rule 3: Assume 1-2 months vacancy per year in your calculations.",
+        "Rule 4: Property management isn't optional - even if you self-manage, account for the cost of your time.",
+        "Rule 5: Budget for major systems: HVAC (15-20 years), roof (20-30 years), water heater (10-15 years)."
+      ]
+    },
+    {
+      "id": "financial-metrics",
+      "title": "Section 4: Key Financial Metrics - The Formulas That Matter",
+      "lead": "Master these five metrics to evaluate any investment property like a pro.",
+      "content": [
+        "These five metrics will determine whether a property is worth your money. Learn them, memorize them, use them on every property."
+      ],
+      "tables": [
+        {
+          "caption": "The 5 Metrics Every Investor Must Know",
+          "columns": ["Metric", "Formula", "What It Tells You"],
+          "rows": [
+            ["Cap Rate", "NOI ÷ Property Value × 100", "Return on total investment (ignoring financing)"],
+            ["Cash-on-Cash Return", "Cash Flow ÷ Total Cash Invested × 100", "Return on your actual cash invested"],
+            ["Debt Coverage Ratio (DCR)", "NOI ÷ Annual Debt Service", "Can the property cover its debt? (>1.2 is good)"],
+            ["Break-even Ratio", "(Expenses + Debt) ÷ GSI × 100", "What % of income goes to costs? (<80% is good)"],
+            ["Gross Rent Multiplier (GRM)", "Purchase Price ÷ Annual Rent", "How many years of rent to pay for property"]
+          ],
+          "source": ""
+        },
+        {
+          "caption": "Investment Performance Metrics",
+          "columns": ["Metric", "Calculation", "Your Result"],
+          "rows": [
+            ["Gross Rental Income", "Annual Gross Rent", "$____________"],
+            ["Effective Gross Income (EGI)", "Gross - Vacancy (8%)", "$____________"],
+            ["Net Operating Income (NOI)", "EGI - Operating Expenses", "$____________"],
+            ["Cap Rate", "NOI ÷ Purchase Price × 100", "______%"],
+            ["Annual Debt Service", "Monthly Payment × 12", "$____________"],
+            ["Cash Flow (Monthly)", "NOI/12 - Debt Service/12", "$____________"],
+            ["Cash Flow (Annual)", "NOI - Debt Service", "$____________"],
+            ["Cash-on-Cash Return", "Cash Flow ÷ Total Cash × 100", "______%"],
+            ["Break-even Ratio", "(Expenses + Debt) ÷ GSI × 100", "______%"],
+            ["Debt Coverage Ratio (DCR)", "NOI ÷ Annual Debt Service", "______"]
+          ],
+          "source": ""
+        }
+      ],
+      "transformation_steps": [
+        "THRESHOLD 1: Cap Rate should be >6% for residential, >7% for commercial.",
+        "THRESHOLD 2: Cash-on-Cash return should be >8% for residential, >10% for commercial.",
+        "THRESHOLD 3: DCR must be >1.2 (lenders won't finance below 1.0).",
+        "THRESHOLD 4: Break-even ratio should be <85%. Below 70% is excellent."
+      ]
+    },
+    {
+      "id": "example-calculations",
+      "title": "Section 5: Complete Worked Example",
+      "lead": "Follow this real-world example to understand how the analysis works.",
+      "case_study": {
+        "title": "Case Study: The Maple Street Duplex Analysis",
+        "content": "PROPERTY: 2-unit duplex in Columbus, Ohio\n\nPURCHASE DETAILS:\n- Asking Price: $225,000\n- Negotiated Price: $210,000\n- Down Payment (25%): $52,500\n- Loan Amount: $157,500\n- Interest Rate: 7.0%\n- Loan Term: 30 years\n- Monthly P&I: $1,049\n- Closing Costs: $6,300\n- Rehab Budget: $15,000\n- Total Cash Needed: $73,800\n\nINCOME ANALYSIS:\n- Unit 1 (2BR/1BA): $1,150/month\n- Unit 2 (2BR/1BA): $1,150/month\n- Gross Monthly Rent: $2,300\n- Vacancy (8%): $184\n- Effective Gross Income: $2,116/month ($25,392/year)\n\nEXPENSE ANALYSIS:\n- Property Taxes: $3,200/year ($267/month)\n- Insurance: $1,800/year ($150/month)\n- Property Management (10%): $2,280/year\n- Maintenance Reserve (8%): $1,824/year\n- Vacancy Reserve: $1,824/year\n- Repairs & Utilities: $1,200/year\n- Total Operating Expenses: $12,128/year\n\nMETRIC CALCULATIONS:\n1. NOI = $25,392 - $12,128 = $13,264\n2. Cap Rate = $13,264 ÷ $210,000 = 6.3%\n3. Annual Debt Service = $1,049 × 12 = $12,588\n4. Annual Cash Flow = $13,264 - $12,588 = $676\n5. Cash-on-Cash = $676 ÷ $73,800 = 0.9%\n6. DCR = $13,264 ÷ $12,588 = 1.05\n\nVERDICT: This property is barely viable. Cash-on-cash return of 0.9% is below the 8% threshold. The DCR of 1.05 means little margin for error. This investor walked away and found a better deal."
+      }
+    },
+    {
+      "id": "loan-amortization",
+      "title": "Section 6: Loan Amortization Schedule",
+      "lead": "Track your loan balance and equity buildup over time.",
+      "tables": [
+        {
+          "caption": "Annual Loan Summary (First 5 Years)",
+          "columns": ["Year", "Payment", "Principal", "Interest", "Balance"],
+          "rows": [
+            ["1", "$", "$", "$", "$"],
+            ["2", "$", "$", "$", "$"],
+            ["3", "$", "$", "$", "$"],
+            ["4", "$", "$", "$", "$"],
+            ["5", "$", "$", "$", "$"]
+          ],
+          "source": ""
+        }
+      ],
+      "transformation_steps": [
+        "In the early years of a mortgage, most payments go to interest.",
+        "Example: At 7% on a 30-year loan, in year 1, only 18% of your payment goes to principal.",
+        "This is why buy-and-hold investors focus on cash flow, not appreciation or principal paydown.",
+        "Use extra payments strategically - they dramatically reduce term and total interest paid."
+      ]
+    },
+    {
+      "id": "five-year-projection",
+      "title": "Section 7: 5-Year Investment Projection",
+      "lead": "Project your investment performance over 5 years with appreciation and rent growth.",
+      "tables": [
+        {
+          "caption": "5-Year Cash Flow Projection (Assume 3% annual appreciation, 3% rent growth)",
+          "columns": ["Year", "Annual Rent", "Property Value", "Annual Cash Flow", "Equity Built", "Total Return"],
+          "rows": [
+            ["1", "$", "$", "$", "$", "$"],
+            ["2", "$", "$", "$", "$", "$"],
+            ["3", "$", "$", "$", "$", "$"],
+            ["4", "$", "$", "$", "$", "$"],
+            ["5", "$", "$", "$", "$", "$"]
+          ],
+          "source": ""
+        }
+      ],
+      "transformation_steps": [
+        "Conservative assumptions: 2-3% annual appreciation, 2-3% rent growth.",
+        "Don't count on appreciation - it's a bonus, not a plan.",
+        "The best investors model for flat markets and still make money on cash flow."
+      ]
+    },
+    {
+      "id": "scoring",
+      "title": "Section 8: Investment Score",
+      "lead": "Evaluate your investment based on key thresholds and your personal criteria.",
+      "tables": [
+        {
+          "caption": "Investment Criteria Thresholds",
+          "columns": ["Metric", "Poor", "Fair", "Good", "Excellent", "Your Score"],
+          "rows": [
+            ["Cap Rate", "< 4%", "4-6%", "6-8%", "> 8%", "______%"],
+            ["Cash-on-Cash Return", "< 5%", "5-8%", "8-12%", "> 12%", "______%"],
+            ["DCR", "< 1.0", "1.0-1.2", "1.2-1.5", "> 1.5", "______"],
+            ["Break-even Ratio", "> 85%", "80-85%", "70-80%", "< 70%", "______%"],
+            ["Vacancy Rate Used", "> 15%", "10-15%", "5-10%", "< 5%", "______%"]
+          ],
+          "source": ""
+        }
+      ],
+      "scoring_guide": {
+        "title": "Quick Scoring System",
+        "items": [
+          "4 points: Excellent (meets or exceeds threshold)",
+          "3 points: Good (within 10% of threshold)",
+          "2 points: Fair (within 25% of threshold)",
+          "1 point: Poor (below threshold by >25%)",
+          "Total >16 points: Strong investment",
+          "Total 12-16 points: Consider with caution",
+          "Total <12 points: Walk away"
+        ]
+      }
+    }
+  ],
+  "footnotes": [
+    "Remember: These calculations are only as good as your assumptions. Garbage in, garbage out.",
+    "Always verify income and expense figures independently. Never rely on seller-provided numbers.",
+    "The goal is POSITIVE CASH FLOW from day one. If the math doesn't work, walk away.",
+    "Recommended Thresholds: Cap Rate > 6%, Cash-on-Cash > 8%, DCR > 1.2, Break-even < 80%"
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "title": "Rental Income Projection Sheet",
+    "subtitle": "Investment Property Financial Analysis Toolkit",
+    "author": "MiniMax Agent",
+    "date": "2026-05-19",
+    "locale": "en-US",
+    "page_format": "Letter",
+    "style": "projection"
+  },
+  "theme": {
+    "accent": "#059669",
+    "ink": "#1f2937",
+    "muted": "#6b7280",
+    "paper": "#ffffff",
+    "income": "#10b981",
+    "expense": "#ef4444"
+  },
+  "sections": [
+    {
+      "id": "property-info",
+      "title": "Section 1: Property Information",
+      "lead": "Enter basic property information for this projection.",
+      "tables": [
+        {
+          "caption": "Property Details",
+          "columns": ["Field", "Input"],
+          "rows": [
+            ["Property Address", ""],
+            ["Number of Units", ""],
+            ["Unit Mix (e.g., 2BR/1BA, 1BR/1BA)", ""],
+            ["Total Square Footage", ""],
+            ["Monthly Market Rent (per unit)", "$"],
+            ["Current Occupancy Rate", "%"],
+            ["Lease Term (months)", ""],
+            ["Projection Period", "months"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "monthly-income",
+      "title": "Section 2: Monthly Income Projection",
+      "lead": "Project all sources of monthly rental income.",
+      "tables": [
+        {
+          "caption": "Monthly Income Sources",
+          "columns": ["Income Source", "Per Unit ($)", "Total Monthly ($)"],
+          "rows": [
+            ["Base Rent - Occupied Units", "$", ""],
+            ["Base Rent - Vacancy (0%)", "$", ""],
+            ["Laundry / Coin Operations", "$", ""],
+            ["Parking Income", "$", ""],
+            ["Storage Rent", "$", ""],
+            ["Pet Fees", "$", ""],
+            ["Late Fee Income", "$", ""],
+            ["Application Fees", "$", ""],
+            ["Other Income", "$", ""],
+            ["GROSS MONTHLY INCOME", "", "$"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "operating-expenses",
+      "title": "Section 3: Monthly Operating Expenses",
+      "lead": "Estimate all monthly operating costs.",
+      "tables": [
+        {
+          "caption": "Operating Expenses",
+          "columns": ["Expense Category", "Monthly ($)", "Annual ($)", "Notes"],
+          "rows": [
+            ["Property Taxes (monthly)", "$", "$", ""],
+            ["Insurance (monthly)", "$", "$", ""],
+            ["HOA Fees", "$", "$", ""],
+            ["Property Management Fee", "$", "$", ""],
+            ["Maintenance & Repairs", "$", "$", ""],
+            ["Turnover Costs (prorated)", "$", "$", ""],
+            ["Vacancy Loss (prorated)", "$", "$", ""],
+            ["Utilities (if landlord pays)", "$", "$", ""],
+            ["Landscaping / Snow Removal", "$", "$", ""],
+            ["Pest Control", "$", "$", ""],
+            ["Legal & Accounting", "$", "$", ""],
+            ["Advertising / Marketing", "$", "$", ""],
+            ["Licenses & Permits", "$", "$", ""],
+            ["Capital Expenditures Reserve", "$", "$", ""],
+            ["Other Expenses", "$", "$", ""],
+            ["TOTAL OPERATING EXPENSES", "$", "$", ""]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "debt-service",
+      "title": "Section 4: Debt Service",
+      "lead": "Enter loan details and monthly payment information.",
+      "tables": [
+        {
+          "caption": "Loan Details",
+          "columns": ["Item", "Value"],
+          "rows": [
+            ["Loan Amount", "$"],
+            ["Interest Rate", "%"],
+            ["Loan Term (years)", ""],
+            ["Monthly P&I Payment", "$"],
+            ["Monthly MIP/PMI", "$"],
+            ["Monthly PITI (with taxes/insurance)", "$"],
+            ["Other Debt Payments", "$"],
+            ["TOTAL DEBT SERVICE", "$"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "cash-flow-summary",
+      "title": "Section 5: Cash Flow Summary",
+      "lead": "Calculate your net monthly and annual cash flow.",
+      "tables": [
+        {
+          "caption": "Cash Flow Calculation",
+          "columns": ["Item", "Monthly ($)", "Annual ($)"],
+          "rows": [
+            ["Gross Rental Income", "", ""],
+            ["Less: Vacancy Loss", "", ""],
+            ["Effective Gross Income", "", ""],
+            ["Less: Operating Expenses", "", ""],
+            ["Net Operating Income (NOI)", "", ""],
+            ["Less: Debt Service", "", ""],
+            ["NET CASH FLOW", "$", "$"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "annual-projection",
+      "title": "Section 6: 5-Year Annual Projection",
+      "lead": "Project income and expenses over 5 years with growth assumptions.",
+      "tables": [
+        {
+          "caption": "5-Year Income & Cash Flow Projection",
+          "columns": ["Year", "Gross Income", "Expenses", "NOI", "Debt Service", "Cash Flow", "Cumulative"],
+          "rows": [
+            ["Year 1", "$", "$", "$", "$", "$", "$"],
+            ["Year 2", "$", "$", "$", "$", "$", "$"],
+            ["Year 3", "$", "$", "$", "$", "$", "$"],
+            ["Year 4", "$", "$", "$", "$", "$", "$"],
+            ["Year 5", "$", "$", "$", "$", "$", "$"]
+          ],
+          "source": ""
+        },
+        {
+          "caption": "Growth Assumptions",
+          "columns": ["Assumption", "Annual %"],
+          "rows": [
+            ["Rent Growth Rate", "%"],
+            ["Expense Growth Rate", "%"],
+            ["Property Appreciation Rate", "%"],
+            ["Vacancy Rate Assumption", "%"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "key-metrics",
+      "title": "Section 7: Key Investment Metrics",
+      "lead": "Calculate important performance indicators.",
+      "tables": [
+        {
+          "caption": "Performance Indicators",
+          "columns": ["Metric", "Calculation", "Result"],
+          "rows": [
+            ["Cap Rate", "NOI / Purchase Price × 100", "______%"],
+            ["Cash-on-Cash Return", "Cash Flow / Cash Invested × 100", "______%"],
+            ["DSCR (Debt Service Coverage Ratio)", "NOI / Debt Service", "______"],
+            ["Break-even Occupancy", "Expenses + Debt / Potential Gross", "______%"],
+            ["Expense Ratio", "Operating Expenses / Gross Income", "______%"],
+            ["Rent-to-Price Ratio", "Annual Rent / Purchase Price × 100", "______%"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "sensitivity",
+      "title": "Section 8: Sensitivity Analysis",
+      "lead": "Test how changes in key variables affect your cash flow.",
+      "tables": [
+        {
+          "caption": "Vacancy Impact on Cash Flow",
+          "columns": ["Vacancy Rate", "Gross Income", "Cash Flow", "Change"],
+          "rows": [
+            ["0%", "$", "$", "-"],
+            ["5%", "$", "$", "$"],
+            ["10%", "$", "$", "$"],
+            ["15%", "$", "$", "$"],
+            ["20%", "$", "$", "$"]
+          ],
+          "source": ""
+        },
+        {
+          "caption": "Interest Rate Impact on Cash Flow (if refinancing)",
+          "columns": ["Rate Change", "New Payment", "Payment Change", "Cash Flow Impact"],
+          "rows": [
+            ["-0.5%", "$", "$", "$"],
+            ["Current", "$", "-", "$"],
+            ["+0.5%", "$", "$", "$"],
+            ["+1.0%", "$", "$", "$"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Section 9: Assumptions & Notes",
+      "lead": "Document your assumptions and any additional notes.",
+      "tables": [
+        {
+          "caption": "Assumptions & Notes",
+          "columns": ["Item"],
+          "rows": [
+            [""],
+            [""],
+            [""],
+            [""],
+            [""],
+            [""]
+          ],
+          "source": ""
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    "Projection Assumptions: Rent growth of 2-3% annually is typical. Expense growth of 2-4% is common.",
+    "Key Thresholds: Positive cash flow required. Cap Rate > 6%, Cash-on-Cash > 8% are generally good targets.",
+    "Review projections annually and adjust based on actual performance and market conditions."
+  ]
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rental Income Projection Sheet</title>
+<style>
+:root {
+    --accent: #059669;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --paper: #ffffff;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --expense: #ef4444;
+}
+@page { size: Letter portrait; margin: 12mm 10mm; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--ink); margin: 0; padding: 0; font-size: 10pt; line-height: 1.5; }
+.cover { page-break-after: always; min-height: 250mm; padding: 20mm 15mm; background: linear-gradient(135deg, #059669 0%, #1f2937 100%); color: white; display: flex; flex-direction: column; justify-content: center; }
+.cover .tag { font-size: 9pt; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; margin-bottom: 15mm; }
+.cover h1 { font-size: 26pt; font-weight: 700; margin: 0 0 8mm 0; line-height: 1.2; }
+.cover .subtitle { font-size: 13pt; opacity: 0.9; margin: 0 0 30mm 0; }
+.cover-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-info { text-align: right; font-size: 9pt; opacity: 0.8; line-height: 1.6; }
+.page { page-break-after: always; padding: 10mm 0; }
+.page:last-child { page-break-after: auto; }
+.section-num { display: block; font-size: 8pt; font-weight: 600; color: var(--accent); letter-spacing: 1px; margin-bottom: 3mm; text-transform: uppercase; }
+h2 { font-size: 15pt; font-weight: 700; color: var(--ink); margin: 0 0 6mm 0; border-bottom: 2px solid var(--accent); padding-bottom: 3mm; }
+.lead { font-size: 10pt; color: var(--muted); margin: 0 0 8mm 0; font-style: italic; }
+.table-card { margin: 0 0 8mm 0; }
+.table-card figcaption { font-size: 10pt; font-weight: 600; color: var(--ink); margin-bottom: 3mm; }
+table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+th { background: var(--accent); color: white; font-weight: 600; text-align: left; padding: 4mm 3mm; border: 1px solid var(--accent); }
+td { border: 1px solid #ddd; padding: 3mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f9f9f9; }
+.source { font-size: 8pt; color: var(--muted); margin-top: 2mm; font-style: italic; }
+.checklist-item { display: flex; margin-bottom: 4mm; border-bottom: 1px solid #eee; padding-bottom: 3mm; }
+.check-box { width: 6mm; height: 6mm; border: 2px solid var(--accent); margin-right: 4mm; flex-shrink: 0; }
+.check-content { flex: 1; }
+.check-title { font-weight: 600; color: var(--ink); margin-bottom: 1mm; }
+.check-details { font-size: 9pt; color: var(--muted); }
+.term-item { margin-bottom: 6mm; padding-bottom: 4mm; border-bottom: 1px solid #eee; }
+.term-name { font-weight: 700; color: var(--accent); font-size: 11pt; margin-bottom: 2mm; }
+.term-def { color: var(--ink); line-height: 1.6; }
+.footnotes { page-break-before: always; margin-top: 10mm; padding: 8mm; background: #f5f5f5; border-radius: 4px; }
+.footnotes h3 { font-size: 11pt; margin: 0 0 4mm 0; }
+.footnotes ul { margin: 0; padding-left: 8mm; }
+.footnotes li { font-size: 9pt; color: var(--muted); margin-bottom: 2mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="tag">Investment Property Analyzer</div>
+  <h1>Rental Income Projection Sheet</h1>
+  <p class="subtitle">Investment Property Financial Analysis Toolkit</p>
+  <div class="cover-meta">
+    <div class="cover-info">PROJECTION SHEET<br/>Version 1.0 | May 2026</div>
+  </div>
+</section>
+<section class='page' id='property-info'>
+<span class='section-num'>Section 1</span>
+<h2>Section 1: Property Information</h2>
+<p class='lead'>Enter basic property information for this projection.</p>
+<figure class='table-card'><figcaption>Property Details</figcaption><table><thead><tr><th>Field</th><th>Input</th></tr></thead><tbody><tr><td>Property Address</td><td></td></tr><tr><td>Number of Units</td><td></td></tr><tr><td>Unit Mix (e.g., 2BR/1BA, 1BR/1BA)</td><td></td></tr><tr><td>Total Square Footage</td><td></td></tr><tr><td>Monthly Market Rent (per unit)</td><td>$</td></tr><tr><td>Current Occupancy Rate</td><td>%</td></tr><tr><td>Lease Term (months)</td><td></td></tr><tr><td>Projection Period</td><td>months</td></tr></tbody></table></figure>
+</section><section class='page' id='monthly-income'>
+<span class='section-num'>Section 2</span>
+<h2>Section 2: Monthly Income Projection</h2>
+<p class='lead'>Project all sources of monthly rental income.</p>
+<figure class='table-card'><figcaption>Monthly Income Sources</figcaption><table><thead><tr><th>Income Source</th><th>Per Unit ($)</th><th>Total Monthly ($)</th></tr></thead><tbody><tr><td>Base Rent - Occupied Units</td><td>$</td><td></td></tr><tr><td>Base Rent - Vacancy (0%)</td><td>$</td><td></td></tr><tr><td>Laundry / Coin Operations</td><td>$</td><td></td></tr><tr><td>Parking Income</td><td>$</td><td></td></tr><tr><td>Storage Rent</td><td>$</td><td></td></tr><tr><td>Pet Fees</td><td>$</td><td></td></tr><tr><td>Late Fee Income</td><td>$</td><td></td></tr><tr><td>Application Fees</td><td>$</td><td></td></tr><tr><td>Other Income</td><td>$</td><td></td></tr><tr><td>GROSS MONTHLY INCOME</td><td></td><td>$</td></tr></tbody></table></figure>
+</section><section class='page' id='operating-expenses'>
+<span class='section-num'>Section 3</span>
+<h2>Section 3: Monthly Operating Expenses</h2>
+<p class='lead'>Estimate all monthly operating costs.</p>
+<figure class='table-card'><figcaption>Operating Expenses</figcaption><table><thead><tr><th>Expense Category</th><th>Monthly ($)</th><th>Annual ($)</th><th>Notes</th></tr></thead><tbody><tr><td>Property Taxes (monthly)</td><td>$</td><td>$</td><td></td></tr><tr><td>Insurance (monthly)</td><td>$</td><td>$</td><td></td></tr><tr><td>HOA Fees</td><td>$</td><td>$</td><td></td></tr><tr><td>Property Management Fee</td><td>$</td><td>$</td><td></td></tr><tr><td>Maintenance &amp; Repairs</td><td>$</td><td>$</td><td></td></tr><tr><td>Turnover Costs (prorated)</td><td>$</td><td>$</td><td></td></tr><tr><td>Vacancy Loss (prorated)</td><td>$</td><td>$</td><td></td></tr><tr><td>Utilities (if landlord pays)</td><td>$</td><td>$</td><td></td></tr><tr><td>Landscaping / Snow Removal</td><td>$</td><td>$</td><td></td></tr><tr><td>Pest Control</td><td>$</td><td>$</td><td></td></tr><tr><td>Legal &amp; Accounting</td><td>$</td><td>$</td><td></td></tr><tr><td>Advertising / Marketing</td><td>$</td><td>$</td><td></td></tr><tr><td>Licenses &amp; Permits</td><td>$</td><td>$</td><td></td></tr><tr><td>Capital Expenditures Reserve</td><td>$</td><td>$</td><td></td></tr><tr><td>Other Expenses</td><td>$</td><td>$</td><td></td></tr><tr><td>TOTAL OPERATING EXPENSES</td><td>$</td><td>$</td><td></td></tr></tbody></table></figure>
+</section><section class='page' id='debt-service'>
+<span class='section-num'>Section 4</span>
+<h2>Section 4: Debt Service</h2>
+<p class='lead'>Enter loan details and monthly payment information.</p>
+<figure class='table-card'><figcaption>Loan Details</figcaption><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Loan Amount</td><td>$</td></tr><tr><td>Interest Rate</td><td>%</td></tr><tr><td>Loan Term (years)</td><td></td></tr><tr><td>Monthly P&amp;I Payment</td><td>$</td></tr><tr><td>Monthly MIP/PMI</td><td>$</td></tr><tr><td>Monthly PITI (with taxes/insurance)</td><td>$</td></tr><tr><td>Other Debt Payments</td><td>$</td></tr><tr><td>TOTAL DEBT SERVICE</td><td>$</td></tr></tbody></table></figure>
+</section><section class='page' id='cash-flow-summary'>
+<span class='section-num'>Section 5</span>
+<h2>Section 5: Cash Flow Summary</h2>
+<p class='lead'>Calculate your net monthly and annual cash flow.</p>
+<figure class='table-card'><figcaption>Cash Flow Calculation</figcaption><table><thead><tr><th>Item</th><th>Monthly ($)</th><th>Annual ($)</th></tr></thead><tbody><tr><td>Gross Rental Income</td><td></td><td></td></tr><tr><td>Less: Vacancy Loss</td><td></td><td></td></tr><tr><td>Effective Gross Income</td><td></td><td></td></tr><tr><td>Less: Operating Expenses</td><td></td><td></td></tr><tr><td>Net Operating Income (NOI)</td><td></td><td></td></tr><tr><td>Less: Debt Service</td><td></td><td></td></tr><tr><td>NET CASH FLOW</td><td>$</td><td>$</td></tr></tbody></table></figure>
+</section><section class='page' id='annual-projection'>
+<span class='section-num'>Section 6</span>
+<h2>Section 6: 5-Year Annual Projection</h2>
+<p class='lead'>Project income and expenses over 5 years with growth assumptions.</p>
+<figure class='table-card'><figcaption>5-Year Income &amp; Cash Flow Projection</figcaption><table><thead><tr><th>Year</th><th>Gross Income</th><th>Expenses</th><th>NOI</th><th>Debt Service</th><th>Cash Flow</th><th>Cumulative</th></tr></thead><tbody><tr><td>Year 1</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Year 2</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Year 3</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Year 4</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Year 5</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td><td>$</td></tr></tbody></table></figure>
+<figure class='table-card'><figcaption>Growth Assumptions</figcaption><table><thead><tr><th>Assumption</th><th>Annual %</th></tr></thead><tbody><tr><td>Rent Growth Rate</td><td>%</td></tr><tr><td>Expense Growth Rate</td><td>%</td></tr><tr><td>Property Appreciation Rate</td><td>%</td></tr><tr><td>Vacancy Rate Assumption</td><td>%</td></tr></tbody></table></figure>
+</section><section class='page' id='key-metrics'>
+<span class='section-num'>Section 7</span>
+<h2>Section 7: Key Investment Metrics</h2>
+<p class='lead'>Calculate important performance indicators.</p>
+<figure class='table-card'><figcaption>Performance Indicators</figcaption><table><thead><tr><th>Metric</th><th>Calculation</th><th>Result</th></tr></thead><tbody><tr><td>Cap Rate</td><td>NOI / Purchase Price × 100</td><td>______%</td></tr><tr><td>Cash-on-Cash Return</td><td>Cash Flow / Cash Invested × 100</td><td>______%</td></tr><tr><td>DSCR (Debt Service Coverage Ratio)</td><td>NOI / Debt Service</td><td>______</td></tr><tr><td>Break-even Occupancy</td><td>Expenses + Debt / Potential Gross</td><td>______%</td></tr><tr><td>Expense Ratio</td><td>Operating Expenses / Gross Income</td><td>______%</td></tr><tr><td>Rent-to-Price Ratio</td><td>Annual Rent / Purchase Price × 100</td><td>______%</td></tr></tbody></table></figure>
+</section><section class='page' id='sensitivity'>
+<span class='section-num'>Section 8</span>
+<h2>Section 8: Sensitivity Analysis</h2>
+<p class='lead'>Test how changes in key variables affect your cash flow.</p>
+<figure class='table-card'><figcaption>Vacancy Impact on Cash Flow</figcaption><table><thead><tr><th>Vacancy Rate</th><th>Gross Income</th><th>Cash Flow</th><th>Change</th></tr></thead><tbody><tr><td>0%</td><td>$</td><td>$</td><td>-</td></tr><tr><td>5%</td><td>$</td><td>$</td><td>$</td></tr><tr><td>10%</td><td>$</td><td>$</td><td>$</td></tr><tr><td>15%</td><td>$</td><td>$</td><td>$</td></tr><tr><td>20%</td><td>$</td><td>$</td><td>$</td></tr></tbody></table></figure>
+<figure class='table-card'><figcaption>Interest Rate Impact on Cash Flow (if refinancing)</figcaption><table><thead><tr><th>Rate Change</th><th>New Payment</th><th>Payment Change</th><th>Cash Flow Impact</th></tr></thead><tbody><tr><td>-0.5%</td><td>$</td><td>$</td><td>$</td></tr><tr><td>Current</td><td>$</td><td>-</td><td>$</td></tr><tr><td>+0.5%</td><td>$</td><td>$</td><td>$</td></tr><tr><td>+1.0%</td><td>$</td><td>$</td><td>$</td></tr></tbody></table></figure>
+</section><section class='page' id='notes'>
+<span class='section-num'>Section 9</span>
+<h2>Section 9: Assumptions &amp; Notes</h2>
+<p class='lead'>Document your assumptions and any additional notes.</p>
+<figure class='table-card'><figcaption>Assumptions &amp; Notes</figcaption><table><thead><tr><th>Item</th></tr></thead><tbody><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td></td></tr></tbody></table></figure>
+</section>
+<div class="footnotes">
+            <h3>Notes & Recommendations</h3>
+            <ul>
+                <li>Projection Assumptions: Rent growth of 2-3% annually is typical. Expense growth of 2-4% is common.</li><li>Key Thresholds: Positive cash flow required. Cap Rate &gt; 6%, Cash-on-Cash &gt; 8% are generally good targets.</li><li>Review projections annually and adjust based on actual performance and market conditions.</li>
+            </ul>
+        </div>
+</body>
+</html>

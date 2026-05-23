@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "title": "Property Comparison Matrix",
+    "subtitle": "Investment Property Financial Analysis Toolkit",
+    "author": "MiniMax Agent",
+    "date": "2026-05-19",
+    "locale": "en-US",
+    "page_format": "Letter",
+    "style": "comparison"
+  },
+  "theme": {
+    "accent": "#0891b2",
+    "ink": "#0f172a",
+    "muted": "#475569",
+    "paper": "#ffffff",
+    "best": "#10b981",
+    "worst": "#ef4444"
+  },
+  "sections": [
+    {
+      "id": "property-overview",
+      "title": "Comparison Overview",
+      "lead": "Enter details for up to 4 properties you want to compare side-by-side.",
+      "tables": [
+        {
+          "caption": "Property Summary",
+          "columns": ["Field", "Property 1", "Property 2", "Property 3", "Property 4"],
+          "rows": [
+            ["Property Name/Address", "", "", "", ""],
+            ["Property Type", "", "", "", ""],
+            ["Purchase Price", "$", "$", "$", "$"],
+            ["Number of Units", "", "", "", ""],
+            ["Square Footage", "", "", "", ""],
+            ["Year Built", "", "", "", ""],
+            ["Bedrooms / Bathrooms", " / ", " / ", " / ", " / "]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "financial-comparison",
+      "title": "Financial Comparison",
+      "lead": "Compare key financial metrics across all properties.",
+      "tables": [
+        {
+          "caption": "Investment Metrics",
+          "columns": ["Metric", "Property 1", "Property 2", "Property 3", "Property 4"],
+          "rows": [
+            ["Down Payment", "$", "$", "$", "$"],
+            ["Loan Amount", "$", "$", "$", "$"],
+            ["Interest Rate", "%", "%", "%", "%"],
+            ["Monthly Mortgage (P&I)", "$", "$", "$", "$"],
+            ["Monthly Gross Rent", "$", "$", "$", "$"],
+            ["Annual Gross Income", "$", "$", "$", "$"],
+            ["Annual Operating Expenses", "$", "$", "$", "$"],
+            ["Net Operating Income (NOI)", "$", "$", "$", "$"],
+            ["Annual Cash Flow", "$", "$", "$", "$"],
+            ["Total Cash Required", "$", "$", "$", "$"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "performance-metrics",
+      "title": "Performance Metrics",
+      "lead": "Compare calculated investment performance metrics.",
+      "tables": [
+        {
+          "caption": "Key Performance Indicators",
+          "columns": ["Metric", "Property 1", "Property 2", "Property 3", "Property 4"],
+          "rows": [
+            ["Cap Rate", "%", "%", "%", "%"],
+            ["Cash-on-Cash Return", "%", "%", "%", "%"],
+            ["GRM (Gross Rent Multiplier)", "", "", "", ""],
+            ["DCR (Debt Coverage Ratio)", "", "", "", ""],
+            ["Break-even Ratio", "%", "%", "%", "%"],
+            ["Expense Ratio", "%", "%", "%", "%"],
+            ["Cash Flow per Unit", "$/unit", "$/unit", "$/unit", "$/unit"],
+            ["NOI per Unit", "$/unit", "$/unit", "$/unit", "$/unit"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "location-scores",
+      "title": "Location Scores",
+      "lead": "Rate each property's location (1-5 scale, 5 being best).",
+      "tables": [
+        {
+          "caption": "Location Factors (1=Poor, 5=Excellent)",
+          "columns": ["Factor", "Prop 1", "Prop 2", "Prop 3", "Prop 4"],
+          "rows": [
+            ["Neighborhood Quality", "", "", "", ""],
+            ["School District", "", "", "", ""],
+            ["Job Market Proximity", "", "", "", ""],
+            ["Transportation Access", "", "", "", ""],
+            ["Amenities & Shopping", "", "", "", ""],
+            ["Crime Rate (inverse)", "", "", "", ""],
+            ["Future Development", "", "", "", ""],
+            ["Location Score Total", "/35", "/35", "/35", "/35"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "condition-scores",
+      "title": "Condition Scores",
+      "lead": "Rate each property's physical condition (1-5 scale, 5 being best).",
+      "tables": [
+        {
+          "caption": "Property Condition (1=Poor, 5=Excellent)",
+          "columns": ["Component", "Prop 1", "Prop 2", "Prop 3", "Prop 4"],
+          "rows": [
+            ["Structure & Foundation", "", "", "", ""],
+            ["Roof Condition", "", "", "", ""],
+            ["HVAC System", "", "", "", ""],
+            ["Plumbing & Electrical", "", "", "", ""],
+            ["Interior Finish", "", "", "", ""],
+            ["Kitchen & Bathrooms", "", "", "", ""],
+            ["Curb Appeal", "", "", "", ""],
+            ["Condition Score Total", "/35", "/35", "/35", "/35"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "analysis-scores",
+      "title": "Analysis Scores",
+      "lead": "Calculate overall scores for each property.",
+      "tables": [
+        {
+          "caption": "Overall Scoring Summary",
+          "columns": ["Category", "Property 1", "Property 2", "Property 3", "Property 4"],
+          "rows": [
+            ["Performance Metrics Score", "/40", "/40", "/40", "/40"],
+            ["Location Score", "/35", "/35", "/35", "/35"],
+            ["Condition Score", "/35", "/35", "/35", "/35"],
+            ["Financial Viability", "/30", "/30", "/30", "/30"],
+            ["TOTAL SCORE", "/140", "/140", "/140", "/140"]
+          ],
+          "source": ""
+        },
+        {
+          "caption": "Investment Recommendation",
+          "columns": ["Score Range", "Recommendation"],
+          "rows": [
+            ["120-140", "Excellent - Strong Buy"],
+            ["100-119", "Good - Consider"],
+            ["80-99", "Average - Negotiate"],
+            ["60-79", "Below Average - Caution"],
+            ["Below 60", "Poor - Avoid or Pass"]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "pros-cons",
+      "title": "Pros & Cons Analysis",
+      "lead": "Document advantages and disadvantages of each property.",
+      "tables": [
+        {
+          "caption": "Property Pros and Cons",
+          "columns": ["Property", "Pros", "Cons"],
+          "rows": [
+            ["Property 1", "", ""],
+            ["Property 2", "", ""],
+            ["Property 3", "", ""],
+            ["Property 4", "", ""]
+          ],
+          "source": ""
+        }
+      ]
+    },
+    {
+      "id": "recommendation",
+      "title": "Final Recommendation",
+      "lead": "Record your final decision and reasoning.",
+      "tables": [
+        {
+          "caption": "Investment Decision",
+          "columns": ["Item", "Details"],
+          "rows": [
+            ["Recommended Property", ""],
+            ["Purchase Price", "$"],
+            ["Why This Property?", ""],
+            ["Key Strengths", ""],
+            ["Risks to Monitor", ""],
+            ["Next Steps", ""],
+            ["Target Closing Date", ""]
+          ],
+          "source": ""
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    "Comparison Tips: Use similar assumptions for all properties (same vacancy rate, same expense percentages) to ensure fair comparison.",
+    "Performance metric thresholds: Cap Rate > 6%, Cash-on-Cash > 8%, DCR > 1.2, GRM < 15 indicate good investments.",
+    "Final decision should combine quantitative scores with your personal investment goals and risk tolerance."
+  ]
+}

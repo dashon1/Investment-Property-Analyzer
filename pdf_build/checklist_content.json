@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "title": "Investment Property Due Diligence Checklist",
+    "subtitle": "Investment Property Financial Analysis Toolkit",
+    "author": "MiniMax Agent",
+    "date": "2026-05-19",
+    "locale": "en-US",
+    "page_format": "Letter",
+    "style": "checklist"
+  },
+  "theme": {
+    "accent": "#8b5cf6",
+    "ink": "#1f2937",
+    "muted": "#6b7280",
+    "paper": "#ffffff",
+    "complete": "#22c55e",
+    "pending": "#f59e0b"
+  },
+  "sections": [
+    {
+      "id": "property-docs",
+      "title": "Part 1: Property Documentation",
+      "lead": "Gather and review all property-related documents.",
+      "checklist": [
+        {"item": "Purchase Agreement / Contract", "details": "Review all terms, contingencies, and deadlines"},
+        {"item": "Property Disclosure Statement", "details": "Seller's disclosure of known defects"},
+        {"item": "Title Report / Title Insurance", "details": "Verify clean title and ownership"},
+        {"item": "Property Survey", "details": "Verify lot lines and easements"},
+        {"item": "Property Tax Records", "details": "Current tax amount and payment status"},
+        {"item": "HOA Documents (if applicable)", "details": "CC&Rs, rules, fees, and financial statements"},
+        {"item": "Building Permits & Certificates of Occupancy", "details": "Verify all improvements were permitted"},
+        {"item": "Home Warranty Documentation", "details": "Existing warranty terms and coverage"}
+      ]
+    },
+    {
+      "id": "financial-docs",
+      "title": "Part 2: Financial Documentation",
+      "lead": "Review all financial records related to the property.",
+      "checklist": [
+        {"item": "Rental History (last 2-3 years)", "details": "Lease agreements, rent rolls, collection records"},
+        {"item": "Income & Expense Statements", "details": "Profit/loss statements for past 2-3 years"},
+        {"item": "Property Tax Bills", "details": "Verify current and any delinquent taxes"},
+        {"item": "Insurance Policies", "details": "Current coverage, claims history, exclusions"},
+        {"item": "Utility Bills", "details": "Average monthly costs for water, gas, electric"},
+        {"item": "Service Contracts", "details": "Landscaping, snow removal, management agreements"},
+        {"item": "Outstanding Liens or Encumbrances", "details": "Any judgments, liens, or mortgages on property"},
+        {"item": "Escrow / Earnest Money Records", "details": "Verify deposit status and terms"}
+      ]
+    },
+    {
+      "id": "physical-inspection",
+      "title": "Part 3: Physical Inspection",
+      "lead": "Conduct or hire professional inspections of the property.",
+      "checklist": [
+        {"item": "General Home Inspection", "details": "Licensed inspector's full report"},
+        {"item": "Termite / Pest Inspection", "details": "Check for active infestation or damage"},
+        {"item": "Roof Inspection", "details": "Age, condition, remaining life, leaks"},
+        {"item": "HVAC System Inspection", "details": "Age, condition, maintenance records"},
+        {"item": "Plumbing Inspection", "details": "Pipes, water heater, fixtures, leaks"},
+        {"item": "Electrical Inspection", "details": "Panel, wiring, outlets, code compliance"},
+        {"item": "Foundation / Structural Inspection", "details": "Cracks, settling, water damage"},
+        {"item": "Appliance Inventory & Test", "details": "All appliances included in sale work properly"},
+        {"item": "Pool / Spa Inspection (if applicable)", "details": "Equipment, structure, safety compliance"},
+        {"item": "Environmental Hazards", "details": "Asbestos, lead paint, mold, radon testing"},
+        {"item": "Code Compliance Check", "details": "Verify no code violations or unpermitted work"}
+      ]
+    },
+    {
+      "id": "market-analysis-check",
+      "title": "Part 4: Market & Location Analysis",
+      "lead": "Verify market conditions and location factors.",
+      "checklist": [
+        {"item": "Comparable Sales (Comps)", "details": "Recent sales of similar properties in area"},
+        {"item": "Comparable Rentals", "details": "Current rental rates for similar properties"},
+        {"item": "Market Trends Report", "details": "Appreciation rates, inventory levels, days on market"},
+        {"item": "Neighborhood Analysis", "details": "Crime rates, school ratings, amenities"},
+        {"item": "Employment & Job Market", "details": "Major employers, unemployment rates"},
+        {"item": "Zoning Verification", "details": "Confirm zoning allows intended use"},
+        {"item": "Future Development Plans", "details": "Check city/county development plans nearby"},
+        {"item": "Natural Disaster Risk", "details": "Flood zone, earthquake, hurricane risk"},
+        {"item": "Infrastructure Projects", "details": "Highways, public transit, road expansions"}
+      ]
+    },
+    {
+      "id": "legal-review",
+      "title": "Part 5: Legal Review",
+      "lead": "Ensure legal compliance and review all legal matters.",
+      "checklist": [
+        {"item": "Title Search", "details": "Verify ownership and any encumbrances"},
+        {"item": "Deed History", "details": "Review all previous transactions"},
+        {"item": "Easements & Right-of-Way", "details": "Verify any easements affecting property"},
+        {"item": "Lease Agreements Review", "details": "All current leases, terms, deposits"},
+        {"item": "Eviction History", "details": "Check for any pending or past evictions"},
+        {"item": "Pending Litigation", "details": "Check court records for pending lawsuits"},
+        {"item": "Tax Liens", "details": "Verify no outstanding tax obligations"},
+        {"item": "HOA / COA Compliance", "details": "No outstanding violations or assessments"},
+        {"item": "Environmental Reports", "details": "Phase I/II environmental assessments"},
+        {"item": "Boundary / Survey Issues", "details": "Resolve any boundary disputes"}
+      ]
+    },
+    {
+      "id": "financing-review",
+      "title": "Part 6: Financing Due Diligence",
+      "lead": "Review and finalize your financing arrangements.",
+      "checklist": [
+        {"item": "Loan Pre-Approval", "details": "Updated pre-approval letter from lender"},
+        {"item": "Loan Product Comparison", "details": "Rates, terms, fees from multiple lenders"},
+        {"item": " appraisal Contingency", "details": "Ensured financing covers purchase price"},
+        {"item": "Inspection Contingency", "details": "Right to terminate based on inspection results"},
+        {"item": "Insurance Quote", "details": "Confirmed coverage and premium"},
+        {"item": "Closing Cost Estimates", "details": "All fees and closing costs disclosed"},
+        {"item": "Title Insurance Quote", "details": "Owner's and lender's title insurance"},
+        {"item": "Wire Transfer Instructions", "details": "Verified with title company"}
+      ]
+    },
+    {
+      "id": "final-verification",
+      "title": "Part 7: Final Verification & Sign-off",
+      "lead": "Complete final checks before closing.",
+      "checklist": [
+        {"item": "Final Walkthrough", "details": "Property condition matches expectations"},
+        {"item": "Utility Transfer Confirmation", "details": "All utilities transferred to new owner"},
+        {"item": "Keys & Access Devices", "details": "All keys, codes, remotes accounted for"},
+        {"item": "HOA Transfer", "details": "Membership transferred to buyer"},
+        {"item": "Warranty Transfers", "details": "All transferable warranties assigned"},
+        {"item": "Closing Disclosure Review", "details": "Final numbers match expectations"},
+        {"item": "Title Policy Endorsement", "details": "Confirm title insurance issued"},
+        {"item": "Recording Confirmation", "details": "Deed and mortgage recorded with county"}
+      ]
+    }
+  ],
+  "footnotes": [
+    "Note: This checklist is a comprehensive guide but does not cover all possible due diligence items.",
+    "Consult with real estate professionals, attorneys, and inspectors for property-specific advice.",
+    "Timeline: Allow 30-45 days for due diligence period. Prioritize critical items first."
+  ]
+}
